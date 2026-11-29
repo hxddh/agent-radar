@@ -2092,3 +2092,46 @@ Rationale: Wikimedia/OpenAI agent edits incident shows triage and legal teams ne
   - Evidence strength: Mixed (vendor docs strong; social claim medium)
   - Source: https://blog.cloudflare.com/search-for-agents/; https://github.com/vercel/ai/releases/tag/%40ai-sdk/workflow%402.0.116; https://bsky.app/profile/bavlin-ai.bsky.social/post/3n3dizdrenm2o
   - Watch trigger: SDK option exposing exporter endpoint or a runtime outbound connection to a vendor-managed bucket/index.
+
+
+## 2026-11-29 storage notes
+
+- Cloudflare Search for Agents — index as artifact sink
+  - Implication: vendor-managed indices and caches become additional artifact sinks; operators must map them to object storage buckets with defined retention and ACLs.
+  - Recommended action: inventory Cloudflare agent index exports, map corresponding buckets, and add them to forensic-export playbooks.
+  - Watch trigger: new Cloudflare-created bucket or index-export event appearing in tenant activity logs.
+  - Source: https://blog.cloudflare.com/search-for-agents/
+
+- Mistral Le Chonk & Studio — weight and cache storage
+  - Implication: open weights and Studio-managed artifacts increase on-prem storage needs for weights, caches, and replay traces; retention & eviction policies must be planned before onboarding.
+  - Recommended action: estimate weight size & cache footprint; set eviction and cold-storage policies prior to deployment.
+  - Watch trigger: bootstrap events creating large model-cache directories or spike in object-store usage after model rollout.
+  - Source: https://mistral.ai/news/mistral-large-4-oss/
+
+
+- Map new vendor-managed artifact classes into the storage diagram
+  - Action: For each vendor-hosted agent product enabled (Foundry, Cloudflare Search for Agents, Vercel canvases), record default exporter destinations, retention windows, per-tenant ACL semantics, and any nearby index caches.
+  - Rationale: Vendor-managed indexes and canvases are now first-class durable sinks and must be included in forensic/export runbooks.
+  - Short term: run discovery queries in staging tenants for newly enabled features to detect created buckets/indexes; add alerts for unexpected bucket creation.
+
+- Capacity planning for on‑prem model hosting
+  - Action: When onboarding large open weights (Mistral Le Chonk) or Studio-managed model artifacts, pre-compute cache capacity and set eviction thresholds tied to session volume.
+  - Rationale: Model weights and exported session artifacts will increase object-storage and cache pressure; unattended onboarding can spike costs.
+
+
+## Promotions (storage implications) — 2026-11-29
+
+- Manifold (scr-4d5e6f7a)
+  - Storage implication: Any artifacts pulled from third‑party repositories should first be written only to a quarantined, write-once forensic prefix with full provenance (repo URL, commit SHA, connector version) before any durable promotion. This prevents trojaned repo contents from being written directly to tenant durable stores.
+  - Immediate action: implement an automatic quarantine-copy-on-first-use for unpinned repo imports and require operator approval/manifest verification before copying into production durable buckets.
+  - Evidence: research-log.md (scr-4d5e6f7a)
+
+- T3 Code headless background pattern (scr-t3-bg01)
+  - Storage implication: Headless background runs increase the chance of long-lived session artifacts; ensure headless service runs route previews and artifacts to tenant-scoped preview buckets with short TTLs and explicit durable-promotion steps.
+  - Immediate action: require per-run manifest sidecars and enforce short preview TTLs (7–30 days) unless promoted to forensic retention by an alert or manual approval.
+  - Evidence: Bluesky field report
+
+- Langfuse (scr-langfuse-2026-11-27)
+  - Storage implication: Standardized prompt/trace telemetry makes it possible to gate retention tiering (preview vs forensic) by tracing signals (e.g., unexpected exporter writes, tool-call patterns). Integrate Langfuse traces with snapshot promotion rules so that flagged runs automatically produce durable forensic artifacts in write-once buckets.
+  - Immediate action: define trace-to-retention mappings and alert rules; instrument test traces that cause automated promotion to forensic buckets to validate end-to-end behavior.
+  - Source: https://github.com/langfuse/langfuse

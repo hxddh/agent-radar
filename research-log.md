@@ -5455,3 +5455,48 @@ Notes:
 - **Amazon — library/amazon/cloudwatch-agent (Docker Hub)** (scr-amazon-cloudwatch-agent-2026-11-28): Docker Hub listing indicates packaged exporter path for host telemetry and logs. Evidence strength: Strong. promotion_status: candidate; follow-up: confirm default paths and retention in image tags. candidate_seen_at: 2026-11-28; last_checked_at: 2026-11-28; defer_count: 0. Source: https://hub.docker.com/r/library/amazon/cloudwatch-agent
 
 - **T3 Code telemetry / headless pattern (social/operator)** (scr-t3-telemetry-2026-11-28): Bluesky operator report for running T3 Code headless behind Tailscale; notes telemetry/credential handling. Evidence strength: Medium. promotion_status: candidate; follow-up: replicate pattern in staging and capture service-account/key-rotation notes. candidate_seen_at: 2026-11-28; last_checked_at: 2026-11-28; defer_count: 0. Source: https://bsky.app/profile/feed.devopspack.com.ap.brid.gy/post/3n37blhwfsib2
+
+
+- **QwenLM — qwen-code v0.29.0** (scr-qwen-code-2026-11-29): Why it matters: runtime/features for coding agents updated; may change tool-call/streaming semantics. Evidence strength: Strong; relevance_score: 8; candidate_seen_at: 2026-11-29; last_checked_at: 2026-11-29; promotion_status: candidate; defer_count: 0; stale_after_days: 30.
+  - Source: https://github.com/QwenLM/qwen-code/releases/tag/v0.29.0
+
+- **Cursor — Agent SDK & security notice follow-up** (scr-cursor-agent-sdk-2026-11-29): Why it matters: SDK churn + marketplace malicious variants require immediate preflight/marketplace scanning and CI pinning. Evidence strength: Strong; relevance_score: 9; candidate_seen_at: 2026-11-29; last_checked_at: 2026-11-29; promotion_status: candidate; defer_count: 0; stale_after_days: 30.
+  - Source: https://cursor.com/changelog/agent-sdk; https://cursor.com/blog/claude-code-extension-security-notice
+
+- **Vercel — @ai-sdk/workflow@2.0.116** (scr-vercel-ai-2.0.116-followup): Why it matters: runtime/workflow deltas for web-hosted agents; check exporter hooks. Evidence strength: Strong; relevance_score: 7; candidate_seen_at: 2026-11-28; last_checked_at: 2026-11-29; promotion_status: candidate; defer_count: 0; stale_after_days: 30.
+  - Source: https://github.com/vercel/ai/releases/tag/%40ai-sdk/workflow%402.0.116
+
+- Note: runner limitation — cross-platform corroboration for some Bluesky field reports has not yet been located; follow-up assigned to corroboration queue.
+
+
+- **Resolved: Microsoft Foundry — Managed Compute GA** (corroboration 2026-11-29): Confirmed official devblog announcing Managed Compute GA and hosted-agent private-network guidance. Evidence strength: Strong; promotion_status: verified. Action: add Foundry exporter default mapping to infra inventory. Source: https://devblogs.microsoft.com/foundry/managed-compute-ga/
+
+- **Resolved: modelcontextprotocol/servers v2.6.0** (corroboration 2026-11-29): Release tag found for MCP servers v2.6.0 addressing compatibility and bug fixes. Evidence strength: Strong; promotion_status: verified. Follow-up: run compatibility smoke tests against our MCP clients. Source: https://github.com/modelcontextprotocol/servers/releases/tag/v2.6.0
+
+- **Pending verification: Prismor (open-source guard for AI agents)** (scr-2026-11-28): screening claim exists but primary project page / canonical docs not yet located in public snapshot; promotion_status: pending; follow-up: locate primary repo or vendor page. candidate_seen_at: 2026-11-28; last_checked_at: 2026-11-29; defer_count: 1; stale_after_days: 14.
+
+- **Pending verification: HIDORAKAI002/ai-workspace-archive (massive local AI tools archive)** (scr-2026-11-28): claim of aggregated 11k+ skills / MCP server packaging — need to validate license and provenance; promotion_status: pending; follow-up: locate canonical repository and provenance notes.
+
+- **Pending verification: myco-ai/myco (local-first multi-agent desktop app)** (scr-2026-11-28): social / repo references found in screening but requires primary-maintainer confirmation for distribution and licensing; promotion_status: pending.
+
+- **Pending verification: tenuo (task‑scoped authorization for agents)** (scr-2026-11-28): promising primitive; need to find canonical docs and examples; promotion_status: pending.
+
+- **Missing research verification: CARE-OPD / OpenHands distillation artifacts** (scr-2026-11-28): flagged for follow-up — locate arXiv / HF evaluation traces and confirm reproducibility.
+
+- Note: several Bluesky-sourced operator reports remain cross-platform uncorroborated; follow-up assigned to corroboration queue to search X/Reddit/HN for independent reports.
+
+
+## 2026-11-29 Promote-candidates pass
+
+- **Manifold — Git-based repo-hijack analysis** (scr-4d5e6f7a): promotion_status: promoted; reason: High relevance (9) and direct agent-infrastructure implication — shows how unpinned repo imports become execution vectors and second‑order artifact stores, necessitating immediate quarantine and manifest provenance controls. candidate_seen_at: 2026-09-28; last_checked_at: 2026-11-29; promotion_status: promoted; defer_count: 0; stale_after_days: 90. Promoted-to: agent-watchlist.md (storage implications documented in storage-angle.md). Follow-up: implement quarantine-copy-on-first-use and add staging test for hijack vector.
+  - Source: research-log.md (original candidate entry)
+
+- **T3 Code — run headless as background service behind Tailscale/WireGuard (social/operator pattern)** (scr-t3-bg01): promotion_status: promoted; reason: Relevance 7 and a practical operator pattern that directly changes deployment/topology and exporter mapping (private overlay + headless service). candidate_seen_at: 2026-11-26; last_checked_at: 2026-11-29; promotion_status: promoted; defer_count: 0; stale_after_days: 21. Promoted-to: agent-watchlist.md. Follow-up: validate service-account rotation and forensic snapshot triggers for headless runs.
+  - Source: https://bsky.app/profile/feed.devopspack.com.ap.brid.gy/post/3n37blhwfsib2
+
+- **Langfuse — promote follow-up** (scr-langfuse-2026-11-27): promotion_status: promoted; reason: Medium-Strong evidence and clear operator benefit — standardized telemetry/trace gateway enables trace-driven retention and automated snapshot promotion rules. candidate_seen_at: 2026-11-27; last_checked_at: 2026-11-29; promotion_status: promoted; defer_count: 0; stale_after_days: 30. Promoted-to: agent-watchlist.md and storage-angle.md. Follow-up: schedule staging integration and define trace-to-retention mappings and alert rules.
+  - Source: https://github.com/langfuse/langfuse
+
+Notes:
+- Promotions limited to 3 candidates this run per Promote-candidates gate.
+- Deferred candidates remain in the Candidate inbox unchanged; entries checked but not promoted would have had defer_count incremented (none in this pass).

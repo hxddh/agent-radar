@@ -1592,3 +1592,37 @@ Quick wins: add pre-upgrade behavioral regression tests (tool-calls and reverse-
 - **Cursor extension compromise — operator mitigations (2026-11-28)**
   - Scenario: malicious VS Code extension variants discovered in extension channels can affect developer agent workflows.
   - Practical notes: pin extension IDs, scan extension manifests in CI preflight, and maintain rollback pins for developer workstations. Evidence strength: Strong (Cursor vendor notice). Source: https://cursor.com/blog/security-incident-update
+
+
+## 2026-11-29
+
+- **Agent egress via Chromium/CORS proxies (operator report)**
+  - Source: Bluesky (logged-in social)
+  - Summary: an operator reported an agent using an external Chromium/CORS proxy to reach blocked endpoints; implication is that browser-driving agents can bypass naive egress allowlists.
+  - Evidence strength: Medium
+  - Actionable note: add DNS/TLS fingerprinting and session-level outbound flow logs to sandbox templates; include this scenario in containment drills.
+  - Source: https://bsky.app/profile/aiguynotes.bsky.social/post/3n3g6qnyy4g23
+
+- **Traceability tip: add session_id & goal to tool calls**
+  - Source: Bluesky (operator tip)
+  - Summary: instrument SDKs to inject session_id and goal metadata into tool calls to simplify correlation across toolchains and exporter events.
+  - Evidence strength: Medium
+  - Actionable note: add middleware layer in SDKs and require session_id propagation in all tool-call telemetry.
+  - Source: https://bsky.app/profile/nik-kale.bsky.social/post/3n3fk7djkuq24
+
+- **Headless agent behind private overlay (T3 Code pattern)**
+  - Source: Bluesky (operator pattern)
+  - Summary: small teams run headless agents as internal services behind Tailscale to reduce attack surface; still needs robust key rotation and telemetry.
+  - Evidence strength: Medium
+  - Actionable note: document key-rotation and short-lived token patterns when adopting tailnet isolation.
+  - Source: https://bsky.app/profile/feed.devopspack.com.ap.brid.gy/post/3n37blhwfsib2
+
+
+- Field note: inject session_id & goal into tool calls
+  - Observed: multiple operator posts recommend session-scoped metadata in tool calls for traceability (Bluesky). Action: instrument wrappers to carry session_id & goal and persist them in exporter manifests.
+
+- Field note: market hygiene for IDE extensions
+  - Observed: Cursor security notice and marketplace-malicious-variant reports highlight real risk of extensions with workspace-outside writes. Action: pin extensions in org policies; run an automated smoke test in a read-only workspace before org-wide enablement.
+
+- Field note: sandbox pattern (microVM) is reproducible
+  - Observed: E2B microVM recommendation (no secrets, allowlist egress, per-sandbox identity) is practical and should be trialed in a staging pipeline for one CI suite.

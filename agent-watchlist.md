@@ -695,8 +695,8 @@ replace_section anchor: `## Cloudflare Agents (agents@0.22.0)`
 - Evidence strength: Strong (GitHub release)
 ## Amp (OpenAI)
 - Category: Task agent / multi-domain agent
-- Recent changes: No new dated public changelog this run (last noted 2026-09-13). Deprioritized from active promotion; retain as mainstream index for audit mapping when encountered in fleets.
-- Stale check: deprioritized 2026-11-22
+- Recent changes: No new dated public changelog this run (last noted 2026-09-13). Deprioritized for active promotion due to lack of dated vendor updates; retain as a mainstream index entry for audit mapping when encountered in fleets. Action: monitor for Agent SDK / Agents page migration notes from OpenAI and re-prioritize on publish.
+- replace_section anchor: `## Amp (OpenAI)`
 ## Vercel — agent-browser (vercel-labs/agent-browser)
 - Recent changes: Vercel published agent-browser v0.45.0 (2026-11-25) with client/runtime artifact-lifecycle changes.
 - Why it matters: Client-side runtime updates can change which artifacts are uploaded or retained by default; impacts developer UX and operator retention mappings.
@@ -816,3 +816,58 @@ replace_section anchor: `## Cloudflare Agents (agents@0.22.0)`
 - Why it matters: open weights + a Studio lowers friction to run coding/eval agents on-prem and in managed stacks; expect more on-prem hosting and related sandbox/exporter mapping work for operators.
 - Evidence strength: Strong (vendor announcement)
 - Source: https://mistral.ai/news/mistral-large-4-oss/
+
+
+## Raycast AI
+
+- What it is: Raycast platform-integrated agent and command palette agent surfaces for developer productivity.
+- Why it matters: Raycast is an IDE-adjacent surface with extension marketplace dynamics similar to VS Code; extension compromises or permissive scopes would directly affect developer workspaces.
+- Recent changes: No dated vendor changelog since 2026-09-13; mark deprioritized for immediate promotion but remain on watchlist. Follow-up: check Raycast release notes and marketplace permissions for agent extension changes.
+- Evidence strength: Weak (stale); last-seen: 2026-09-13.
+- Source: (monitor Raycast changelog)
+
+
+## Omnigent
+
+- What it is: Meta-harness / orchestration project for multi-agent swarms and cross-runtime coordination.
+- Why it matters: If Omnigent (and similar meta-harnesses) standardize multi-agent orchestration, they change how teams manage cross-vendor tool-calls, memory lifecycles, and export policies.
+- Recent changes: Last documented activity noted 2026-10-04; no new dated vendor changelog surfaced this run. Status: experimental uptake in OSS swarms; monitor for a clear stability / governance milestone before promoting to high relevance. Follow-up: capture operator case studies that adopt Omnigent in staging fleets.
+- Evidence strength: Medium (experimental).
+
+
+## Vercel AI / Sandbox-Related Agent Workflow
+
+- What it is: Vercel's AI workflow SDKs and agent-browser runtime for hosting agent workflows on Vercel and edge runtimes.
+- Why it matters: Vercel updates can change where canvases and exporter artifacts are created for web-hosted agents; runtime hooks may expose new exporter lifecycles.
+- Recent changes: @ai-sdk/workflow@2.0.116 release and agent-browser v0.45.0 (Nov 2026) — check exporter hook changes and any canvas persistence defaults. Source: https://github.com/vercel/ai/releases/tag/%40ai-sdk/workflow%402.0.116; https://github.com/vercel-labs/agent-browser/releases/tag/v0.45.0
+- Evidence strength: Strong (release tags). Follow-up: map Vercel canvas export defaults in infra diagrams.
+
+
+## Manifold (scr-4d5e6f7a)
+
+- What it is: Analysis and tooling around Git-based repo-hijack / supply-chain vectors that can cause coding agents to fetch and execute trojaned repo contents. Positions itself as a supply-chain hardening / detection and mitigation toolkit for agent pipelines.
+- Why it matters: Unpinned or unverified repo imports are a direct execution risk for coding agents and automated workflows. If agents pull untrusted repo contents, vendor upload/export endpoints and operator object stores become second‑order repositories of sensitive artifacts. Manifold's analysis and mitigations speak directly to containment, pre-ingest quarantine, and provenance requirements that operators need to adopt.
+- Evidence strength: High (detailed write-up / technical analysis cited in research-log)
+- Relevance score: 9
+- Actionable follow-up: Add pre-ingest quarantine-copy hooks for any repo-sourced artifacts; require manifest + commit-SHA provenance before promoting imported artifacts from quarantined prefixes to durable buckets. Schedule integration tests that attempt a hijack vector in staging to validate quarantine and approval flows.
+- Source: research-log.md (scr-4d5e6f7a)
+
+
+## T3 Code — headless background service pattern (scr-t3-bg01)
+
+- What it is: An operator pattern / field report describing running T3 Code (and similar coding agents) as headless background services behind private overlays (Tailscale/WireGuard) for long‑running automation.
+- Why it matters: Shows a practical, deployable pattern for background/daemonized agents that reduces public egress exposure and enables private-network-only tool access for long‑horizon agent runs. This is an actionable ops pattern for teams looking to run persistent agents without exposing them directly to the public internet.
+- Evidence strength: Medium (Bluesky social/operator report)
+- Relevance score: 7
+- Operator notes: Validate service-account key rotation, run-permission scoping, and exporter-to-storage mapping for headless runs. Ensure background services still trigger high-fidelity forensic snapshotting on suspicious tool-calls or outbound attempts.
+- Source: https://bsky.app/profile/feed.devopspack.com.ap.brid.gy/post/3n37blhwfsib2
+
+
+## Langfuse (scr-langfuse-2026-11-27)
+
+- What it is: Telemetry/eval gateway that standardizes prompt-run traces, prompt-run metadata, and observability for agent runs (prompt/response traces, tool-call traces, metrics).
+- Why it matters: A standardized tracing/telemetry gateway enables alerting on anomalous exporter writes and unexpected tool-call behavior, and provides the observability primitives operators need to trigger conditional forensic snapshotting and retention policies.
+- Evidence strength: Medium-Strong (GitHub repository, active community adoption)
+- Relevance score: 8
+- Actionable follow-up: Schedule a staging integration to define trace formats, alerting rules for artifact writes/tool-calls, and retention/ingest policies for telemetry storage. Use Langfuse traces to gate automatic promotion of artifacts from preview buckets into durable forensic buckets.
+- Source: https://github.com/langfuse/langfuse

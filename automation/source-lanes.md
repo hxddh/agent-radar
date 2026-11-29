@@ -1,6 +1,6 @@
 # Source Lanes
 
-Last checked: 2026-11-28
+Last checked: 2026-11-29
 
 | Lane | OK collectors | Error collectors | Items collected |
 | --- | ---: | ---: | ---: |
@@ -8,18 +8,18 @@ Last checked: 2026-11-28
 | arxiv | 3 | 0 | 0 |
 | bluesky | 14 | 0 | 56 |
 | crates | 9 | 0 | 45 |
-| devto | 2 | 2 | 8 |
+| devto | 4 | 2 | 16 |
 | docker | 3 | 0 | 15 |
 | feed | 19 | 0 | 95 |
 | github | 17 | 0 | 85 |
-| hn | 28 | 0 | 127 |
+| hn | 28 | 0 | 128 |
 | lobsters | 1 | 0 | 6 |
 | npm | 9 | 0 | 45 |
 | open-vsx | 9 | 0 | 45 |
-| page | 21 | 0 | 115 |
+| page | 21 | 1 | 115 |
 | pypi-package | 8 | 0 | 8 |
 | pypi-updates | 9 | 0 | 45 |
-| reddit-rss | 0 | 1 | 0 |
+| reddit-rss | 0 | 10 | 0 |
 | release | 32 | 0 | 96 |
 
 Failure handling:

@@ -1497,3 +1497,29 @@ Evidence: community reports of connector regressions (Reddit) + multiple vendor 
   - When useful: small-team background agents where full sandbox infra is impractical.
   - Steps: run headless agent inside private overlay (Tailscale/WireGuard), use short-lived service accounts, route telemetry to internal aggregator, and pin/scan local extensions. Evidence: Bluesky operator posts + Cursor incident. Evidence strength: Medium.
   - Should promote to playbook? yes (after a short replication & checklist formalization)
+
+
+## Traceability: session_id & goal in tool-calls (candidate playbook)
+
+- When useful: any operator-run agent or hosted coding-agent that calls external tools, exporter APIs, or stores artifacts.
+- Steps:
+  1. Define a session_id format (UUIDv4) and goal metadata fields (short text + originating request id).
+  2. Implement middleware in agent SDKs to inject session_id/goal into every tool-call, exporter push, and persisted canvas event.
+  3. Ensure telemetry pipeline stores session_id/goal in trace logs, exporter logs, and retained artifacts.
+  4. Add automated tests that assert session_id presence on all outgoing tool-call telemetry.
+- Evidence: Bluesky operator recommendations; E2B sandbox guidance; vendor SDKs often support middleware injection.
+- Should promote to playbook? yes
+- Sources: https://bsky.app/profile/nik-kale.bsky.social/post/3n3fk7djkuq24; https://e2b.dev/resources/run-ai-generated-code-safely
+
+
+- Sandbox microVM pattern (actionable playbook addition)
+  - What: Run untrusted agent-executed code in ephemeral microVMs (one microVM per session) with no long-lived credentials inside the VM, strictly allowlisted egress, and per-sandbox workload identity for outbound requests.
+  - Why: Reduces blast radius for code-execution tool-calls, simplifies forensic snapshotting, and enforces credential hygiene.
+  - Quick checklist: prepare base microVM images without secrets; implement workload-identity tokens issued per session; enforce egress allowlists; record session_id & goal in exporter metadata.
+  - Evidence / references: E2B guide — https://e2b.dev/resources/run-ai-generated-code-safely (Medium-Strong)
+
+- Session metadata & tool-call traces (operational rule)
+  - What: Always include session_id and goal parameters in tool-call metadata and in exported artifact provenance (buckets, indexes, canvases).
+  - Why: Enables deterministic mapping from exporter artifacts to originating agent session for fast triage and postmortem.
+  - Implementation: patch agent tool-call wrappers to add metadata; validate in CI with smoke tests that assert propagation.
+  - Evidence: operator posts and sandbox guides (Bluesky / social).

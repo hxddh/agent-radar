@@ -114,3 +114,15 @@ Operational signal (2026-10-17): community posts and operator smoke runs should 
 - Arizona & California investigations (promoted)
   - Why it matters for the radar: regulatory investigations materially raise the bar on forensic exportability, retention defaults, and vendor post-mortems, increasing the urgency of thesis 9 (containment/security) and operationalizing thesis 5 (storage as artifact plane). Evidence strength: Strong. Relevance: 10.
   - Source: https://www.reuters.com/legal/transactional/arizona-says-it-is-investigating-openai-other-firms-over-possible-rogue-agents-2026-11-19/
+
+
+### 2026-11-29 Promotions — quick notes
+
+- Manifold (promoted)
+  - Why it matters for the radar: concrete supply-chain / repo-hijack analysis that forces operators to treat repo imports as first-class forensic events. Reinforces Thesis 9 (containment/security) and Thesis 5 (object storage as artifact plane) because quarantined prefixes and manifest provenance become operational must-haves. Relevance: 9. Source: research-log.md (scr-4d5e6f7a)
+
+- T3 Code — headless background service pattern (promoted)
+  - Why it matters for the radar: an operator-proven pattern for running long‑horizon headless agent services behind private overlays; affects deployment and exporter-to-storage mapping and raises persistent-artifact planning considerations. Relevance: 7. Source: Bluesky field report.
+
+- Langfuse (promoted)
+  - Why it matters for the radar: trace/telemetry gateway that standardizes prompt-run traces and can materially improve automated retention/promotion workflows and alerting for unexpected artifact writes. Reinforces Thesis 3 (evaluation/observability) and Thesis 5 (storage as artifact plane). Relevance: 8. Source: https://github.com/langfuse/langfuse
