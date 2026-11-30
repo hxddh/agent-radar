@@ -1,6 +1,6 @@
 # Source Health
 
-Last checked: 2026-11-29
+Last checked: 2026-11-30
 
 | Source | Status | Detail |
 | --- | --- | --- |

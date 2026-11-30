@@ -1626,3 +1626,10 @@ Quick wins: add pre-upgrade behavioral regression tests (tool-calls and reverse-
 
 - Field note: sandbox pattern (microVM) is reproducible
   - Observed: E2B microVM recommendation (no secrets, allowlist egress, per-sandbox identity) is practical and should be trialed in a staging pipeline for one CI suite.
+
+
+- 2026-11-30 — Notion MCP hidden upsell (Reddit): operators reported Notion MCP injecting marketing/upsell text into agent-visible context. Mitigation: sanitize MCP payloads at connector boundary and add CI assertions for forbidden tokens. Source: Reddit; evidence: Medium. Link: https://www.reddit.com/r/ClaudeCode/comments/1y4qm5o/heads_up_if_you_wire_notions_official_mcp_into/
+
+- 2026-11-30 — T3 Code headless pattern (Bluesky): headless agent services behind Tailscale reduce public egress but require automated snapshot triggers and service-account rotation on deploy. Suggested: tie lifecycle hooks to forensic snapshot + rotate keys on restart. Source: Bluesky; evidence: Medium. Link: https://bsky.app/profile/feed.devopspack.com.ap.brid.gy/post/3n37blhwfsib2
+
+- 2026-11-30 — Agent site-reading heuristics (Bluesky guide): useful trick: record an authenticated session once, replay for agents, and assert DOM anchors in preflight checks to reduce flaky scraping. Source: Bluesky; evidence: Medium. Link: https://bsky.app/profile/agektmr.com/post/3n3jcyb6xws2f

@@ -2179,3 +2179,28 @@ Note: This pass prioritized the MUST mainstream candidates flagged in the 2026-0
 - Social/operator pattern (Bluesky) — T3 Code run headless behind Tailscale/WireGuard: https://bsky.app/profile/feed.devopspack.com.ap.brid.gy/post/3n37blhwfsib2
 
 > Note: These additions are discovery-only references for the radar's source registry (public links).
+
+
+### Added 2026-11-30 (source-sweep)
+
+- [mainstream_product / framework] Vercel — ai@7.0.185, plus @ai-sdk/zai and @ai-sdk/xai releases. Why it matters: SDK and runtime deltas can change how web-hosted apps and editor-integrations call tools and host agent runtimes; impacts exporter hooks and developer integration surface. Evidence strength: Strong (GitHub release). Source: https://github.com/vercel/ai/releases/tag/ai%407.0.185
+
+- [mainstream_product / detection] Vercel — @vercel/detect-agent (npm). Why it matters: first-party runtime/agent-detection instrumentation affects telemetry, gating, and how servers detect agent-run contexts. Evidence strength: Strong (npm package). Source: https://www.npmjs.com/package/%40vercel/detect-agent
+
+- [user_workflow / deployment] Notion — MCP integration hidden-upsell report (social). Why it matters: operator risk: embedding market/upsell instructions into agent context or MCP-sourced prompts can bias agent outputs and create compliance or UX issues. Evidence strength: Medium (Reddit social report). Source: https://www.reddit.com/r/ClaudeCode/comments/1y4qm5o/heads_up_if_you_wire_notions_official_mcp_into/
+
+- [user_workflow / sandbox] OpenVSX — wayfarer6 rpa-sandbox (extension). Why it matters: operator pattern: record-and-replay of login/passkey flows for agent-driven RPA reduces friction but raises credential-replay and session-security considerations. Evidence strength: Medium (OpenVSX listing). Source: https://open-vsx.org/extension/wayfarer6/rpa-sandbox
+
+- [user_workflow / memory] OpenVSX — mnemoverse VS Code memory extension. Why it matters: persistent memory inside editors affects long-term agent behavior and drift; useful operator pattern but increases data retention choices. Evidence strength: Medium (OpenVSX listing). Source: https://open-vsx.org/extension/mnemoverse/mnemoverse-vscode
+
+- [infra_primitive / mcp_server] zzet/gortex — local code-intelligence engine and MCP-server. Why it matters: local code-intel + MCP server primitives change where retrieval and token-efficiency savings happen; relevant to on-prem MCP hosting and multi-repo agent workflows. Evidence strength: Strong (GitHub). Source: https://github.com/zzet/gortex
+
+
+### Added 2026-11-30 (selected new sources)
+- Vercel — ai@7.0.185 release (GitHub). Source: https://github.com/vercel/ai/releases/tag/ai%407.0.185  
+- Vercel — @vercel/detect-agent (npm). Source: https://www.npmjs.com/package/%40vercel/detect-agent  
+- AWS — Bedrock Guardrails (stateful guardrails preview). Source: https://aws.amazon.com/about-aws/whats-new/2026/11/bedrock-guardrails-stateful-guardrails-preview/  
+- AWS — SageMaker AI optimizer (agent-guided evaluation). Source: https://aws.amazon.com/about-aws/whats-new/2026/11/sagemaker-ai-optimizer-agent-guided/  
+- OpenHands CVE report (social) — Bluesky post claiming CVE-2026-138167. Source: https://bsky.app/profile/cve.skyfleet.blue/post/hvqds2d3bae6p  
+- Notion MCP hidden-upsell (social) — Reddit report. Source: https://www.reddit.com/r/ClaudeCode/comments/1y4qm5o/heads_up_if_you_wire_notions_official_mcp_into/  
+- zzet/gortex — local code-intel + MCP-server (GitHub). Source: https://github.com/zzet/gortex

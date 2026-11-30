@@ -1523,3 +1523,12 @@ Evidence: community reports of connector regressions (Reddit) + multiple vendor 
   - Why: Enables deterministic mapping from exporter artifacts to originating agent session for fast triage and postmortem.
   - Implementation: patch agent tool-call wrappers to add metadata; validate in CI with smoke tests that assert propagation.
   - Evidence: operator posts and sandbox guides (Bluesky / social).
+
+
+### Immediate playbook updates (promoted 2026-11)
+- Pin VS Code extensions by sha256 and require vendor-signed artifacts for enterprise images; add CI gating to reject unsigned or unpinned extension installs.  
+- Enforce per-agent spending caps and billing telemetry for any agent with payment capability (ChatGPT Wallet); require explicit admin approval flows for payments above thresholds.  
+- Add an extension-supply-chain vetting step in onboarding: ingest vendor IOCs, maintain a blocklist, and run signature/hash verification as part of image build.  
+- Exporter→object-storage audit: inventory all agent exporters, map residency to buckets, verify TTLs and ACLs, and add automated alerts for unexpected exporter targets or cross-tenant writes.  
+- Compatibility smoke tests: before rolling new runtimes/SDKs (openai/codex, Anthropic, Vercel), run golden-trace smoke runs that validate tool-call semantics, artifact formats, and exporter behavior.  
+- Incident triage additions: add forensic snapshot triggers for suspected supply-chain extension compromises and a checklist for agent-initiated payments (trace receipts, webhook logs, dispute contacts).

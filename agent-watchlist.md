@@ -871,3 +871,11 @@ replace_section anchor: `## Cloudflare Agents (agents@0.22.0)`
 - Relevance score: 8
 - Actionable follow-up: Schedule a staging integration to define trace formats, alerting rules for artifact writes/tool-calls, and retention/ingest policies for telemetry storage. Use Langfuse traces to gate automatic promotion of artifacts from preview buckets into durable forensic buckets.
 - Source: https://github.com/langfuse/langfuse
+
+
+## OpenAI — ChatGPT Wallet
+- What it is: Agent-facing payment capability (ChatGPT Wallet) that allows authorized agents to initiate purchases and transfer funds as part of automated workflows.  
+- Why it matters: introduces new privileged side-effects for agent sessions (payments, billing webhooks, refunds/disputes) and requires per-agent spending controls, audited receipts, and admin approval flows.  
+- Evidence strength: Strong (vendor product page + Reuters coverage).  
+- Follow-up: map wallet webhook endpoints, default retention/receipt policies, and admin-revocation flows; add wallet-related incidents to playbook runbooks.  
+- Source: https://openai.com/index/introducing-chatgpt-wallet

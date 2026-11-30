@@ -2135,3 +2135,22 @@ Rationale: Wikimedia/OpenAI agent edits incident shows triage and legal teams ne
   - Storage implication: Standardized prompt/trace telemetry makes it possible to gate retention tiering (preview vs forensic) by tracing signals (e.g., unexpected exporter writes, tool-call patterns). Integrate Langfuse traces with snapshot promotion rules so that flagged runs automatically produce durable forensic artifacts in write-once buckets.
   - Immediate action: define trace-to-retention mappings and alert rules; instrument test traces that cause automated promotion to forensic buckets to validate end-to-end behavior.
   - Source: https://github.com/langfuse/langfuse
+
+
+- 2026-11-30 — Bedrock Guardrails (stateful) implication: vendor-managed guardrail state becomes an operational artifact plane (policy logs, constraint histories) that must be mapped to storage/retention policies.
+  - Action: add guardrail-state endpoints to storage inventory and run a staging export to validate retention and ACL behavior.
+  - Watch trigger: vendor publishes guardrail export/retention defaults or docs listing export endpoints.
+  - Source: https://aws.amazon.com/about-aws/whats-new/2026/11/bedrock-guardrails-stateful-guardrails-preview/
+
+- 2026-11-30 — Vercel SDK / detect-agent storage mapping: SDK/runtime changes may shift default canvas/log persistence to vendor-managed buckets or new exporter hooks.
+  - Action: confirm exporter hook names in the Vercel release notes and assert bucket ACL/retention are set before enabling auto-export in staging.
+  - Watch trigger: release notes that mention canvas persistence or default exporter hooks.
+  - Source: https://github.com/vercel/ai/releases/tag/ai%407.0.185; https://www.npmjs.com/package/%40vercel/detect-agent
+
+
+### Storage-actionable items (Nov 2026)
+- Treat object storage as a first-class artifact plane: require explicit mapping of exporter names → bucket prefixes → tenant ACLs in vendor/ops diagrams.  
+- For each vendor/platform (OpenAI, Vercel, BrowserStack, Foundry, Bedrock), request published exporter metadata: default bucket, retention TTL, ACL model, and available immutable-snapshot APIs.  
+- Implement per-exporter ingestion rules in retention pipelines: tag artifacts by origin/vendor and enforce staged retention (short-term sandbox TTL, extended forensic snapshot retention when flagged).  
+- Quarantine-on-first-use: create immutable, one-off snapshots of any uploaded repo blob/.env discovered in agent uploads (e.g., Grok Build incident patterns), and log provenance (agent id, task id, workspace id).  
+- Add automated alerts for cross-tenant writes and unusual exporter destinations; feed these alerts into the incident playbook for immediate snapshot + containment steps.  
