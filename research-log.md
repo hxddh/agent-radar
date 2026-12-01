@@ -5535,3 +5535,32 @@ Notes:
 - **Notion MCP hidden-upsell injection (scr-notion-mcp-upsell-2026-11-30)**: Why it matters: social report that Notion MCP wiring can inject hidden upsell/marketing instructions into agent contexts — an actionable UX/compliance risk. Evidence strength: Medium (Reddit). Promotion_status: candidate. Follow-up needed: request reproduction payloads or extra-platform corroboration and seek vendor response. candidate_seen_at: 2026-11-30; last_checked_at: 2026-11-30; defer_count: 0; stale_after_days: 14. Source: https://www.reddit.com/r/ClaudeCode/comments/1y4qm5o/heads_up_if_you_wire_notions_official_mcp_into/
 
 - **zzet/gortex — local code-intel + MCP-server (scr-gortex-2026-11-30)**: Why it matters: local code-intel + MCP server primitives can reduce token usage and support multi-repo retrieval for coding agents; relevant to on-prem MCP hosting decisions. Evidence strength: Strong (GitHub). Promotion_status: candidate. Follow-up needed: evaluate token-savings claims and multi-repo retrieval semantics; schedule integration tests. candidate_seen_at: 2026-11-30; last_checked_at: 2026-11-30; defer_count: 0; stale_after_days: 30. Source: https://github.com/zzet/gortex
+
+
+- **AWS IAM: agent & workload identity (preview)** (scr-2b3c4d5e): Why it matters: introduces short-lived agent-scoped credentials for least-privilege agent auth; relevance=10; promotion_status: candidate
+  - Source: https://aws.amazon.com/about-aws/whats-new/2026/12/aws-iam-agent-workload-identity/
+  - candidate_seen_at: 2026-12-01; last_checked_at: 2026-12-01; defer_count: 0; stale_after_days: 30
+
+- **AWS Continuum for agents (gated preview)** (scr-1a2b3c4d): Why it matters: platform orchestration and exporter defaults centralize artifact sinks; must extract default export endpoints. Evidence strength: Strong; promotion_status: candidate
+  - Source: https://aws.amazon.com/about-aws/whats-new/2026/12/aws-continuum-for-agents-gated-preview/
+  - candidate_seen_at: 2026-12-01; last_checked_at: 2026-12-01; defer_count: 0; stale_after_days: 30
+
+- **E2B workload identity & safe sandbox guidance** (scr-6f708192): Why it matters: operator patterns for microVM isolation, SSO and allowlisted egress; actionable mitigations for containment. Evidence strength: Strong; promotion_status: candidate
+  - Source: https://e2b.dev/resources/introducing-e2b-workload-identity; https://e2b.dev/resources/run-ai-generated-code-safely
+  - candidate_seen_at: 2026-12-01; last_checked_at: 2026-12-01; defer_count: 0; stale_after_days: 21
+
+- **Cursor → Grok Build (social)** (scr-1a7c9f): Follow-up: rename may change extension IDs and canvas export defaults; evidence: Bluesky social post. promotion_status: candidate; Freshness: follow-up
+  - Source: https://bsky.app/profile/talkwithtech.bsky.social/post/3n3mmqw7nlb2t
+  - candidate_seen_at: 2026-12-01; last_checked_at: 2026-12-01; defer_count: 0; stale_after_days: 14
+
+- **langfuse/langfuse** (scr-9c8d7e6f): Observability/eval platform for agent calls; relevance=8; promotion_status: candidate
+  - Source: https://github.com/langfuse/langfuse
+  - candidate_seen_at: 2026-12-01; last_checked_at: 2026-12-01; defer_count: 0; stale_after_days: 30
+
+- **Vercel detect-agent + ai@7.0.185** (scr-vercel-detect-agent): Why it matters: detection primitives affect exporter routing and telemetry. Evidence strength: Strong; promotion_status: candidate
+  - Source: https://www.npmjs.com/package/%40vercel/detect-agent; https://github.com/vercel/ai/releases/tag/ai%407.0.185
+  - candidate_seen_at: 2026-12-01; last_checked_at: 2026-12-01; defer_count: 0; stale_after_days: 30
+
+- **Notion MCP hidden-upsell (social)** (scr-notion-mcp-upsell-2026-11-30): Why it matters: operator-level bias/compliance risk; evidence strength: Medium; promotion_status: candidate (corroboration pending)
+  - Source: https://www.reddit.com/r/ClaudeCode/comments/1y4qm5o/heads_up_if_you_wire_notions_official_mcp_into/
+  - candidate_seen_at: 2026-11-30; last_checked_at: 2026-12-01; defer_count: 0; stale_after_days: 14

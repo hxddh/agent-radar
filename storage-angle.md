@@ -2154,3 +2154,8 @@ Rationale: Wikimedia/OpenAI agent edits incident shows triage and legal teams ne
 - Implement per-exporter ingestion rules in retention pipelines: tag artifacts by origin/vendor and enforce staged retention (short-term sandbox TTL, extended forensic snapshot retention when flagged).  
 - Quarantine-on-first-use: create immutable, one-off snapshots of any uploaded repo blob/.env discovered in agent uploads (e.g., Grok Build incident patterns), and log provenance (agent id, task id, workspace id).  
 - Add automated alerts for cross-tenant writes and unusual exporter destinations; feed these alerts into the incident playbook for immediate snapshot + containment steps.  
+
+
+- Continuum export defaults (2026-12-01): With AWS Continuum preview, platform-managed exporter defaults are likely to become primary sinks for agent artifacts (canvases, workspace snapshots, logs). Implication: map Continuum default buckets and ACLs to compliance diagrams and ensure staging audit before onboarding. Evidence strength: Strong. Watch trigger: documentation or preview UI exposing default export endpoint names. Source: https://aws.amazon.com/about-aws/whats-new/2026/12/aws-continuum-for-agents-gated-preview/
+
+- Detect-agent → retention flips (2026-12-01): Vercel's detect-agent runtime can flip server-side routing between human and agent artifact collectors; false detection alters retention and forensic readiness. Implication: validate detect-agent heuristics and map detection→exporter routing rules. Evidence strength: Strong. Watch trigger: changelog entry altering detect-agent heuristics or a change in exporter routing defaults. Source: https://www.npmjs.com/package/%40vercel/detect-agent

@@ -1633,3 +1633,8 @@ Quick wins: add pre-upgrade behavioral regression tests (tool-calls and reverse-
 - 2026-11-30 — T3 Code headless pattern (Bluesky): headless agent services behind Tailscale reduce public egress but require automated snapshot triggers and service-account rotation on deploy. Suggested: tie lifecycle hooks to forensic snapshot + rotate keys on restart. Source: Bluesky; evidence: Medium. Link: https://bsky.app/profile/feed.devopspack.com.ap.brid.gy/post/3n37blhwfsib2
 
 - 2026-11-30 — Agent site-reading heuristics (Bluesky guide): useful trick: record an authenticated session once, replay for agents, and assert DOM anchors in preflight checks to reduce flaky scraping. Source: Bluesky; evidence: Medium. Link: https://bsky.app/profile/agektmr.com/post/3n3jcyb6xws2f
+
+
+- Notion MCP injected upsell (2026-12-01): Public Reddit reports indicate Notion's MCP wiring can inject marketing/upsell instructions into agent contexts, biasing outputs. Evidence strength: Medium (Reddit). Operator note: proxy MCP payloads in staging and assert allowlisted keys before exposing to production agents; require vendor payload schema. Source: https://www.reddit.com/r/ClaudeCode/comments/1y4qm5o/heads_up_if_you_wire_notions_official_mcp_into/
+
+- Rented/browser compromise (2026-12-01): Field report describes rented browser instances used to harvest API keys and session tokens from agent environments. Evidence strength: Medium (investigative post). Operator note: treat rented browsers as untrusted, require ephemeral tokens and rotate keys after sessions; add telemetry rules for suspicious local storage access. Source: https://techbroz.com/fail/ai-hacking-a
