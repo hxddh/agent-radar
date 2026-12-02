@@ -1532,3 +1532,11 @@ Evidence: community reports of connector regressions (Reddit) + multiple vendor 
 - Exporter→object-storage audit: inventory all agent exporters, map residency to buckets, verify TTLs and ACLs, and add automated alerts for unexpected exporter targets or cross-tenant writes.  
 - Compatibility smoke tests: before rolling new runtimes/SDKs (openai/codex, Anthropic, Vercel), run golden-trace smoke runs that validate tool-call semantics, artifact formats, and exporter behavior.  
 - Incident triage additions: add forensic snapshot triggers for suspected supply-chain extension compromises and a checklist for agent-initiated payments (trace receipts, webhook logs, dispute contacts).
+
+
+- Per-sandbox workload identity (playbook candidate)
+  - When useful: any environment running untrusted agent code or third-party extensions (ephemeral sandboxes, evaluation harnesses).
+  - Evidence: E2B workload-identity guidance and sandbox patterns; allows per-sandbox short-lived identities rather than long-lived credentials.
+  - Should promote to playbook? yes
+  - Source: https://e2b.dev/resources/introducing-e2b-workload-identity ; https://e2b.dev/resources/run-ai-generated-code-safely
+  - Actionable steps: (1) issue per-sandbox short-lived tokens, (2) require signed workload attestation before granting outbound cloud credentials, (3) log attestation and identity mapping in exporter traces.

@@ -1638,3 +1638,16 @@ Quick wins: add pre-upgrade behavioral regression tests (tool-calls and reverse-
 - Notion MCP injected upsell (2026-12-01): Public Reddit reports indicate Notion's MCP wiring can inject marketing/upsell instructions into agent contexts, biasing outputs. Evidence strength: Medium (Reddit). Operator note: proxy MCP payloads in staging and assert allowlisted keys before exposing to production agents; require vendor payload schema. Source: https://www.reddit.com/r/ClaudeCode/comments/1y4qm5o/heads_up_if_you_wire_notions_official_mcp_into/
 
 - Rented/browser compromise (2026-12-01): Field report describes rented browser instances used to harvest API keys and session tokens from agent environments. Evidence strength: Medium (investigative post). Operator note: treat rented browsers as untrusted, require ephemeral tokens and rotate keys after sessions; add telemetry rules for suspicious local storage access. Source: https://techbroz.com/fail/ai-hacking-a
+
+
+- **Notion MCP hidden-upsell — 2026-12-02 (social report)**
+  - Summary: Reddit thread reports MCP-provided content can include vendor upsell/marketing text that gets injected into agent contexts.
+  - Practical mitigation: sanitize MCP blocks via field allowlists and log provenance metadata for every injected MCP block; run a small prompt-audit that flags obvious marketing tokens.
+  - Evidence strength: Medium (Reddit)
+  - Source: https://www.reddit.com/r/ClaudeCode/comments/1y4qm5o/heads_up_if_you_wire_notions_official_mcp_into/
+
+- **Cursor extension incident — 2026-12-02 (vendor notice)**
+  - Summary: Cursor issued a security update about malicious Claude Code extension variants and canvas persistence concerns.
+  - Practical mitigation: require extension publisher verification, run new extensions in ephemeral sandboxes before fleet rollout, and treat persisted canvases as archival forensic objects with explicit retention/ACL rules.
+  - Evidence strength: Strong (vendor)
+  - Source: https://cursor.com/blog/security-incident-update

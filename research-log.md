@@ -5564,3 +5564,10 @@ Notes:
 - **Notion MCP hidden-upsell (social)** (scr-notion-mcp-upsell-2026-11-30): Why it matters: operator-level bias/compliance risk; evidence strength: Medium; promotion_status: candidate (corroboration pending)
   - Source: https://www.reddit.com/r/ClaudeCode/comments/1y4qm5o/heads_up_if_you_wire_notions_official_mcp_into/
   - candidate_seen_at: 2026-11-30; last_checked_at: 2026-12-01; defer_count: 0; stale_after_days: 14
+
+
+- **Mistral — GLM-5.4 (scr-mistral-glm-5-4)**: Why it matters: 1M-token context and image input materially change long-horizon agent patterns and storage/streaming needs; evidence strength: Strong (vendor blog). promotion_status: candidate; follow-up: capture exact pricing/throughput limits and test exporter→object-store patterns. candidate_seen_at: 2026-12-02; last_checked_at: 2026-12-02; defer_count: 0; stale_after_days: 30. Source: https://mistral.ai/news/glm-5-4/
+
+- **DeepMind — agent orchestration for compute (scr-deepmind-gemini-compute-2026-12-02)**: Why it matters: shows agents being used to schedule/control compute (operational privilege); evidence strength: Strong (DeepMind blog). promotion_status: candidate; follow-up: map required audit traces and request sample orchestration logs. candidate_seen_at: 2026-12-02; last_checked_at: 2026-12-02; defer_count: 0; stale_after_days: 30. Source: https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/
+
+- **OpenAI — Salesforce partnership expansion (scr-openai-salesforce-2026-12-02)**: Why it matters: embeds CRM workflows into ChatGPT; evidence strength: Strong (vendor announcement). promotion_status: candidate; follow-up: extract connector export/retention defaults and RBAC guidance. candidate_seen_at: 2026-12-02; last_checked_at: 2026-12-02; defer_count: 0; stale_after_days: 30. Source: https://openai.com/index/expanding-our-salesforce-partnership

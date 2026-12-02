@@ -5,15 +5,16 @@ Track mainstream AI Agents and emerging candidates. Keep entries concise, source
 ## Mainstream Agents
 
 ## Codex / ChatGPT Coding Agent
-- Recent changes: Multiple codex rust client releases in November (rust-v0.171.0-alpha.7 and continued alpha releases through 2026-11) — runtime/SDK churn remains fast and may change streaming/tool-call semantics used by coding-agent connectors. Operators must pin client versions in connector CI and run golden-trace/compatibility smoke tests before fleet upgrades.
-- Stale check: refreshed 2026-11-22 (added rust-v0.171.0-alpha.7 evidence)
-- Source: https://github.com/openai/codex/releases/tag/rust-v0.171.0-alpha.7
-## Claude Code
-- Recent changes: Anthropic released Claude Code v2.1.330 (2026-11-21) with runtime and conductor adjustments. A GHSA advisory (TOCTOU race allowing file writes outside workspace) remains active for related components; operators must stage pre-upgrade containment tests and apply GHSA mitigations before wide rollout.
-- User impact: Potential workspace/export boundary changes; connector/tool-call semantics may be affected causing CI or containment regressions.
-- Infra implication: Treat as high-priority for sandboxing tests, workspace snapshot before upgrade, and pinning runtime SDKs in connector CI.
+- Recent changes: Codex released rust-v0.173.0 (2026-12-01) — runtime/SDK churn may change streaming and tool-call semantics used by coding-agent connectors. Operators must pin client versions in connector CI, run golden-trace/compatibility smoke tests, and validate workspace export semantics prior to fleet upgrades.
+- Source class: GitHub release
 - Evidence strength: Strong
-- Sources: https://github.com/anthropics/claude-code/releases/tag/v2.1.330 ; https://github.com/advisories/GHSA-5xjx-9qx6-jcrv
+- Source: https://github.com/openai/codex/releases/tag/rust-v0.173.0
+## Claude Code
+- Recent changes: Anthropic released Claude Code v2.1.334 (2026-12-01); a GHSA advisory documents a TOCTOU race enabling file writes outside the workspace — immediate staging and containment tests required before wide rollout.
+- Action: Stage the advisory mitigation, add workspace-escape tests to CI, and quarantine upgrades until verified.
+- Source class: GitHub release + Advisory
+- Evidence strength: Strong
+- Source: https://github.com/anthropics/claude-code/releases/tag/v2.1.334 ; https://github.com/advisories/GHSA-5xjx-9qx6-jcrv
 ## Cursor
 - Category: AI IDE / coding agent
 - Maturity: Widely adopted; vendor active on operational controls

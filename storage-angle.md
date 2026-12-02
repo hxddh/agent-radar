@@ -2159,3 +2159,16 @@ Rationale: Wikimedia/OpenAI agent edits incident shows triage and legal teams ne
 - Continuum export defaults (2026-12-01): With AWS Continuum preview, platform-managed exporter defaults are likely to become primary sinks for agent artifacts (canvases, workspace snapshots, logs). Implication: map Continuum default buckets and ACLs to compliance diagrams and ensure staging audit before onboarding. Evidence strength: Strong. Watch trigger: documentation or preview UI exposing default export endpoint names. Source: https://aws.amazon.com/about-aws/whats-new/2026/12/aws-continuum-for-agents-gated-preview/
 
 - Detect-agent → retention flips (2026-12-01): Vercel's detect-agent runtime can flip server-side routing between human and agent artifact collectors; false detection alters retention and forensic readiness. Implication: validate detect-agent heuristics and map detection→exporter routing rules. Evidence strength: Strong. Watch trigger: changelog entry altering detect-agent heuristics or a change in exporter routing defaults. Source: https://www.npmjs.com/package/%40vercel/detect-agent
+
+
+- Long-context session checkpoints (Mistral GLM-5.4)
+  - Implication: 1M-token contexts increase transient object-store usage and demand chunked streaming + resumable upload support for session checkpoints; recommend enabling on-the-fly compression and retention caps for in-progress sessions.
+  - Evidence strength: Strong (vendor blog)
+  - Source: https://mistral.ai/news/glm-5-4/
+  - Watch trigger: spike in per-session multi-GB uploads or increased frequency of resumable upload events in telemetry.
+
+- Persistent canvases as canonical artifacts (Cursor incident)
+  - Implication: treat IDE canvases and extension-created artifacts as primary export targets in compliance diagrams; ensure canvases are bound to tenant ACLs and included in forensic snapshots.
+  - Evidence strength: Strong (vendor)
+  - Source: https://cursor.com/blog/security-incident-update
+  - Watch trigger: discovery of unlogged canvas exports or cross-tenant canvas references in audit logs.
