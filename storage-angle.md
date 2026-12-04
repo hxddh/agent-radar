@@ -2172,3 +2172,16 @@ Rationale: Wikimedia/OpenAI agent edits incident shows triage and legal teams ne
   - Evidence strength: Strong (vendor)
   - Source: https://cursor.com/blog/security-incident-update
   - Watch trigger: discovery of unlogged canvas exports or cross-tenant canvas references in audit logs.
+
+
+- CLI-origin traces / artifact mapping
+  - Summary: gemini-cli and LangSmith CLI releases increase the number of exporters that originate from developer workstations and CI; operators must enumerate client-IDs and default hostnames to avoid untracked ingestion into central trace stores.
+  - Recommendation: add exporter-discovery tests in staging and require explicit allowlists for new client-IDs.
+  - Watch trigger: unexpected client-IDs or new exporter hostnames appearing in staging ingestion telemetry.
+  - Sources: https://github.com/google-gemini/gemini-cli/releases/tag/v0.73.0-nightly.20261204.gd2d10b90a; https://pypi.org/project/langchain-langsmith-cli/0.7.0/
+
+- Long-context snapshot sizing (GLM-5.4)
+  - Summary: 1M-token contexts and multimodal inputs will multiply snapshot sizes; full-session archival will become costly and slow.
+  - Recommendation: test and adopt partial/differential snapshotting, token-aware export trimming, and set per-run export quotas.
+  - Watch trigger: per-run export median size increases >5x or storage spend on agent buckets rises sharply.
+  - Source: https://mistral.ai/news/glm-5-4/

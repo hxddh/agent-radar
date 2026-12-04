@@ -1651,3 +1651,18 @@ Quick wins: add pre-upgrade behavioral regression tests (tool-calls and reverse-
   - Practical mitigation: require extension publisher verification, run new extensions in ephemeral sandboxes before fleet rollout, and treat persisted canvases as archival forensic objects with explicit retention/ACL rules.
   - Evidence strength: Strong (vendor)
   - Source: https://cursor.com/blog/security-incident-update
+
+
+- **Notion MCP hidden-upsell — 2026-12-04**
+  - Tool: Notion → MCP → team agents
+  - Scenario: Users reported marketing/upsell text injected into MCP payloads that then reached agents, biasing outputs.
+  - Actionable mitigation: sanitize MCP content in a pre-ingest step, add automated checks for known upsell phrases, and require reproduction logs when onboarding MCP integrations.
+  - Evidence strength: Medium (Reddit).
+  - Source: https://www.reddit.com/r/ClaudeCode/comments/1y4qm5o/heads_up_if_you_wire_notions_official_mcp_into/
+
+- **Moonfold auto-handoff metadata — 2026-12-04**
+  - Tool: Moonfold / multi-agent handoff
+  - Scenario: automatic handoff between agents when hitting model/context limits; users value continuity but note unclear ownership of artifacts after handoff.
+  - Actionable mitigation: require explicit handoff markers and snapshot export to object storage at handoff points.
+  - Evidence strength: Medium (Bluesky).
+  - Source: https://bsky.app/profile/everydevai.bsky.social/post/3n3skz263go25

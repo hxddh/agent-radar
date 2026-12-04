@@ -1540,3 +1540,12 @@ Evidence: community reports of connector regressions (Reddit) + multiple vendor 
   - Should promote to playbook? yes
   - Source: https://e2b.dev/resources/introducing-e2b-workload-identity ; https://e2b.dev/resources/run-ai-generated-code-safely
   - Actionable steps: (1) issue per-sandbox short-lived tokens, (2) require signed workload attestation before granting outbound cloud credentials, (3) log attestation and identity mapping in exporter traces.
+
+
+## E2B-style sandbox checklist (candidate playbook)
+
+- When useful: running AI-generated code or third-party repo builds in CI/staging before production rollout.
+- Checklist: use microVM-based sandboxes, restrict egress to allowlisted hosts, use ephemeral workload identity (short-lived creds), snapshot console & FS artifacts to object storage, and require automated malware/IO checks post-run.
+- Evidence: E2B safe-run guidance and multiple community sandboxes (E2B resources). Evidence strength: Strong/Medium.
+- Should promote to playbook? yes (promote once we verify integration steps across our standard cloud images).
+- Source: https://e2b.dev/resources/run-ai-generated-code-safely

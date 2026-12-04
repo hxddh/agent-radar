@@ -880,3 +880,11 @@ replace_section anchor: `## Cloudflare Agents (agents@0.22.0)`
 - Evidence strength: Strong (vendor product page + Reuters coverage).  
 - Follow-up: map wallet webhook endpoints, default retention/receipt policies, and admin-revocation flows; add wallet-related incidents to playbook runbooks.  
 - Source: https://openai.com/index/introducing-chatgpt-wallet
+
+
+## Google — Gemini CLI (nightly)
+
+- What it is: Google-provided command-line tooling for Gemini-based agent dev and local runners; nightly pushes expand local dev ergonomics and exporter surfaces.
+- Why it matters: CLI-driven agent workflows change the origin of traces/artifacts (developer machines and CI) and therefore where operators must map retention and RBAC controls; treats gemini-cli releases as staging-risk events.
+- Evidence strength: Strong (official GitHub release).
+- Source: https://github.com/google-gemini/gemini-cli/releases/tag/v0.73.0-nightly.20261204.gd2d10b90a
