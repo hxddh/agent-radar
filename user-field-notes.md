@@ -1666,3 +1666,8 @@ Quick wins: add pre-upgrade behavioral regression tests (tool-calls and reverse-
   - Actionable mitigation: require explicit handoff markers and snapshot export to object storage at handoff points.
   - Evidence strength: Medium (Bluesky).
   - Source: https://bsky.app/profile/everydevai.bsky.social/post/3n3skz263go25
+
+
+- **Notion MCP hidden-upsell (2026-12-05):** Public Reddit field report warns that wiring Notion's MCP into agent contexts can surface marketing/upsell instructions that bias agent outputs. Evidence strength: Medium (Reddit). Operational note: add a preprocessing sanitizer to strip marketing/upsell content from MCP-provided context before handing it to agents; log removed sections for audit. Source: https://www.reddit.com/r/ClaudeCode/comments/1y4qm5o/heads_up_if_you_wire_notions_official_mcp_into/
+
+- **Honeytoken detection trial (2026-12-05):** Bluesky operator proposed per-session honeytokens in sandboxes to detect reads outside allowed scopes; quick trial recommended in staging. Evidence strength: Medium (Bluesky). Action: schedule a honeytoken + auto-snapshot trial for next staging cycle. Source: https://bsky.app/profile/phi.zzstoatzz.io/post/3n3ssj47fyp27
