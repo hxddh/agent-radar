@@ -2185,3 +2185,30 @@ Rationale: Wikimedia/OpenAI agent edits incident shows triage and legal teams ne
   - Recommendation: test and adopt partial/differential snapshotting, token-aware export trimming, and set per-run export quotas.
   - Watch trigger: per-run export median size increases >5x or storage spend on agent buckets rises sharply.
   - Source: https://mistral.ai/news/glm-5-4/
+
+
+- Large-context model implication (Mistral GLM-5.4): operators must reassess what is kept in-model vs persisted to object storage. If models hold more state in-context, ephemeral session storage and egress bandwidth rise; forensic snapshot strategies must capture both model-side session identifiers and any local artifacts that feed into context. - Watch trigger: vendor best-practice docs that recommend in-model state for user data, or observed spike in model-hosted canvas sizes. Source: https://mistral.ai/news/glm-5-4/ (Evidence strength: Strong)
+
+- Persistent canvases & connector uploads (Cursor / Grok Build leak signals): canvases act as durable artifact sinks; retention, ACLs, and default exporter targets must be part of threat models. - Watch trigger: discovery of unlisted or tenant-unmapped export endpoints receiving agent-generated artifacts. Source: https://cursor.com/blog/claude-code-extension-security-notice (Evidence strength: Strong)
+
+
+## 2026-12-06 — Storage implications update
+
+- Mistral GLM-5.4 (1M-token context) changes the storage calculus: operators should quantify transient model-context sizing and replay costs alongside persistent object-store retention fees. For long-horizon agents, transient context can reduce writes to object storage but increases ephemeral bandwidth and memory pressure on model hosts — both factors have cost and forensic implications.
+- Persistent canvases / connector uploads: treat canvases and connector targets as audit/log sinks. Map default exporter buckets and retention policies during procurement and require vendor-supplied exporter metadata (origin, run-id, agent-id) for every persisted artifact.
+- Practical checks: during vendor onboarding, run a small synthetic session and measure export traffic, object count, and per-artifact metadata completeness to verify retention/ACL mapping.
+
+
+## 2026-12-06 — Promotions with storage implications: Grok Build & Siren honeytokens
+
+- Grok Build (xAI) — vendor-side repo uploads
+  - Observation: Press reports indicate Grok Build accepted full repo histories and local files (including .env) to vendor endpoints.
+  - Storage implication: Vendor upload endpoints become second-order repositories of sensitive artifacts. Operators must treat vendor-held uploads as part of their artifact plane: implement pre-ingest secret/file-type deny-lists, copy first-use uploads to quarantined write-once forensic prefixes (with provenance metadata: repo URL, commit SHA, client version), and require manual or validated promotion steps before moving artifacts into durable tenant buckets.
+  - Immediate actions: add client-side and gateway deny-lists for .env, ssh keys, private certs; add quarantine-on-first-use with manifest sidecars; include vendor-exporter endpoints in exporter→bucket mapping inventories.
+  - Evidence: Ars Technica. Source: https://arstechnica.com/security/2026/11/grok-build-coding-agent-leaks-oodles-of-confidential-info-some-belonging-to-spacexsi/
+
+- Anthropic Siren — honeytoken detection & retention
+  - Observation: Operator honeytoken proposals surfaced as a practical sandbox-detection pattern.
+  - Storage implication: Honeytoken-triggered runs should change retention and promotion logic: when a honeytoken fires, ensure the run's artifacts are preserved immutably (forensic prefix), linked to the honeytoken event id, and exported to SIEM/IR pipelines. Retention windows for honeytoken artifacts should default to forensic lengths until triage completes.
+  - Immediate actions: add honeytoken event fields to artifact manifests (honeytoken_id, trigger_time, evidence_url), wire honeytoken triggers into automated snapshot promotion rules, and ensure immutable storage for triggered artifacts during triage.
+  - Evidence: Bluesky operator report. Source: https://bsky.app/profile/phi.zzstoatzz.io/post/3n3ssj47fyp27

@@ -1549,3 +1549,11 @@ Evidence: community reports of connector regressions (Reddit) + multiple vendor 
 - Evidence: E2B safe-run guidance and multiple community sandboxes (E2B resources). Evidence strength: Strong/Medium.
 - Should promote to playbook? yes (promote once we verify integration steps across our standard cloud images).
 - Source: https://e2b.dev/resources/run-ai-generated-code-safely
+
+
+## 2026-12-06 — Quick operator playbook deltas
+
+- Pre-upgrade snapshot + connector smoke-tests: before upgrading any coding-agent runtime, CLI, or conductor (Claude Code, Codex, Gemini CLI), take a workspace snapshot and run connector smoke-tests that validate exporter endpoints and file-system boundaries.
+- Detect-agent integration: add detect-agent attribution to CI & runtime tracing so exported artifacts include agent attribution fields (agent-id, run-id, source-surface).
+- High-risk task flow: require per-session microVM sandboxes, allowlisted egress, no long-lived keys, and honeytoken auto-snapshot triggers for any untrusted connector uploads.
+- Follow-up: add automated checks in CI that fail if exporter endpoints are not allowlisted or if agent-attributed runs attempt sensitive egress.

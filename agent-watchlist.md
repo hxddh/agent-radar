@@ -50,15 +50,9 @@ Track mainstream AI Agents and emerging candidates. Keep entries concise, source
 - Recent changes: No dated vendor changelog since 2026-09-13. Deprioritized for active promotion; continue to watch for framework-stabilizing releases or operator writeups.
 - Stale check: deprioritized 2026-11-22
 ## Raycast AI
-- Category: Desktop/IDE agent
-- Recent changes: No dated public update since 2026-09-13. Deprioritized for active promotion; monitor for governance controls and desktop containment features.
-- replace_section anchor: `## Raycast AI`
+- Recent changes: No dated vendor changelog or release since 2026-09-13. Raycast's AI/agent features remain of interest for IDE-to-automation UX, but absent a dated release or operator case study this run we mark it deprioritized for active promotion. Follow-up: periodic (weekly->monthly) check of Raycast release notes and extension marketplace permissions; actionable trigger: a dated vendor changelog or a multi-platform field report. - Evidence strength: stale. - last_checked_at: 2026-12-06
 ## Vercel AI / Sandbox-Related Agent Workflow
-- Category: Sandbox / managed agents
-- Maturity: GA/active for managed sandbox use-cases
-- Recent changes: Vercel agent-browser v0.39.0 and sandbox-memory/observability updates observed (2026-10); operators should parse changelog diffs for retention/observability defaults, map preview export sinks to short‑TTL object storage, and re-run deployment tests in staging. Evidence strength: Strong
-- Action: review Vercel sandbox export TTL defaults and integrate their export hooks into retention playbooks.
-- replace_section anchor: `## Vercel AI / Sandbox-Related Agent Workflow`
+- Recent changes: Vercel agent-browser and detect-agent primitives surfaced in repo releases and npm packages (agent-browser, detect-agent, ai runtime updates). Impact: vendor-level detect-agent hooks and runtime updates change attribution and exporter metadata; check exporter hook changes and canvas persistence defaults when upgrading. Action: add detect-agent runtime integration to CI and staging to validate exporter metadata tagging. - Evidence strength: Strong (GitHub). - Source: https://github.com/vercel-labs/agent-browser - last_checked_at: 2026-12-06
 ## Vercel AI / Sandbox-Related Agent Workflow
 
 - What it is: Vercel's AI Gateway, SDK and sandbox integrations for deploying agent workloads and vision models at the edge.
@@ -66,6 +60,7 @@ Track mainstream AI Agents and emerging candidates. Keep entries concise, source
 - Why it matters: Makes multi-model agent setups and edge sandboxing easier, which increases adoption but requires careful retention/egress policy review. Evidence strength: Strong
 - Action: Test sandbox defaults, retention/egress settings in staging; document model-selection and cost implications for common flows.
 ## Cloudflare Agents / Workers AI Agent Workflow
+- Recent changes: Cloudflare Agents release v0.35.0 (Dec 2026) found in screening pass. Impact: runtime/bundler changes can alter exporter defaults and bundling semantics at the edge; extract release-note deltas that change exporter behavior and multi-tenant ACLs. Action: test multi-tenant ACLs and exporter endpoints in staging before rolling to production. - Evidence strength: Strong (GitHub release). - Source: https://github.com/cloudflare/agents/releases/tag/agents%400.35.0 - last_checked_at: 2026-12-06
 ## Cloudflare Agents / Workers AI Agent Workflow
 
 - What it is: Cloudflare's agent/Workers AI surface, MCP updates, and bot/write-guarding features.
@@ -75,11 +70,7 @@ Track mainstream AI Agents and emerging candidates. Keep entries concise, source
 # Emerging Agents
 
 ## Omnigent
-- What it is: Meta-harness for multi-runtime orchestration, policy enforcement, and verifiable action receipts.
-- Why it matters: Community uptake and OSS alternatives (swarms) suggest meta-harnesses are moving from power-user to broader operator use; they help unify cross-runtime orchestration and audit trails.
-- Freshness: checked 2026-10-04 (community traction observed; no single standard yet)
-- Evidence strength: Medium (community + repo activity)
-- Source: https://github.com/omnigent-ai/omnigent
+- Recent changes: Last documented activity noted 2026-10-04; community uptake in multi-agent OSS swarms observed but no vendor governance or wide operator case study surfaced this run. Status: experimental / deprioritized for short-term promotion. Follow-up: escalate if a public operator migration case appears or if a conformance/governance milestone is published. - Evidence strength: Medium (OSS/social). - last_checked_at: 2026-12-06
 ## Omnigent
 
 - What it is: A meta-harness / policy-enforcement project for orchestrating and constraining multi-agent runs (previously promoted in research-log).
@@ -888,3 +879,31 @@ replace_section anchor: `## Cloudflare Agents (agents@0.22.0)`
 - Why it matters: CLI-driven agent workflows change the origin of traces/artifacts (developer machines and CI) and therefore where operators must map retention and RBAC controls; treats gemini-cli releases as staging-risk events.
 - Evidence strength: Strong (official GitHub release).
 - Source: https://github.com/google-gemini/gemini-cli/releases/tag/v0.73.0-nightly.20261204.gd2d10b90a
+
+
+## Amp
+
+- What it is: Historical/legacy agent product listed on the watchlist.
+- Recent changes: No public dated update since 2026-09-13. Deprioritized for active promotion due to prolonged silence; keep on low‑priority rotation for release-note polling. - Evidence strength: stale. - last_checked_at: 2026-12-06
+
+
+## xAI — Grok Build
+
+- What it is: Grok Build is xAI's coding-agent / developer-workspace integration that can accept developer repositories and workspace snapshots and (per press reports) upload them to vendor endpoints.
+- Why it matters: Press reporting indicates Grok Build accepted full repo histories and local files (including .env), creating vendor-held artifact sinks that can contain secrets and tenant data. This materially raises requirements for pre-ingest scanning, quarantine-on-first-use, and exporter→bucket provenance mapping for any operator using vendor upload flows.
+- Evidence strength: Strong (press).
+- Relevance score: 10
+- Operational impact: Audit client uploader defaults; add client-side deny-lists for sensitive file patterns; implement an automatic quarantine (write-once forensic prefix) for first-copy uploads with provenance metadata (repo URL, commit SHA, client version); require operator approval or validated manifest before promotion to durable tenant buckets.
+- Follow-up needed: request vendor timeline/change-log entries, confirm fixed-client versions or server-side deny rules, and add exporter-to-bucket mapping smoke tests in staging.
+- Source: https://arstechnica.com/security/2026/11/grok-build-coding-agent-leaks-oodles-of-confidential-info-some-belonging-to-spacexsi/
+
+
+## Anthropic — Siren honeytoken defense
+
+- What it is: An operator-proposed honeytoken defense pattern for Anthropic's Siren/sandbox runs: plant decoy artifacts (files, markers) to detect unauthorized sandbox reads/exfiltration.
+- Why it matters: If integrated into operator workflows, honeytokens provide a low-cost detection lever that can trigger automated containment, forensic snapshotting, and SIEM alerts when sandboxes or connectors read unexpected artifacts. This affects retention/promotion rules (treat honeytoken-triggered runs as forensic by default).
+- Evidence strength: Medium (Bluesky operator report).
+- Relevance score: 7
+- Operational actions: Prototype honeytoken workflows in staging, wire honeytoken triggers to retention/promotion logic and SIEM, and request vendor advisory or integration points for deterministic detection in managed sandboxes.
+- Follow-up needed: collect vendor guidance or reproduction notes; test honeytoken false-positive rates and operational runbooks for honeytoken-triggered investigations.
+- Source: https://bsky.app/profile/phi.zzstoatzz.io/post/3n3ssj47fyp27

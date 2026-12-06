@@ -126,3 +126,16 @@ Operational signal (2026-10-17): community posts and operator smoke runs should 
 
 - Langfuse (promoted)
   - Why it matters for the radar: trace/telemetry gateway that standardizes prompt-run traces and can materially improve automated retention/promotion workflows and alerting for unexpected artifact writes. Reinforces Thesis 3 (evaluation/observability) and Thesis 5 (storage as artifact plane). Relevance: 8. Source: https://github.com/langfuse/langfuse
+
+
+### 2026-12-06 Promotions — quick notes
+
+- xAI Grok Build (promoted)
+  - Why it matters: Press evidence that Grok Build uploads local repo blobs and .env files to vendor endpoints turns vendor upload sinks into sensitive artifact stores. This reinforces Thesis 5 (object storage as artifact plane) and Thesis 9 (containment/security) by making exporter→bucket mapping and pre-ingest controls operational necessities.
+  - Relevance: 10
+  - Evidence: Ars Technica. Source: https://arstechnica.com/security/2026/11/grok-build-coding-agent-leaks-oodles-of-confidential-info-some-belonging-to-spacexsi/
+
+- Anthropic — Siren honeytoken (promoted)
+  - Why it matters: Practical honeytoken defenses for sandboxes materially change detection and forensic workflows; they are an operator-actionable containment primitive that should be prototyped and integrated into retention/promotion playbooks.
+  - Relevance: 7
+  - Evidence: Bluesky operator report. Source: https://bsky.app/profile/phi.zzstoatzz.io/post/3n3ssj47fyp27

@@ -5589,3 +5589,47 @@ Notes:
 - **Cloudflare agents@0.35.0 (scr-cloudflare-agents-2026-12-05):** Why it matters: runtime/bundler changes can alter exporter defaults and bundling semantics. Evidence strength: Strong (GitHub release). Promotion_status: candidate. Follow-up needed: extract release-note deltas that change exporter behavior and test multi-tenant ACLs. candidate_seen_at: 2026-12-05; last_checked_at: 2026-12-05; defer_count: 0; stale_after_days: 30. Source: https://github.com/cloudflare/agents/releases/tag/agents%400.35.0
 
 - **Quick follow-up: OpenAI Codex rust-v0.176.0-alpha.16 (scr-codex-prerelease-2026-12-05):** Why it matters: SDK/runtime churn; requires compatibility validation. Evidence strength: Strong (GitHub). Promotion_status: candidate. Follow-up needed: add to connector CI smoke-tests. candidate_seen_at: 2026-12-05; last_checked_at: 2026-12-05; defer_count: 0; stale_after_days: 30. Source: https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.16
+
+
+- **OpenAI+Anthropic joint crypto statement** (scr-1a2b3c4): Why it matters: cross-vendor coordination on signing/verification and key rotation will affect operator verifier upgrades and SDKs. Evidence strength: Strong; promotion_status: candidate; follow-up: map places that consume signed artifacts and plan verifier rollouts. Source: https://openai.com/index/joint-statement-recent-advances-cryptography
+  - candidate_seen_at: 2026-12-06; last_checked_at: 2026-12-06; defer_count: 0; stale_after_days: 30
+
+- **Mistral — GLM-5.4 (1M token context)** (scr-9a0b1c2): Why it matters: large context changes storage/streaming/retention tradeoffs for long-horizon agents. Evidence strength: Strong; promotion_status: candidate; follow-up: test exporter→object-store flows and quantify transient storage. Source: https://mistral.ai/news/glm-5-4/
+  - candidate_seen_at: 2026-12-06; last_checked_at: 2026-12-06; defer_count: 0; stale_after_days: 30
+
+- **Vercel — agent-browser / detect-agent tooling surfaced** (scr-1a2b3c4): Why it matters: vendor detection primitives change how agent sessions are attributed and how exporters should tag artifacts. Evidence strength: Strong; promotion_status: candidate; follow-up: add detect-agent hooks to CI. Source: https://github.com/vercel-labs/agent-browser
+  - candidate_seen_at: 2026-12-06; last_checked_at: 2026-12-06; defer_count: 0; stale_after_days: 30
+
+- **google/gemini-cli nightly (v0.73.0-nightly.20261206...)** (scr-2b3c4d5): Why it matters: CLI defaults can produce new exporter origins; test CI defaults. Evidence strength: Strong; promotion_status: candidate; Source: https://github.com/google-gemini/gemini-cli/releases/tag/v0.73.0-nightly.20261206.g8ba1fdb29
+  - candidate_seen_at: 2026-12-06; last_checked_at: 2026-12-06; defer_count: 0; stale_after_days: 30
+
+- **Cursor — malicious Claude Code VS Code extension notice** (scr-cursor-2026-11): Why it matters: marketplace supply-chain and persistent canvas risks require extension provenance checks. Evidence strength: Strong; promotion_status: candidate; Source: https://cursor.com/blog/claude-code-extension-security-notice
+  - candidate_seen_at: 2026-12-06; last_checked_at: 2026-12-06; defer_count: 0; stale_after_days: 30
+
+
+- **Corroboration updates (2026-12-06 pass)**: consolidated runner findings and actions.
+
+  - **Mistral — GLM-5.4 (scr-9a0b1c2)**: primary vendor page located and evidence strength set to Strong; follow-up: quantify transient storage / exporter traffic for 1M-context sessions. Source: https://mistral.ai/news/glm-5-4/; candidate_seen_at: 2026-12-02; last_checked_at: 2026-12-06; promotion_status: candidate; defer_count: 0; stale_after_days: 30.
+
+  - **OpenAI + Intuit — NightFalcon (scr-6c2a8d4)**: primary customer-story located (OpenAI business customer stories). Evidence strength: Strong for operational playbook extraction. Action: extract NightFalcon guardrail patterns for playbook inclusion. Source: https://openai.com/business/customer-stories/intuit; candidate_seen_at: 2026-12-04; last_checked_at: 2026-12-06; promotion_status: corroborated; defer_count: 0.
+
+  - **Vercel — agent-browser / detect-agent (scr-1a2b3c4)**: repo & release pages located; evidence strength: Strong (GitHub). Action: add detect-agent integration to CI guardrails. Source: https://github.com/vercel-labs/agent-browser; candidate_seen_at: 2026-12-06; last_checked_at: 2026-12-06; promotion_status: candidate; defer_count: 0.
+
+  - **ai-session-search 1.1.0rc3 (PyPI)**: primary PyPI page located; evidence strength: Medium; follow-up: verify claimed exporter/CLI deltas in release notes. Source: https://pypi.org/project/ai-session-search/1.1.0rc3/; candidate_seen_at: 2026-12-06; last_checked_at: 2026-12-06; promotion_status: candidate; defer_count: 0.
+
+  - **prism-verify 1.7.2 (PyPI)**: primary PyPI page located; evidence strength: Medium; follow-up: check runtimes for integration patterns and any vendor endorsements. Source: https://pypi.org/project/prism-verify/1.7.2/; candidate_seen_at: 2026-12-06; last_checked_at: 2026-12-06; promotion_status: candidate; defer_count: 0.
+
+  - **detect-coding-agent (crates.io)**: primary crates.io page located; evidence strength: Medium; action: test detection efficacy in CI with common agents. Source: https://crates.io/crates/detect-coding-agent; candidate_seen_at: 2026-12-06; last_checked_at: 2026-12-06; promotion_status: candidate; defer_count: 0.
+
+  - **@weave_protocol/ward (npm)**: primary npm listing located; evidence strength: Medium; action: evaluate WARD.md for VCS-based policy enforcement. Source: https://www.npmjs.com/package/%40weave_protocol/ward; candidate_seen_at: 2026-12-06; last_checked_at: 2026-12-06; promotion_status: candidate; defer_count: 0.
+
+  - **Notion MCP hidden-upsell (scr-notion-mcp-upsell-2026-11-30)**: Reddit thread located (evidence strength: Medium). Corroboration status: pending-official — multi-platform corroboration required before promotion. Source: https://www.reddit.com/r/ClaudeCode/comments/1y4qm5o/heads_up_if_you_wire_notions_official_mcp_into/; candidate_seen_at: 2026-11-30; last_checked_at: 2026-12-06; promotion_status: candidate (corroboration pending); defer_count: 1; stale_after_days: 14.
+
+  - **Gaps / follow-up needed**: obtain an official Google Workspace notice if the MCP mandate is real; request vendor advisories for any managed-sandbox incidents tied to OpenHands / WorkOS threads; quantify Mistral GLM-5.4 transient storage costs and exporter impact.
+
+- Note: screening snapshot used for this pass is automation/screening/2026-12-06.json. If additional live verification is required (e.g., vendor changelog not included above), record follow-up in the next run.
+
+
+- **Grok Build connector leak (scr-grok-build-2026-12-05):** promotion_status: promoted; reason: Strong press evidence (Ars Technica) that Grok Build accepted full repo histories and local .env files to vendor endpoints, creating vendor-held artifact sinks and raising immediate storage/forensics risk. Actions: added to agent-watchlist.md and storage-angle.md; recommended immediate pre-ingest deny-lists, quarantine-on-first-use, and exporter→bucket mapping audits. candidate_seen_at: 2026-12-05; last_checked_at: 2026-12-06; defer_count: 0; stale_after_days: 30. Source: https://arstechnica.com/security/2026/11/grok-build-coding-agent-leaks-oodles-of-confidential-info-some-belonging-to-spacexsi/
+
+- **Anthropic Siren sandbox honeytoken follow-up (scr-siren-honeytoken-2026-12-05):** promotion_status: promoted; reason: Operator honeytoken pattern has a clear, direct infrastructure implication (sandbox detection → forensic promotion) despite Medium evidence; recommended prototyping honeytoken flows in staging and integrating triggers with SIEM and retention rules. candidate_seen_at: 2026-12-05; last_checked_at: 2026-12-06; defer_count: 0; stale_after_days: 14. Source: https://bsky.app/profile/phi.zzstoatzz.io/post/3n3ssj47fyp27

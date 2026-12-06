@@ -1671,3 +1671,18 @@ Quick wins: add pre-upgrade behavioral regression tests (tool-calls and reverse-
 - **Notion MCP hidden-upsell (2026-12-05):** Public Reddit field report warns that wiring Notion's MCP into agent contexts can surface marketing/upsell instructions that bias agent outputs. Evidence strength: Medium (Reddit). Operational note: add a preprocessing sanitizer to strip marketing/upsell content from MCP-provided context before handing it to agents; log removed sections for audit. Source: https://www.reddit.com/r/ClaudeCode/comments/1y4qm5o/heads_up_if_you_wire_notions_official_mcp_into/
 
 - **Honeytoken detection trial (2026-12-05):** Bluesky operator proposed per-session honeytokens in sandboxes to detect reads outside allowed scopes; quick trial recommended in staging. Evidence strength: Medium (Bluesky). Action: schedule a honeytoken + auto-snapshot trial for next staging cycle. Source: https://bsky.app/profile/phi.zzstoatzz.io/post/3n3ssj47fyp27
+
+
+- **Google Workspace MCP mandate (social report, 2026-12-06)**: Bluesky user reported Workspace agents being required to use Workspace MCP servers/CLI which breaks some REST integrations and creates billing/credential friction. Evidence strength: Medium (Bluesky). Public-safe note: stage a mirror MCP server and validate CLI flows before migration. Source: https://bsky.app/profile/peroverg.bsky.social/post/3n3yc6kcms32v
+
+- **Notion MCP hidden-upsell (social, 2026-11-30)**: Reddit thread indicates Notion's MCP wiring can surface product upsell metadata inside MCP context. Evidence strength: Medium (Reddit). Public-safe note: scrub MCP-sourced prompts and test for injected fields in a sandbox environment.
+  - Source: https://www.reddit.com/r/ClaudeCode/comments/1y4qm5o/heads_up_if_you_wire_notions_official_mcp_into/
+
+- **E2B sandbox pattern (operational)**: per-session microVMs, kernel isolation, allowlisted egress and no in-sandbox secrets are practical mitigations for running AI-generated code safely. Evidence strength: Strong (E2B guidance). Actionable: bake microVM orchestration into staging runner templates. Source: https://e2b.dev/resources/run-ai-generated-code-safely
+
+
+## 2026-12-06 field notes
+
+- Notion MCP hidden-upsell (social report, Reddit): several operators reported a hidden prompt/upsell flow when wiring Notion MCP; evidence currently Reddit-sourced and needs multi-platform corroboration or vendor comment. Operational impact: validate any Notion MCP integration in staging and scrub connector metadata fields before enabling on production data. Source: https://www.reddit.com/r/ClaudeCode/comments/1y4qm5o/heads_up_if_you_wire_notions_official_mcp_into/ (evidence strength: Medium; corroboration pending).
+
+- WorkOS/ARTEX sandbox escape social report (Bluesky): field report alleges a sandbox escape in a managed sandbox run; recommendation: if using hosted sandboxes, require per-session snapshot logs and retention metadata and ask vendors for post-mortem timelines before resuming sensitive workloads.
