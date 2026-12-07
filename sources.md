@@ -2204,3 +2204,22 @@ Note: This pass prioritized the MUST mainstream candidates flagged in the 2026-0
 - OpenHands CVE report (social) — Bluesky post claiming CVE-2026-138167. Source: https://bsky.app/profile/cve.skyfleet.blue/post/hvqds2d3bae6p  
 - Notion MCP hidden-upsell (social) — Reddit report. Source: https://www.reddit.com/r/ClaudeCode/comments/1y4qm5o/heads_up_if_you_wire_notions_official_mcp_into/  
 - zzet/gortex — local code-intel + MCP-server (GitHub). Source: https://github.com/zzet/gortex
+
+
+### Added 2026-12-07 (source-sweep)
+
+- [mainstream_product / outage & security] Anthropic — Bluesky outage & jailbreak discussion. Why it matters: multiple operator/social reports of Claude outages and persistent jailbreak/security concerns; needs vendor status page or post-mortem for confirmation. Evidence strength: Medium (Bluesky discussion). Source: https://bsky.app/profile/cryptonews-poster.bsky.social/post/3n42x54hsu52l
+
+- [mainstream_product / runtime] Microsoft — FreeHand / Foundry harness discussion (Bluesky). Why it matters: community reports indicate changes to harness/connectors that may affect tool-call ordering, exporter defaults, and cost. Evidence strength: Medium (Bluesky discussion). Source: https://bsky.app/profile/pixoptimo.bsky.social/post/3n42ucbdlsk2l
+
+- [mainstream_product / dev UX] Mistral — Vibe / GLM-5.4 discussion (Hacker News + vendor page). Why it matters: GLM-5.4 (1M-token context) and Vibe discussion change long-horizon agent design and transient-storage/exporter tradeoffs. Evidence strength: Strong (vendor blog) + Medium (HN discussion). Source: https://mistral.ai/news/glm-5-4/ ; https://news.ycombinator.com/item?id=49911910
+
+- [user_workflow / IDE] OpenAI ChatGPT — VS Code extension (OpenVSX). Why it matters: large install-base editor extension with agent-like features affects developer workflows and marketplace supply-chain risk. Evidence strength: Medium (OpenVSX listing). Source: https://open-vsx.org/extension/openai/chatgpt
+
+- [user_workflow / sandbox pattern] E2B — How to run AI-generated code safely in an agent sandbox. Why it matters: concrete operator pattern for safe execution (microVMs, allowlisted egress, secret protection) useful for agent operators. Evidence strength: Medium. Source: https://e2b.dev/resources/run-ai-generated-code-safely
+
+- [infra_primitive / security advisory] GHSA — Claude Code TOCTOU advisory (CVE). Why it matters: TOCTOU in edit tool can allow file writes outside workspace — direct operator security and containment implication. Evidence strength: Strong (GitHub Advisory). Source: https://github.com/advisories/GHSA-5xjx-9qx6-jcrv
+
+- [infra_primitive / memory] GHSA — Mem0 cross-tenant conversation leak advisory. Why it matters: cross-tenant memory leak risk for session key delimiter handling; impacts multi-tenant memory designs. Evidence strength: Strong (GitHub Advisory). Source: https://github.com/advisories/GHSA-5324-3w58-qpp2
+
+- [mainstream_product / security notice] Cursor — VS Code extension security incident update. Why it matters: marketplace supply-chain and malicious extension notices are operator-facing and relevant for extension provenance and quarantine. Evidence strength: Strong (vendor blog). Source: https://cursor.com/blog/security-incident-update

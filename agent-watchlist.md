@@ -758,12 +758,11 @@ replace_section anchor: `## Cloudflare Agents (agents@0.22.0)`
 
 
 ## Microsoft — Foundry (Hosted Agents & Dev Pack)
-- Recent changes: Microsoft published guidance and launched a hosted Foundry Agent Service and developer pack (2026-11). Foundry's hosted model introduces default export targets and managed compute options; operators should extract export endpoints, default retention settings, and treat vendor-managed exporters as primary artifact sinks in compliance diagrams.
-- Action: Pin Foundry SDKs in CI, add pre-upgrade compatibility gates, and validate browser-automation tool-call scopes in staging before production rollout.
-- Evidence strength: Strong (Microsoft DevBlogs)
-- Source: https://devblogs.microsoft.com/foundry/hosted-agents-private-network-setup/
-
-
+- Recent changes: Community discussion (Bluesky) flagged changes to Microsoft FreeHand/Foundry harness semantics that can alter tool-call timing and exporter defaults; operators should pin SDKs and add upgrade-time smoke tests that assert exporter behaviour and connector compatibility.
+- Action: add FreeHand-specific connector smoke-tests to CI; extract default exporter endpoints and retention settings from vendor docs during staging upgrades.
+- Source class: social / discussion
+- Evidence strength: Medium
+- Source: https://bsky.app/profile/pixoptimo.bsky.social/post/3n42ucbdlsk2l
 ## BrowserStack — @browserstack/mcp-server
 
 - What it is: BrowserStack's MCP-server package that changes how browser-based MCP clients integrate with MCP servers and where artifacts/executions originate.

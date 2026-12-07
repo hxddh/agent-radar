@@ -1686,3 +1686,13 @@ Quick wins: add pre-upgrade behavioral regression tests (tool-calls and reverse-
 - Notion MCP hidden-upsell (social report, Reddit): several operators reported a hidden prompt/upsell flow when wiring Notion MCP; evidence currently Reddit-sourced and needs multi-platform corroboration or vendor comment. Operational impact: validate any Notion MCP integration in staging and scrub connector metadata fields before enabling on production data. Source: https://www.reddit.com/r/ClaudeCode/comments/1y4qm5o/heads_up_if_you_wire_notions_official_mcp_into/ (evidence strength: Medium; corroboration pending).
 
 - WorkOS/ARTEX sandbox escape social report (Bluesky): field report alleges a sandbox escape in a managed sandbox run; recommendation: if using hosted sandboxes, require per-session snapshot logs and retention metadata and ask vendors for post-mortem timelines before resuming sensitive workloads.
+
+
+- Sandbox CI template (practical operator note) — 2026-12-07
+  - Why: reduce blast radius when agents run generated code in CI/staging.
+  - Pattern: run agent-executed tests in an ephemeral container or microVM with the repo mounted read-only and network disabled except an allowlisted proxy; rotate ephemeral env secrets; capture export manifests and push to short-TTL object manifests for forensic replay.
+  - Quick commands (public-safe examples):
+    - docker run --rm --network=none -v $(pwd):/workspace:ro my-sandbox-image /bin/bash -lc "cd /workspace && ./run_agent_tests.sh"
+    - Or use a Firecracker microVM image and only open necessary egress through a controlled proxy.
+  - Source: E2B operator guide — https://e2b.dev/resources/run-ai-generated-code-safely
+  - Evidence strength: Medium

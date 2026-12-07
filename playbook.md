@@ -1557,3 +1557,17 @@ Evidence: community reports of connector regressions (Reddit) + multiple vendor 
 - Detect-agent integration: add detect-agent attribution to CI & runtime tracing so exported artifacts include agent attribution fields (agent-id, run-id, source-surface).
 - High-risk task flow: require per-session microVM sandboxes, allowlisted egress, no long-lived keys, and honeytoken auto-snapshot triggers for any untrusted connector uploads.
 - Follow-up: add automated checks in CI that fail if exporter endpoints are not allowlisted or if agent-attributed runs attempt sensitive egress.
+
+
+## Sandbox CI: ephemeral-run + allowlist (candidate playbook) — 2026-12-07
+
+- When useful: any pipeline that allows an agent to generate or execute code (pre-merge tests, automated refactors, repo-modifying agent tasks).
+- Steps:
+  1. Gate agent-run workflows to a sandbox runner (microVM or isolated container).
+  2. Mount repository read-only; run tests inside sandbox; do not inherit host secrets.
+  3. Disable network by default; provide allowlisted egress to artifact-store / tracer endpoints only.
+  4. Capture export manifest and send to a short-TTL object-store namespace; flag any unexpected outbound endpoints for human review.
+- Evidence: E2B guide + Modal sandbox patterns
+- Should promote to playbook? yes (candidate)
+- Source: https://e2b.dev/resources/run-ai-generated-code-safely
+- Evidence strength: Medium

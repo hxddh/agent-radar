@@ -2212,3 +2212,17 @@ Rationale: Wikimedia/OpenAI agent edits incident shows triage and legal teams ne
   - Storage implication: Honeytoken-triggered runs should change retention and promotion logic: when a honeytoken fires, ensure the run's artifacts are preserved immutably (forensic prefix), linked to the honeytoken event id, and exported to SIEM/IR pipelines. Retention windows for honeytoken artifacts should default to forensic lengths until triage completes.
   - Immediate actions: add honeytoken event fields to artifact manifests (honeytoken_id, trigger_time, evidence_url), wire honeytoken triggers into automated snapshot promotion rules, and ensure immutable storage for triggered artifacts during triage.
   - Evidence: Bluesky operator report. Source: https://bsky.app/profile/phi.zzstoatzz.io/post/3n3ssj47fyp27
+
+
+- 2026-12-07: Large-context sessions (Mistral GLM-5.4) — implications
+  - Observation: 1M-token context sessions will produce larger transient snapshots and increase PUT/egress volumes during long-horizon runs.
+  - Implication: operators should budget transient object-store throughput and implement stitching/checkpointing of session snapshots instead of writing monolithic session dumps to long-term buckets.
+  - Recommended quick checks: monitor per-session PUT counts and average session bytes; set alerts for spikes above baseline (e.g., 10x normal session size).
+  - Watch trigger: consistent per-session object-store writes >100MB or many PUTs within a single session.
+  - Source: https://mistral.ai/news/glm-5-4/
+
+- 2026-12-07: Vendor upload sinks & canvases (Cursor + prior Grok Build precedent)
+  - Observation: vendor endpoints (canvas uploads, repo-upload features) continue to act as artifact sinks that must be included in retention/forensics diagrams.
+  - Implication: add vendor upload endpoints to exporter maps and apply retention/ACL rules, because these stores are now often the most complete session artifacts.
+  - Watch trigger: discovery of automatic repo uploads or extension endpoints that accept blob attachments without explicit user confirmation.
+  - Source: https://cursor.com/blog/security-incident-update
