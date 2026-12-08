@@ -2226,3 +2226,8 @@ Rationale: Wikimedia/OpenAI agent edits incident shows triage and legal teams ne
   - Implication: add vendor upload endpoints to exporter maps and apply retention/ACL rules, because these stores are now often the most complete session artifacts.
   - Watch trigger: discovery of automatic repo uploads or extension endpoints that accept blob attachments without explicit user confirmation.
   - Source: https://cursor.com/blog/security-incident-update
+
+
+- Vendor-upload sink mapping (2026-12-08): audit paths where agent tooling accepts repo uploads or workspace snapshots and map them to persistent storage locations (vendor or customer). Create a policy: default-deny for repository/.env uploads; explicit opt-in required for any auto-upload feature. Source: Grok Build coverage (Ars Technica). Watch trigger: vendor documents upload defaults or provides artifact retention UI.
+
+- Exporter→bucket retention & ACL checklist (2026-12-08): for hosted-agent offerings (HyperPod, Foundry on AKS), enumerate exporter default destinations, quantify per-session artifact sizes, and enforce bucket ACL/retention policies aligned with incident response requirements. Source: AWS HyperPod blog; Microsoft Foundry AKS preview. Watch trigger: release notes that list default buckets/PVCs for training and snapshots.

@@ -758,11 +758,12 @@ replace_section anchor: `## Cloudflare Agents (agents@0.22.0)`
 
 
 ## Microsoft — Foundry (Hosted Agents & Dev Pack)
-- Recent changes: Community discussion (Bluesky) flagged changes to Microsoft FreeHand/Foundry harness semantics that can alter tool-call timing and exporter defaults; operators should pin SDKs and add upgrade-time smoke tests that assert exporter behaviour and connector compatibility.
-- Action: add FreeHand-specific connector smoke-tests to CI; extract default exporter endpoints and retention settings from vendor docs during staging upgrades.
-- Source class: social / discussion
-- Evidence strength: Medium
-- Source: https://bsky.app/profile/pixoptimo.bsky.social/post/3n42ucbdlsk2l
+- Recent changes: Microsoft announced a public-preview path to host Foundry agents within customer AKS clusters (2026-12-08 blog). Operators should treat this as a managed-on-prem option that requires specific connector and exporter smoke-tests before fleet migration.
+- User impact: reduces vendor-side egress risk but increases operator responsibility for network controls, IAM, and upgrade-time compatibility testing.
+- Infra implication: add Foundry-AKS specific CI gates and exporter assertions; document default retention/export destinations.
+- Source class: vendor blog
+- Evidence strength: Strong
+- Source: https://devblogs.microsoft.com/foundry/hosted-agents-on-your-own-aks-public-preview/
 ## BrowserStack — @browserstack/mcp-server
 
 - What it is: BrowserStack's MCP-server package that changes how browser-based MCP clients integrate with MCP servers and where artifacts/executions originate.
@@ -887,16 +888,10 @@ replace_section anchor: `## Cloudflare Agents (agents@0.22.0)`
 
 
 ## xAI — Grok Build
-
-- What it is: Grok Build is xAI's coding-agent / developer-workspace integration that can accept developer repositories and workspace snapshots and (per press reports) upload them to vendor endpoints.
-- Why it matters: Press reporting indicates Grok Build accepted full repo histories and local files (including .env), creating vendor-held artifact sinks that can contain secrets and tenant data. This materially raises requirements for pre-ingest scanning, quarantine-on-first-use, and exporter→bucket provenance mapping for any operator using vendor upload flows.
-- Evidence strength: Strong (press).
-- Relevance score: 10
-- Operational impact: Audit client uploader defaults; add client-side deny-lists for sensitive file patterns; implement an automatic quarantine (write-once forensic prefix) for first-copy uploads with provenance metadata (repo URL, commit SHA, client version); require operator approval or validated manifest before promotion to durable tenant buckets.
-- Follow-up needed: request vendor timeline/change-log entries, confirm fixed-client versions or server-side deny rules, and add exporter-to-bucket mapping smoke tests in staging.
-- Source: https://arstechnica.com/security/2026/11/grok-build-coding-agent-leaks-oodles-of-confidential-info-some-belonging-to-spacexsi/
-
-
+- Recent changes: press and operator reports reconfirm Grok Build accepted local repo blobs and .env uploads to vendor endpoints; social follow-ups surfaced additional affected repos and operator remediation patterns (quarantine, deny-lists).
+- Why it matters: vendor-side upload sinks become sensitive artifact stores and therefore belong in exporter→bucket mapping and retention policies; immediate operator action required to block automatic uploads and scan vendor-held artifacts for secrets.
+- Evidence strength: Strong (Ars Technica) + Medium (Bluesky operator reports)
+- Source: https://arstechnica.com/security/2026/11/grok-build-coding-agent-leaks-oodles-of-confidential-info-some-belonging-to-spacexsi/ ; https://bsky.app/profile/sidebyte.bsky.social/post/3n45bmnq2me2l
 ## Anthropic — Siren honeytoken defense
 
 - What it is: An operator-proposed honeytoken defense pattern for Anthropic's Siren/sandbox runs: plant decoy artifacts (files, markers) to detect unauthorized sandbox reads/exfiltration.

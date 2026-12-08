@@ -1696,3 +1696,10 @@ Quick wins: add pre-upgrade behavioral regression tests (tool-calls and reverse-
     - Or use a Firecracker microVM image and only open necessary egress through a controlled proxy.
   - Source: E2B operator guide — https://e2b.dev/resources/run-ai-generated-code-safely
   - Evidence strength: Medium
+
+
+- **E2B sandbox checklist (2026-12-08):** Operators report microVM + allowlisted egress + ephemeral secret mounts + filesystem snapshot hooks as an effective pattern when running agent-generated code. Evidence: E2B guide; Evidence strength: Medium. Action: prototype in staging. Source: https://e2b.dev/resources/run-ai-generated-code-safely
+
+- **Notion MCP upsell injection (2026-12-08):** Reddit field report: wiring Notion's official MCP into local flows may surface embedded upsell instructions; operators should sanitize MCP payloads before using them as KB. Evidence strength: Medium. Source: https://www.reddit.com/r/ClaudeCode/comments/1y4qm5o/heads_up_if_you_wire_notions_official_mcp_into/
+
+- **Foundry AKS operator note (2026-12-08):** Bluesky discussion indicates changing harness semantics; early adopters recommend pinning SDKs and adding exporter-behavior assertions to CI. Evidence strength: Medium. Source: https://bsky.app/profile/pixoptimo.bsky.social/post/3n42ucbdlsk2l

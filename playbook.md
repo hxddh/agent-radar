@@ -1571,3 +1571,16 @@ Evidence: community reports of connector regressions (Reddit) + multiple vendor 
 - Should promote to playbook? yes (candidate)
 - Source: https://e2b.dev/resources/run-ai-generated-code-safely
 - Evidence strength: Medium
+
+
+## Sandbox pause-and-snapshot checklist (candidate playbook)
+
+- When useful: running agent-generated code or executing untrusted tool-calls in CI/staging.
+- Checklist (condensed):
+  1. Launch microVM (Firecracker) or isolated container with minimal capabilities.
+  2. Mount secrets via ephemeral tokens (no plaintext env files).
+  3. Restrict outbound egress to an allowlist; block DNS tunneling by disallowing remote resolvers if possible.
+  4. Attach filesystem snapshot hooks: pause run at key checkpoints and upload snapshot to a quarantined artifact store for forensic analysis.
+  5. Run static analysis on any downloaded repo blobs before executing.
+- Evidence: E2B guide (Medium). Source: https://e2b.dev/resources/run-ai-generated-code-safely
+- Should promote to playbook? yes (prototype and validate with one CI pipeline before full promotion)
