@@ -10,11 +10,10 @@ Track mainstream AI Agents and emerging candidates. Keep entries concise, source
 - Evidence strength: Strong
 - Source: https://github.com/openai/codex/releases/tag/rust-v0.173.0
 ## Claude Code
-- Recent changes: Anthropic released Claude Code v2.1.334 (2026-12-01); a GHSA advisory documents a TOCTOU race enabling file writes outside the workspace — immediate staging and containment tests required before wide rollout.
-- Action: Stage the advisory mitigation, add workspace-escape tests to CI, and quarantine upgrades until verified.
-- Source class: GitHub release + Advisory
+- Recent changes: Anthropic remains actively updating Claude Code and related policies. Notable items: Anthropic AUP now explicitly prohibits crypto‑breaking research (2026-12); a GHSA advisory (GHSA-5xjx-9qx6-jcrv) documents a TOCTOU race enabling file writes outside the workspace. Immediate operator action: stage affected Claude Code releases only in isolated environments, add CI smoke-tests for workspace write-boundaries, and pin connectors until patches are applied.
+- Source class: legal page (Anthropic AUP); GitHub Advisory
 - Evidence strength: Strong
-- Source: https://github.com/anthropics/claude-code/releases/tag/v2.1.334 ; https://github.com/advisories/GHSA-5xjx-9qx6-jcrv
+- Sources: https://www.anthropic.com/legal/aup ; https://github.com/advisories/GHSA-5xjx-9qx6-jcrv
 ## Cursor
 - Category: AI IDE / coding agent
 - Maturity: Widely adopted; vendor active on operational controls
@@ -28,10 +27,12 @@ Track mainstream AI Agents and emerging candidates. Keep entries concise, source
 - Stale check: deprioritized 2026-11-22 (no new evidence in 21+ days)
 - Follow-up: watch for a dated release or operator report before re-promoting.
 ## GitHub Copilot / Coding Agent
-- Recent changes: GitHub published Copilot impact dashboard updates (Nov 2026) that add chat and VS Code agent usage telemetry; useful for enterprise adoption and measuring IDE vs non-IDE usage.
-- Action: map Copilot telemetry outputs into org-level adoption and incident dashboards; use telemetry to validate IDE-centric vs cloud-run hypotheses.
-- Stale check: refreshed 2026-11-22 (added Copilot impact dashboard reference)
-- Source: https://github.blog/changelog/2026-11-06-copilot-impact-dashboard-adds-chat-and-vs-code-agent-usage
+- Recent changes: GitHub announced Copilot Fusion (Dec 2026) with cost-positioning claims (~1/3 the cost for selected coding-agent workloads). Operators should evaluate Fusion for high-frequency short tasks and run fidelity vs cost experiments before shifting critical CI tasks.
+- User impact: potential routing of short-run coding automation toward Fusion; update cost-allocation and dispatch rules.
+- Infra implication: verify traceability/observability for Fusion flows and ensure evals match historical fidelity.
+- Source class: vendor blog / release
+- Evidence strength: Strong
+- Source: https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/
 ## Replit Agent
 - Recent changes: Replit had a partial outage in October 2026 affecting agent/workspace interactions (2026-10-09 field reports); no new dated vendor changelog since. Status: deprioritized for active promotion until new dated vendor release/notice appears.
 - Stale check: deprioritized 2026-11-22

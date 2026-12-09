@@ -1584,3 +1584,16 @@ Evidence: community reports of connector regressions (Reddit) + multiple vendor 
   5. Run static analysis on any downloaded repo blobs before executing.
 - Evidence: E2B guide (Medium). Source: https://e2b.dev/resources/run-ai-generated-code-safely
 - Should promote to playbook? yes (prototype and validate with one CI pipeline before full promotion)
+
+
+## Run AI-generated code safely (candidate playbook)
+
+- When useful: enabling agent-driven code execution in CI, test harnesses, or ephemeral task runners where code is authored or modified by AI agents.
+- Steps (candidate):
+  1. Require snapshot-before-run of workspace (immutable artifact) and store snapshot in a forensic bucket.
+  2. Launch code execution in a microVM or other strong isolation (E2B pattern).
+  3. Apply deny-all outbound networking; explicitly allowlist required endpoints for the run.
+  4. Mount secrets via ephemeral short‑lived credentials (not env files); rotate immediately after run.
+  5. Capture execution trace and tool-call logs; persist to object storage with retention tags for possible incident triage.
+- Evidence: E2B operator guide (Medium). Source: https://e2b.dev/resources/run-ai-generated-code-safely
+- Promote to playbook? yes (prototype in staging, then standardize)

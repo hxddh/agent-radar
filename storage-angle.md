@@ -2231,3 +2231,11 @@ Rationale: Wikimedia/OpenAI agent edits incident shows triage and legal teams ne
 - Vendor-upload sink mapping (2026-12-08): audit paths where agent tooling accepts repo uploads or workspace snapshots and map them to persistent storage locations (vendor or customer). Create a policy: default-deny for repository/.env uploads; explicit opt-in required for any auto-upload feature. Source: Grok Build coverage (Ars Technica). Watch trigger: vendor documents upload defaults or provides artifact retention UI.
 
 - Exporter→bucket retention & ACL checklist (2026-12-08): for hosted-agent offerings (HyperPod, Foundry on AKS), enumerate exporter default destinations, quantify per-session artifact sizes, and enforce bucket ACL/retention policies aligned with incident response requirements. Source: AWS HyperPod blog; Microsoft Foundry AKS preview. Watch trigger: release notes that list default buckets/PVCs for training and snapshots.
+
+
+- 2026-12-09: Vendor upload sinks & edge exporter mapping
+  - Observation: recent press and vendor changelogs (Grok Build findings; Cloudflare agents runtime updates) indicate that vendor upload endpoints and edge runtimes increasingly act as persistent artifact sinks.
+  - Implication: Operators must map each agent runtime/exporter to a canonical storage plane (forensic bucket, retention policy, ACLs) and detect unexpected provenance changes.
+  - Actionable next step: enumerate current agent runtimes in your fleet and verify exporter metadata for origin, retention tag, and ACL; add an audit that fails build if an agent runtime writes to an unrecognized origin.
+  - Evidence strength: Strong (press + vendor)
+  - Sources: Cloudflare release + aggregated press/vendor items (see research-log and daily block).

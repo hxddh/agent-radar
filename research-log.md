@@ -5658,3 +5658,11 @@ Notes:
 - **OpenRouter — LLM API Key leaked tutorial (scr-openrouter-key-2026-12-08):** Why it matters: operational remediation steps that operators should fold into incident playbooks. Evidence strength: Medium. Follow-up needed: extract checklist and convert to CI secret-scan rules. candidate_seen_at: 2026-12-08; last_checked_at: 2026-12-08. Source: https://openrouter.ai/blog/tutorials/llm-api-key-leaked/
 
 - **Follow-ups queued:** verify OpenAI changelog snapshot for any agent-side runtime deltas (Missing mainstream_product); solicit multi-platform corroboration for Foundry AKS field reports (Bluesky -> Reddit/X).
+
+
+- **Daily synthesis (2026-12-09): vendor + operator delta capture**: captured Anthropic AUP cryptography restriction; GHSA Claude Code TOCTOU advisory; OpenAI vulnerability-response guidance; GitHub Copilot Fusion release; Cloudflare agents@0.35.1 + Pi/OpenCode support; Microsoft Foundry AKS public preview; E2B sandbox guidance; detect-coding-agent crate; MCP SDK v2.5.0.
+  - Why it matters: these items collectively change containment, exporter-to-storage mappings, and operator upgrade gating.
+  - Evidence strength: mix of Strong (vendor changelogs/advisories) and Medium (operator guidance, social threads).
+  - Follow-up needed: (1) correlate Bluesky outage threads with vendor status pages; (2) add containment smoke-tests for GHSA TOCTOU; (3) stage Cloudflare agents runtime in an isolated environment and verify exporter metadata.
+  - Sources: Anthropic AUP; GHSA-5xjx-9qx6-jcrv; OpenAI vendor guidance; GitHub Copilot blog; Cloudflare changelog + agents@0.35.1; Microsoft Foundry AKS blog; E2B sandbox guide; detect-coding-agent (crates); MCP SDK v2.5.0 (GitHub).
+  - candidate_seen_at: 2026-12-09; last_checked_at: 2026-12-09; promotion_status: monitor; defer_count: 0; stale_after_days: 14.
