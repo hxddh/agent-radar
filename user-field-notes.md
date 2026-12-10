@@ -1715,3 +1715,25 @@ Quick wins: add pre-upgrade behavioral regression tests (tool-calls and reverse-
   - Summary: multiple community posts report outages and jailbreaks for Claude; treat as early-warning and correlate with vendor status page before escalations.
   - Evidence strength: Medium (social)
   - Source: https://bsky.app/profile/cryptonews-poster.bsky.social/post/3n42x54hsu52l
+
+
+- **E2B sandbox checklist (operator field note)** — 2026-12-10
+  - Tool: E2B guidance (community playbook)
+  - Scenario: running AI-generated code from coding agents in CI / staging
+  - Positive: concrete, runnable checklist (microVM, allowlisted egress, ephemeral creds, artifact snapshot) that maps to containment requirements
+  - Pain point: requires infra to support fast microVM spin-up + artifact snapshotting; secrets and credential rotation often missing from legacy CI
+  - Useful trick: snapshot filesystem and network flows immediately after first run; attach provisioned ephemeral credentials to recorded artifact manifest
+  - Source class: community / how-to
+  - Source visibility: Public
+  - Evidence strength: Medium
+  - Public-safe summary: prototype E2B checklist in a non-production tenant; require ephemeral sessions and artifact snapshotting for any agent-run code.  
+  - Source: https://e2b.dev/resources/run-ai-generated-code-safely
+
+- **Anthropic policy discussion (operator-reported social signal)** — 2026-12-10
+  - Tool: Claude / Claude Code (policy enforcement surface)
+  - Scenario: vendor policy change restricting cryptography-related agent tasks observed on HN
+  - Pain point: ambiguous enforcement window and lack of vendor-side clarifications can break legitimate research workflows
+  - Useful trick: add policy-gating to harness to short-circuit known-restricted task classes until vendor clarifies
+  - Source class: social / discussion
+  - Evidence strength: Medium
+  - Source: https://news.ycombinator.com/item?id=50366117

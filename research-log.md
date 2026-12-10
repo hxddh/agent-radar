@@ -5666,3 +5666,49 @@ Notes:
   - Follow-up needed: (1) correlate Bluesky outage threads with vendor status pages; (2) add containment smoke-tests for GHSA TOCTOU; (3) stage Cloudflare agents runtime in an isolated environment and verify exporter metadata.
   - Sources: Anthropic AUP; GHSA-5xjx-9qx6-jcrv; OpenAI vendor guidance; GitHub Copilot blog; Cloudflare changelog + agents@0.35.1; Microsoft Foundry AKS blog; E2B sandbox guide; detect-coding-agent (crates); MCP SDK v2.5.0 (GitHub).
   - candidate_seen_at: 2026-12-09; last_checked_at: 2026-12-09; promotion_status: monitor; defer_count: 0; stale_after_days: 14.
+
+
+- **Cloudflare Artifacts GA** (scr-1c4d2f0): Why it matters: vendor-managed artifact plane GA changes where and how agent artifacts are stored and audited; must map exporter defaults to retention/ACL matrices. Evidence strength: Strong; promotion_status: candidate.  
+  - candidate_seen_at: 2026-12-10; last_checked_at: 2026-12-10; defer_count: 0; stale_after_days: 30  
+  - Source: https://developers.cloudflare.com/changelog/post/2026-12-10-artifacts-ga/
+
+- **AWS AgentCore Payments** (scr-3f6a9c2): Why it matters: introduces agent-initiated payments and new audit/privilege surfaces; requires payment-audit playbook additions. Evidence strength: Strong; promotion_status: candidate.  
+  - candidate_seen_at: 2026-12-10; last_checked_at: 2026-12-10; defer_count: 0; stale_after_days: 30  
+  - Source: https://aws.amazon.com/blogs/machine-learning/enable-safe-agentic-payments-through-your-agent-with-agentcore-payments/
+
+- **GitHub Copilot Fusion** (scr-b2c3d4e5): Why it matters: cost/access reframing for coding agents may shift procurement and connector compatibility; operators should stage tests. Evidence strength: Strong; promotion_status: candidate.  
+  - candidate_seen_at: 2026-12-10; last_checked_at: 2026-12-10; defer_count: 0; stale_after_days: 30  
+  - Source: https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/
+
+- **browser-use-sdk (npm)** (scr-2b9d4e6f): Why it matters: hosted browser metering becomes a storage & billing surface for agent runs; must add retention and scrub policies. Evidence strength: Strong; promotion_status: candidate.  
+  - candidate_seen_at: 2026-12-10; last_checked_at: 2026-12-10; defer_count: 0; stale_after_days: 30  
+  - Source: https://www.npmjs.com/package/browser-use-sdk
+
+- **Anthropic / Claude — cryptography policy thread** (scr-a1b2c3d4): Why it matters: social signal that Anthropic is restricting crypto-related uses of Claude; affects permissible agent tasks and enforcement surge. Evidence strength: Medium (HN/social); promotion_status: monitor/corroboration-needed.  
+  - candidate_seen_at: 2026-12-10; last_checked_at: 2026-12-10; defer_count: 0; stale_after_days: 14  
+  - Source: https://news.ycombinator.com/item?id=50366117
+
+- **E2B — run AI-generated code safely (playbook source)** (scr-e2b-safe-code): Why it matters: operator-actionable checklist for safe execution (microVMs, allowlisted egress, secret protection). Evidence strength: Medium; follow-up: prototype in staging.  
+  - candidate_seen_at: 2026-12-10; last_checked_at: 2026-12-10; defer_count: 0; stale_after_days: 30  
+  - Source: https://e2b.dev/resources/run-ai-generated-code-safely
+
+- **detect-coding-agent (crates.io)** (scr-detect-coding-agent): Why it matters: detection primitive for coding-agent invocation; useful for telemetry and containment triggers. Evidence strength: Medium; keep in candidate inbox (promote previously).  
+  - candidate_seen_at: 2026-12-10; last_checked_at: 2026-12-10; defer_count: 0; stale_after_days: 30  
+  - Source: https://crates.io/crates/detect-coding-agent
+
+- **agent-memory-hub (npm) — follow-up** (ongoing): Freshness: follow-up (previously covered 2026-11-27 and 2026-12-09). Why it matters: local-first memory bridges remain active; continue to monitor adoption and vendor integrations. Evidence strength: Medium.  
+  - candidate_seen_at: 2026-12-10; last_checked_at: 2026-12-10; promotion_status: monitor; defer_count: 0; stale_after_days: 30  
+  - Source: https://www.npmjs.com/package/agent-memory-hub
+
+
+- **Supabase — Connected Logs: agent-assisted root-cause workflows** (scr-6e7f2c9): Why it matters: integrates agents into operator observability and root-cause workflows, changing where operators look for agent-driven alerts and how they iterate on fixes. Evidence strength: Strong (vendor blog). Relevance score: 6. Defer reason: vendor feature; needs operator case studies and integration tests before promotion. Follow-up needed: collect operator adoption reports, test workflow with MCP connectors and log exporters. candidate_seen_at: 2026-12-10; last_checked_at: 2026-12-10; promotion_status: candidate; defer_count: 0; stale_after_days: 30. Source: https://supabase.com/blog/connected-logs-find-the-root-cause-faster
+
+- **Supabase CLI v3 — agentic debugging** (scr-5a9d1b4): Why it matters: CLI-level agentic debugging embeds agent workflows into developer tooling and local runtimes, affecting dev ergonomics and potential local privilege/containment patterns. Evidence strength: Strong (vendor blog). Relevance score: 7. Defer reason: operational feature; not promotion-worthy without broader adoption signals. Follow-up needed: schedule hands-on test, verify how it handles tool-calls and secrets. candidate_seen_at: 2026-12-10; last_checked_at: 2026-12-10; promotion_status: candidate; defer_count: 0; stale_after_days: 30. Source: https://supabase.com/blog/supabase-cli-v3-agentic-debugging
+
+- **JetBrains — Air Kite agent & IDE skills** (scr-2b8e7a1): Why it matters: JetBrains shipping IDE and Slack agent integrations expands the ecosystem beyond VS Code and may shift developer-agent adoption across IDEs; important for extension vetting and exporter defaults. Evidence strength: Strong (vendor blog). Relevance score: 8. Defer reason: product-stage monitoring; collect extension marketplace and telemetry signals. Follow-up needed: gather extension listing links, install counts, and document exporter/permission model in IDEs. candidate_seen_at: 2026-12-10; last_checked_at: 2026-12-10; promotion_status: candidate; defer_count: 0; stale_after_days: 30. Source: https://blog.jetbrains.com/air/2026/12/air-kite-agent/
+
+- **NexrallCode.nexrall-code-vscode (OpenVSX listing)** (scr-5c7e0a91): Why it matters: autonomous VS Code coding agent that edits, runs commands, and ships with approval workflows — impacts supply-chain and editor-provenance risk for coding agents. Evidence strength: Medium (OpenVSX listing). Relevance score: 7. Defer reason: need install-base numbers and operator field reports before promotion. Follow-up needed: verify install counts, review approval workflow UX, and run containment smoke-tests. candidate_seen_at: 2026-12-10; last_checked_at: 2026-12-10; promotion_status: candidate; defer_count: 0; stale_after_days: 30. Source: https://open-vsx.org/extension/NexrallCode/nexrall-code-vscode
+
+- **Field report: email agents breaking thread chains when drafting replies (Bluesky)** (scr-k1f2a3b4): Why it matters: user-reported regression where agent drafting disrupts email thread metadata; affects downstream triage and user trust in agent-suggested replies. Evidence strength: Weak (Bluesky social post); single-platform report. Relevance score: 5. Defer reason: anecdotal; needs corroboration. Follow-up needed: look for corroborating reports on X/Reddit and request reproduction steps from reporter. candidate_seen_at: 2026-12-10; last_checked_at: 2026-12-10; promotion_status: candidate; defer_count: 0; stale_after_days: 14. Source: https://bsky.app/profile/jaapstronks.nl/post/3n4czhinhxk26
+
+- **Operator tip: macOS pmset disablesleep to keep coding agent running (Bluesky)** (scr-e5f6a7b8): Why it matters: practical operator/dev tip to keep local agents alive across sleep cycles; useful for local debugging and CI-adjacent work. Evidence strength: Weak (Bluesky social). Relevance score: 5. Defer reason: operator trick; low promotion utility but useful to capture. Follow-up needed: test command, add to operator playbook if safe (note battery/OS tradeoffs). candidate_seen_at: 2026-12-10; last_checked_at: 2026-12-10; promotion_status: candidate; defer_count: 0; stale_after_days: 30. Source: https://bsky.app/profile/marshalyung.bsky.social/post/3n4d3wolb3c2j

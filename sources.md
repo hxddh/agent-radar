@@ -2223,3 +2223,18 @@ Note: This pass prioritized the MUST mainstream candidates flagged in the 2026-0
 - [infra_primitive / memory] GHSA — Mem0 cross-tenant conversation leak advisory. Why it matters: cross-tenant memory leak risk for session key delimiter handling; impacts multi-tenant memory designs. Evidence strength: Strong (GitHub Advisory). Source: https://github.com/advisories/GHSA-5324-3w58-qpp2
 
 - [mainstream_product / security notice] Cursor — VS Code extension security incident update. Why it matters: marketplace supply-chain and malicious extension notices are operator-facing and relevant for extension provenance and quarantine. Evidence strength: Strong (vendor blog). Source: https://cursor.com/blog/security-incident-update
+
+
+### Added 2026-12-10 (source-sweep)
+
+- [user_workflow / logs] Supabase — Connected Logs: agent-assisted root-cause workflows. Why it matters: integrates agents into operator root-cause analysis and observability; changes how operators trace agent-driven alerts to code and infra. Evidence strength: Strong (vendor blog). Source: https://supabase.com/blog/connected-logs-find-the-root-cause-faster
+
+- [user_workflow / dev UX] Supabase — CLI v3: agentic debugging. Why it matters: first-class agentic debugging in the CLI changes developer/operator debugging flows and local agent runtimes. Evidence strength: Strong (vendor blog). Source: https://supabase.com/blog/supabase-cli-v3-agentic-debugging
+
+- [mainstream_product / dev UX] JetBrains — Air Kite agent & IDE agent skills. Why it matters: JetBrains shipping IDE + Slack agent skills broadens coding-agent reach across IDEs and chat; operator teams should track extension provenance and exporter defaults. Evidence strength: Strong (vendor blog). Source: https://blog.jetbrains.com/air/2026/12/air-kite-agent/
+
+- [mainstream_product / dev UX] NexrallCode — nexrall-code-vscode (OpenVSX listing). Why it matters: autonomous VS Code coding agent that edits, runs commands, and ships approval workflows; relevant to supply-chain and extension-provenance risk. Evidence strength: Medium (OpenVSX listing). Source: https://open-vsx.org/extension/NexrallCode/nexrall-code-vscode
+
+- [user_workflow / social] Field report — email agents breaking thread chains when drafting replies. Why it matters: concrete user workflow regression affecting email threading and downstream triage. Evidence strength: Weak (Bluesky social). Source: https://bsky.app/profile/jaapstronks.nl/post/3n4czhinhxk26
+
+- [user_workflow / operator tip] Operator trick — macOS pmset disablesleep to keep coding agent running. Why it matters: practical operator workaround for keeping local agents alive on developer machines; useful short-term mitigation for session/timebox constraints. Evidence strength: Weak (Bluesky social). Source: https://bsky.app/profile/marshalyung.bsky.social/post/3n4d3wolb3c2j

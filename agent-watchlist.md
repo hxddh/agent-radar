@@ -27,10 +27,10 @@ Track mainstream AI Agents and emerging candidates. Keep entries concise, source
 - Stale check: deprioritized 2026-11-22 (no new evidence in 21+ days)
 - Follow-up: watch for a dated release or operator report before re-promoting.
 ## GitHub Copilot / Coding Agent
-- Recent changes: GitHub announced Copilot Fusion (Dec 2026) with cost-positioning claims (~1/3 the cost for selected coding-agent workloads). Operators should evaluate Fusion for high-frequency short tasks and run fidelity vs cost experiments before shifting critical CI tasks.
-- User impact: potential routing of short-run coding automation toward Fusion; update cost-allocation and dispatch rules.
-- Infra implication: verify traceability/observability for Fusion flows and ensure evals match historical fidelity.
-- Source class: vendor blog / release
+- Recent changes: GitHub announced Copilot Fusion (Dec 2026) — product positioning emphasizes lower-cost agent instances and bundled orchestration for coding workflows. Operators should treat Fusion as a possible shift in provisioning and cost calculus: test connector compatibility with Fusion runtimes, verify streaming/tool-call semantics under the new images, and add cost/rollback gates to procurement checklists.
+- User impact: potential lower per-task cost but unclear concurrency/streaming tradeoffs; connector teams may see different default behaviours and resource requirements.
+- Infra implication: require new smoke-tests for Copilot Fusion images (session streaming, workspace export, tool-call ordering), and add billing/usage alerts linked to Fusion tiers.
+- Source class: vendor blog
 - Evidence strength: Strong
 - Source: https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/
 ## Replit Agent

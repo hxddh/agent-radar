@@ -1597,3 +1597,17 @@ Evidence: community reports of connector regressions (Reddit) + multiple vendor 
   5. Capture execution trace and tool-call logs; persist to object storage with retention tags for possible incident triage.
 - Evidence: E2B operator guide (Medium). Source: https://e2b.dev/resources/run-ai-generated-code-safely
 - Promote to playbook? yes (prototype in staging, then standardize)
+
+
+## E2B: Safe execution of AI-generated code (candidate playbook) — 2026-12-10
+
+- When useful: running agent-generated scripts, test cases, or build steps that execute code produced by an agent (CI, staging jobs, or ad-hoc developer VMs).
+- Checklist (prototype):
+  1. Run generated artifacts in an ephemeral microVM or isolated container with no persistent mounts.
+  2. Use allowlisted egress only (DNS+HTTP to specified endpoints); deny raw socket/SSH/Egress to arbitrary IPs.
+  3. Inject ephemeral credentials (rotated per-run); do not mount long-lived secrets into the execution environment.
+  4. Snapshot filesystem, process list, network flows, and exported artifacts immediately after the run; store snapshots in a quarantined artifact bucket with append-only retention.
+  5. Apply static rules to generated code (lint/safety-scanner) before execution; if rule failure, move to human review queue.
+  6. Require signed attestation for any run that interacts with payment or external APIs.
+- Evidence: E2B guidance (community); see https://e2b.dev/resources/run-ai-generated-code-safely
+- Should promote to playbook? yes (prototype and test in staging).

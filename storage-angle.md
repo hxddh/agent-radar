@@ -2239,3 +2239,18 @@ Rationale: Wikimedia/OpenAI agent edits incident shows triage and legal teams ne
   - Actionable next step: enumerate current agent runtimes in your fleet and verify exporter metadata for origin, retention tag, and ACL; add an audit that fails build if an agent runtime writes to an unrecognized origin.
   - Evidence strength: Strong (press + vendor)
   - Sources: Cloudflare release + aggregated press/vendor items (see research-log and daily block).
+
+
+- Cloudflare Artifacts GA — storage implication (2026-12-10)
+  - Related to: Cloudflare Agents / artifact plane
+  - Storage implication: vendor-managed artifact store becomes a canonical place for build/artifact/replay data; exporter defaults will determine retention and ACLs and thus operator forensic surface.  
+  - Evidence strength: Strong (official changelog)
+  - Source: https://developers.cloudflare.com/changelog/post/2026-12-10-artifacts-ga/
+  - Watch trigger: a published default retention policy or a documented exporter that automatically uploads agent workspaces to Artifacts.
+
+- browser-use-sdk (npm) — hosted browser artifacts and billing surface (2026-12-10)
+  - Related to: hosted browser agents / web automation  
+  - Storage implication: session recordings, DOM snapshots, and screenshots will be billable and must be cataloged as first-class artifacts (PII risk); retention and scrub policies required.  
+  - Evidence strength: Strong (npm listing)  
+  - Source: https://www.npmjs.com/package/browser-use-sdk
+  - Watch trigger: published sample that records and stores full DOM snapshots or a vendor SDK example that uploads traces to a default bucket.
