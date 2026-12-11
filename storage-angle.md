@@ -2254,3 +2254,18 @@ Rationale: Wikimedia/OpenAI agent edits incident shows triage and legal teams ne
   - Evidence strength: Strong (npm listing)  
   - Source: https://www.npmjs.com/package/browser-use-sdk
   - Watch trigger: published sample that records and stores full DOM snapshots or a vendor SDK example that uploads traces to a default bucket.
+
+
+- 2026-12-11 — Vendor upload sinks are high-sensitivity artifact planes
+  - Observation: Grok Build press coverage and Anthropic Explore marketplace make vendor-side canvases and upload APIs de facto object stores for sensitive files.
+  - Implication: Operators must map exporter defaults to retention/ACL matrices and add pre-ingest deny-lists for .env, .git, and other secret-bearing blobs.
+  - Evidence strength: Strong (press + vendor announcements)
+  - Source: https://arstechnica.com/security/2026/11/grok-build-coding-agent-leaks-oodles-of-confidential-info-some-belonging-to-spacexsi/ ; https://claude.com/resources/articles/explore-artifacts
+  - Watch trigger: evidence of secrets uploaded to vendor endpoints or vendor publishes secure-ingest controls (server-side scrub / opt-in upload).
+
+- 2026-12-11 — Billing & artifact linkage increases audit scope
+  - Observation: Cloudflare Artifacts GA and agent payment features (AWS AgentCore Payments) link storage artifacts to billing/payment surfaces.
+  - Implication: Extend audit logs to capture payment-run metadata and tag stored artifacts with run/account IDs for traceability.
+  - Evidence strength: Medium-Strong
+  - Source: https://developers.cloudflare.com/changelog/post/2026-12-10-artifacts-ga/ ; https://aws.amazon.com/blogs/machine-learning/enable-safe-agentic-payments-through-your-agent-with-agentcore-payments/
+  - Watch trigger: exporters start tagging objects with billing/run IDs or billing metadata shows artifact references.

@@ -17,22 +17,22 @@ Track mainstream AI Agents and emerging candidates. Keep entries concise, source
 ## Cursor
 - Category: AI IDE / coding agent
 - Maturity: Widely adopted; vendor active on operational controls
-- Recent changes: Cursor published a security notice (Nov 2026) about malicious Claude Code VS Code extension variants found in extension channels and persistent cloud canvases; vendor IOCs and guidance evolved over the week.
-- Action: pin extension hashes in enterprise images, require vendor-signed extensions, ingest Cursor IOCs into blocklists, and audit persisted canvases for retention and access controls.
-- Stale check: refreshed 2026-11-22 (added vendor security notice linkage)
-- Source: https://cursor.com/blog/security-incident-update
+- Recent changes: Cursor published an Agent SDK and updated its security guidance following malicious extension variants found in extension channels. The SDK formalizes extension hooks and requires operators to pin versions and run provenance checks before org-wide installs.
+- Immediate action: Stage SDK upgrades behind a containment smoke-test, enforce marketplace quarantine rules, and add extension provenance checks to installer workflows.
+- Source class: vendor blog
+- Evidence strength: Strong
+- Source: https://cursor.com/blog/agent-sdk
 ## Devin / Cognition
 - Category: Agent runtime / research prototype
 - Recent changes: No dated vendor changelog or public release since 2026-09-13. Deprioritized for active promotion until a new dated release or operator field report appears.
 - Stale check: deprioritized 2026-11-22 (no new evidence in 21+ days)
 - Follow-up: watch for a dated release or operator report before re-promoting.
 ## GitHub Copilot / Coding Agent
-- Recent changes: GitHub announced Copilot Fusion (Dec 2026) — product positioning emphasizes lower-cost agent instances and bundled orchestration for coding workflows. Operators should treat Fusion as a possible shift in provisioning and cost calculus: test connector compatibility with Fusion runtimes, verify streaming/tool-call semantics under the new images, and add cost/rollback gates to procurement checklists.
-- User impact: potential lower per-task cost but unclear concurrency/streaming tradeoffs; connector teams may see different default behaviours and resource requirements.
-- Infra implication: require new smoke-tests for Copilot Fusion images (session streaming, workspace export, tool-call ordering), and add billing/usage alerts linked to Fusion tiers.
-- Source class: vendor blog
+- Recent changes: GitHub announced Copilot Fusion (packaged coding-agent offering at a lower price tier) and marked image generation in Copilot generally available (2026-12-10). These changes expand Copilot's artifact types and lower adoption friction for small teams.
+- Immediate action: Add image/canvas artifacts to exporter->storage mappings, pin Fusion preview builds in connector CI, and run golden-trace compatibility tests before fleet rollout.
+- Source class: vendor blog / changelog
 - Evidence strength: Strong
-- Source: https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/
+- Source: https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/ ; https://blog.github.com/changelog/2026-12-10-image-generation-in-copilot-ga/
 ## Replit Agent
 - Recent changes: Replit had a partial outage in October 2026 affecting agent/workspace interactions (2026-10-09 field reports); no new dated vendor changelog since. Status: deprioritized for active promotion until new dated vendor release/notice appears.
 - Stale check: deprioritized 2026-11-22

@@ -1611,3 +1611,10 @@ Evidence: community reports of connector regressions (Reddit) + multiple vendor 
   6. Require signed attestation for any run that interacts with payment or external APIs.
 - Evidence: E2B guidance (community); see https://e2b.dev/resources/run-ai-generated-code-safely
 - Should promote to playbook? yes (prototype and test in staging).
+
+
+- Keep-local-agent-alive (candidate)
+  - When useful: short-lived developer sessions during iterative debugging where session re-auth is disruptive.
+  - Evidence: community trick (pmset/caffeinate) shared on social platforms.
+  - Should promote to playbook? no — evidence weak; capture as a developer-tip only, include battery/OS policy caveats and prefer CI-friendly runtime keep-alive mechanisms.
+  - Source: https://bsky.app/profile/marshalyung.bsky.social/post/3n4d3wolb3c2j

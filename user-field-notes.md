@@ -1737,3 +1737,16 @@ Quick wins: add pre-upgrade behavioral regression tests (tool-calls and reverse-
   - Source class: social / discussion
   - Evidence strength: Medium
   - Source: https://news.ycombinator.com/item?id=50366117
+
+
+- 2026-12-11 — Email agent thread-break (Bluesky)
+  - Report: agents drafting replies have been observed to strip or rewrite threading headers, breaking conversation continuity.
+  - Evidence strength: Weak (Bluesky social post)
+  - Source: https://bsky.app/profile/jaapstronks.nl/post/3n4czhinhxk26
+  - Public-safe note: preserve In-Reply-To and Message-ID headers in agent post-processing; add a regression test for header preservation in agent mail integrations.
+
+- 2026-12-11 — macOS keep-alive trick for local agents
+  - Report: community-shared pmset/caffeinate tricks keep local agent sessions alive across sleep; battery and policy tradeoffs apply.
+  - Evidence strength: Weak (Bluesky social)
+  - Source: https://bsky.app/profile/marshalyung.bsky.social/post/3n4d3wolb3c2j
+  - Public-safe note: document as temporary developer workaround; do not recommend for production laptops without battery policy review.
