@@ -1750,3 +1750,25 @@ Quick wins: add pre-upgrade behavioral regression tests (tool-calls and reverse-
   - Evidence strength: Weak (Bluesky social)
   - Source: https://bsky.app/profile/marshalyung.bsky.social/post/3n4d3wolb3c2j
   - Public-safe note: document as temporary developer workaround; do not recommend for production laptops without battery policy review.
+
+
+- Ask HN: 'What's your current AI agentic setup?' (2026-12)
+  - Summary: multiple operators describe pinning connectors, staging fleets, and running golden-trace smoke tests before upgrades.
+  - Practical takeaway: teams replicate a common pattern—pin client/runtime versions and gate wide rollouts with traceable smoke tests.
+  - Source class: Discussion (Hacker News)
+  - Evidence strength: Medium
+  - Source: https://news.ycombinator.com/item?id=50366117
+
+- Dev.to ERP access test (2026-12)
+  - Summary: operator let an AI agent into an ERP accounting view; money-moving actions required explicit human approval, demonstrating a simple approval-gate pattern.
+  - Practical takeaway: embed explicit human approval steps and retain full audit logs for any permissioned action flows.
+  - Source class: Blog / operator report
+  - Evidence strength: Medium
+  - Source: https://dev.to/elliot_brenya/i-let-an-ai-agent-into-my-erps-accounting-it-couldnt-move-money-without-a-human-saying-yes-38op
+
+- Bluesky: email-agent thread metadata regression (2026-12)
+  - Summary: agent drafts broke thread headers, causing triage issues.
+  - Practical takeaway: ensure agents preserve Message-ID / In-Reply-To headers when editing to avoid breaking thread continuity.
+  - Source class: Social (Bluesky)
+  - Evidence strength: Weak
+  - Source: https://bsky.app/profile/jaapstronks.nl/post/3n4czhinhxk26

@@ -2269,3 +2269,16 @@ Rationale: Wikimedia/OpenAI agent edits incident shows triage and legal teams ne
   - Evidence strength: Medium-Strong
   - Source: https://developers.cloudflare.com/changelog/post/2026-12-10-artifacts-ga/ ; https://aws.amazon.com/blogs/machine-learning/enable-safe-agentic-payments-through-your-agent-with-agentcore-payments/
   - Watch trigger: exporters start tagging objects with billing/run IDs or billing metadata shows artifact references.
+
+
+- Vendor-upload sinks are now first-class artifact stores (observed: xAI Grok Build follow-up).
+  - Why it matters: uploads that include repo blobs or .env files transform vendor canvases into sensitive forensic stores; teams must map exporter→bucket ownership, implement pre-ingest scrubbing, and set retention/deletion SLAs.
+  - Evidence strength: Strong (press) + Medium (operator social)
+  - Source: https://arstechnica.com/security/2026/11/grok-build-coding-agent-leaks-oodles-of-confidential-info-some-belonging-to-spacexsi/
+  - Watch trigger: vendor publishes explicit upload retention/deletion semantics, or a third‑party requests artifact export for a legal/forensic action.
+
+- PQ/TLS upgrades can break exporter trust and scheduled ingest windows (observed: Cloudflare PQ guidance).
+  - Why it matters: certificate rotation and cipher changes during PQ migration may cause exporter-to-origin TLS failures, leading to missed backups or failed uploads from agents.
+  - Evidence strength: Strong (vendor blog)
+  - Source: https://blog.cloudflare.com/pq-your-domain/
+  - Watch trigger: spike in exporter TLS errors or vendor advisory that changes supported cipher suites for origins.

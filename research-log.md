@@ -5716,3 +5716,14 @@ Notes:
 
 - **Daily pass 2026-12-11**: checked must-cover mainstream candidates (Copilot Fusion, Cursor Agent SDK, Anthropic Explore, Anthropic/OpenAI crypto statement, Grok Build follow-up). Notable infra primitives evaluated: Cloudflare Infire (open-source) and detect-coding-agent (crates). Evidence strength: Strong/Medium. Promotion status: monitor; follow-ups: (1) fetch Microsoft Foundry AKS primary changelog (detailed host guidance), (2) locate Apple agent/IDE changelog, (3) search Reddit/X deeper threads on sandbox escape patterns for corroboration. candidate_seen_at: 2026-12-11; last_checked_at: 2026-12-11; defer_count increment: 0; stale_after_days: 14.
   - Sources: Copilot Fusion blog; Cursor Agent SDK; Anthropic Explore; Anthropic/OpenAI crypto statement; Ars Technica Grok Build.
+
+
+- **xAI Grok Build — vendor upload leak (scr-7c5d1e6a):** press reports and operator follow-ups confirm local repo/.env uploads to Grok Build endpoints; immediate operator action required (audit uploads, deny sensitive-file patterns). Evidence strength: Strong (Ars Technica) + Medium (social). candidate_seen_at: 2026-12-12; last_checked_at: 2026-12-12; promotion_status: promoted/monitor; defer_count: 0; stale_after_days: 30. Source: https://arstechnica.com/security/2026/11/grok-build-coding-agent-leaks-oodles-of-confidential-info-some-belonging-to-spacexsi/
+
+- **Google AI Ultra pilot (scr-1f4a2b8c):** Bluesky post indicates a pilot for eligible third‑party coding agents; currently social-first and needs official confirmation. Evidence strength: Medium (social); promotion_status: candidate; candidate_seen_at: 2026-12-12; last_checked_at: 2026-12-12; defer_count: 0; stale_after_days: 14. Source: https://bsky.app/profile/undercode.bsky.social/post/3n4hyjrtzzd2i
+
+- **OpenAI GPT‑6.3 Astra (scr-1a2b3c4d):** vendor announcement; re-baseline required for agent evals. Evidence strength: Strong; candidate_seen_at: 2026-12-12; last_checked_at: 2026-12-12; promotion_status: candidate; defer_count: 0; stale_after_days: 30. Source: https://openai.com/index/introducing-gpt-6-3-astra
+
+- **Follow-up: agent-memory-hub (npm)** — Freshness: follow-up (previously covered 2026-12-11). Continue to monitor adoption and vendor integrations. candidate_seen_at: 2026-12-12; last_checked_at: 2026-12-12; promotion_status: monitor. Source: https://www.npmjs.com/package/agent-memory-hub
+
+- **Follow-up: detect-coding-agent (crates.io)** — Freshness: follow-up (previously covered 2026-12-11). Detection primitives remain useful for containment triggers; evaluate false-positive tuning. candidate_seen_at: 2026-12-12; last_checked_at: 2026-12-12; promotion_status: monitor. Source: https://crates.io/crates/detect-coding-agent

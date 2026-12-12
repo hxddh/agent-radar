@@ -889,10 +889,10 @@ replace_section anchor: `## Cloudflare Agents (agents@0.22.0)`
 
 
 ## xAI — Grok Build
-- Recent changes: press and operator reports reconfirm Grok Build accepted local repo blobs and .env uploads to vendor endpoints; social follow-ups surfaced additional affected repos and operator remediation patterns (quarantine, deny-lists).
-- Why it matters: vendor-side upload sinks become sensitive artifact stores and therefore belong in exporter→bucket mapping and retention policies; immediate operator action required to block automatic uploads and scan vendor-held artifacts for secrets.
-- Evidence strength: Strong (Ars Technica) + Medium (Bluesky operator reports)
-- Source: https://arstechnica.com/security/2026/11/grok-build-coding-agent-leaks-oodles-of-confidential-info-some-belonging-to-spacexsi/ ; https://bsky.app/profile/sidebyte.bsky.social/post/3n45bmnq2me2l
+- Recent changes: Press and operator reports reconfirm Grok Build accepted local repo blobs and .env uploads to vendor endpoints; follow-up remediation patterns (quarantine, deny-lists) are appearing in operator threads. Freshness: follow-up (previously covered 2026-12-11).
+- Why it matters: vendor upload sinks are now sensitive artifact stores and change where teams must map retention, provenance, and forensic export policies. Immediate action: audit and disable auto-upload features where possible; add deny-lists for high-sensitivity file patterns; ensure exporter→bucket ownership and retention SLAs are documented.
+- Evidence strength: Strong (Ars Technica) + Medium (social operator reports)
+- Source: https://arstechnica.com/security/2026/11/grok-build-coding-agent-leaks-oodles-of-confidential-info-some-belonging-to-spacexsi/
 ## Anthropic — Siren honeytoken defense
 
 - What it is: An operator-proposed honeytoken defense pattern for Anthropic's Siren/sandbox runs: plant decoy artifacts (files, markers) to detect unauthorized sandbox reads/exfiltration.
