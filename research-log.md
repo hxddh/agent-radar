@@ -5727,3 +5727,37 @@ Notes:
 - **Follow-up: agent-memory-hub (npm)** — Freshness: follow-up (previously covered 2026-12-11). Continue to monitor adoption and vendor integrations. candidate_seen_at: 2026-12-12; last_checked_at: 2026-12-12; promotion_status: monitor. Source: https://www.npmjs.com/package/agent-memory-hub
 
 - **Follow-up: detect-coding-agent (crates.io)** — Freshness: follow-up (previously covered 2026-12-11). Detection primitives remain useful for containment triggers; evaluate false-positive tuning. candidate_seen_at: 2026-12-12; last_checked_at: 2026-12-12; promotion_status: monitor. Source: https://crates.io/crates/detect-coding-agent
+
+
+- **Google AI Ultra — eligibility published** (scr-g-google-ultra): Why it matters: eligibility lists change distribution and billing paths for coding agents; operators must verify billing/export interactions. Evidence strength: Strong (official blog). candidate_seen_at: 2026-12-13; last_checked_at: 2026-12-13; promotion_status: candidate; defer_count: 0; stale_after_days: 30. Source: https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/
+
+- **AWS — Claude Managed Agents for Bedrock (preview)** (scr-aws-bedrock-claude): Why it matters: managed-agent hosting introduces new exporter/default-storage choices that operators must map. Evidence strength: Strong (official blog). candidate_seen_at: 2026-12-13; last_checked_at: 2026-12-13; promotion_status: candidate; defer_count: 0; stale_after_days: 30. Source: https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/
+
+- **GitHub Copilot — Decision Models (CLI & SDK)** (scr-copilot-decision-models): Why it matters: deterministic tool-calling primitives shipped; requires CI contract tests. Evidence strength: Strong (changelog). candidate_seen_at: 2026-12-13; last_checked_at: 2026-12-13; promotion_status: candidate; defer_count: 0; stale_after_days: 30. Source: https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/
+
+- **JetBrains — Kite agent** (scr-jetbrains-kite): Why it matters: IDE + Slack agent expands attack surface and exporter defaults beyond VS Code; check extension provenance. Evidence strength: Strong. candidate_seen_at: 2026-12-13; last_checked_at: 2026-12-13; promotion_status: candidate; defer_count: 0; stale_after_days: 30. Source: https://blog.jetbrains.com/air/2026/12/air-kite-agent/
+
+- **Moved to inbox: social/operator signals** — Ask HN thread (scr-hn-50366117), Dev.to pipeline case (scr-devto-agent-pipeline), E2B sandbox guide (scr-e2b-sandbox). These are mined for playbook items and CI test cases. candidate_seen_at: 2026-12-13; last_checked_at: 2026-12-13; promotion_status: monitor. Sources: https://news.ycombinator.com/item?id=50366117 ; https://dev.to/duongbinh/i-dont-trust-my-ai-coding-agent-so-i-built-a-pipeline-around-it-heres-what-broke-ebb ; https://e2b.dev/resources/run-ai-generated-code-safely
+
+- **Infra advisories (Claude TOCTOU; MCP SDK)** — moved to high-priority for immediate mapping into connector CI and credential-origin checks. Evidence strength: Strong (GitHub Advisories). Sources: https://github.com/advisories/GHSA-5xjx-9qx6-jcrv ; https://github.com/advisories/GHSA-qx49-fqc8-xw99
+
+
+## 2026-12-13 — Weekly corroboration & inbox updates
+
+- **JetBrains — Kite (scr-jetbrains-kite)**: Upgraded to Strong. Primary source: JetBrains blog post announcing Kite (2026-12-12). Evidence strength: Strong; promotion_status: candidate->monitor. Source: https://blog.jetbrains.com/air/2026/12/air-kite-agent/; candidate_seen_at: 2026-12-12; last_checked_at: 2026-12-13.
+
+- **Corroboration queue notes (work items)**:
+  - Daytona funding (2026-12-11 candidate): press/reference exists (daytona dotfiles link) but prefer an official press release or coverage; status: pending-official; follow-up needed: primary press URL or SEC filing.
+  - Amp at Honeycomb cloud-agent workflow (2026-12-11): social-first report; need operator confirmation from Honeycomb or a public case study; status: pending-official.
+  - Daytona sandboxes integration notes (convex/stripe) and Cloudflare AI Gateway spend-alerts: both have social/collector evidence; require vendor docs to mark Strong; status: pending-official.
+
+- **Advisories**: GHSA-5xjx-9qx6-jcrv (Claude TOCTOU) and GHSA-qx49-fqc8-xw99 (MCP SDK auth server) moved to high-priority tracking and operator-mitigation tasks. Evidence strength: Strong; last_checked_at: 2026-12-13.
+
+- Action: continue converting corroboration-queue items to Strong by locating primary vendor press/changelog URLs; escalate Daytona funding press fetch and Honeycomb/Amp confirmation.
+
+
+- **Cloudflare — Containers cross‑tenant fix** (scr-6f708192): promotion_status: promoted; promoted_at: 2026-12-13; reason: official tenant‑isolation advisory has immediate operator/forensics impact (exporter→bucket mappings, ACLs); Evidence strength: Strong; relevance_score: 8; last_checked_at: 2026-12-13; follow-up: run tenant‑prefix smoke tests and collect advisory/CVE link for inventory.
+
+- **Mistral — Studio & Vibe** (scr-8a9012b4): promotion_status: promoted; promoted_at: 2026-12-13; reason: Studio/Vibe changes long‑horizon agent dev/run workflows and increases checkpoint/export artifact classes that affect storage and containment; Evidence strength: Strong; relevance_score: 8; last_checked_at: 2026-12-13; follow-up: capture sample exports and validate manifest fields.
+
+- **Vercel AI SDK (ai@0.7.0.42)** (scr-vercel-ai-0.7.0.42): promotion_status: promoted; promoted_at: 2026-12-13; reason: SDK adds first‑class workflow/state persistence primitives that drive new exporter behavior and artifact types; Evidence strength: Strong; relevance_score: 7; last_checked_at: 2026-12-13; follow-up: enumerate SDK exporter defaults and run staging exporter→bucket verification.

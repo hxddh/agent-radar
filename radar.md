@@ -26,7 +26,7 @@ Last updated: 2026-07-09
 
 Notes: these changes collectively push thesis 8 (platform-vendor MCP entry) and thesis 9 (containment/security) upward this month; storage-as-artifact-plane (thesis 5) is materially stronger as vendors and incidents surface persisted canvases and repo-blob uploads.
 ## Open Questions
-- Will agent usage remain IDE-centric, or shift toward cloud task runners? — New evidence: Copilot CLI / JetBrains IDE updates / Vercel AI Gateway / Daytona sandboxes point to a hybrid trajectory (IDEs for short-cycle coding, cloud task runners for long-running/background automation). Evidence: JetBrains Mellum release, Vercel AI Gateway logs, Copilot local-sandbox reports. Status: New evidence.
+- Will agent usage remain IDE-centric, or shift toward cloud task runners? — New evidence: Copilot CLI / JetBrains IDE updates / Vercel AI Gateway / Daytona sandboxes point to a hybrid trajectory (IDEs for short-cycle coding, cloud task runners for long-running/background automation). Evidence: JetBrains Mellum/Kite release, Vercel runtime logs/SDK updates, Copilot decision-model reports. Status: New evidence.
 - Will MCP become the default tool integration layer? — New evidence: multiple MCP server implementations and routers surfaced (mcp-ai-router, browser-agent-mcp, many MCP server packages). Status: New evidence.
 - Will long-running agents be priced by seat, token, task, or compute time? — Unchanged: no clear market consensus; price signals remain fragmented. Status: Unchanged.
 - Which agent categories will expand beyond coding first? — Unchanged: voice and browser automation show growth signals but coding remains dominant. Status: Unchanged.
@@ -139,3 +139,15 @@ Operational signal (2026-10-17): community posts and operator smoke runs should 
   - Why it matters: Practical honeytoken defenses for sandboxes materially change detection and forensic workflows; they are an operator-actionable containment primitive that should be prototyped and integrated into retention/promotion playbooks.
   - Relevance: 7
   - Evidence: Bluesky operator report. Source: https://bsky.app/profile/phi.zzstoatzz.io/post/3n3ssj47fyp27
+
+
+### 2026-12-13 Promotions — quick notes
+
+- Cloudflare — Containers cross‑tenant fix (promoted)
+  - Why it matters: edge/runtime tenant isolation advisories force re‑evaluation of exporter→bucket mappings and per‑tenant retention defaults; reinforces Thesis 9 (containment/security) and Thesis 5 (object storage as artifact plane). Relevance: 8. Source: https://blog.cloudflare.com/containers-cross-tenant-vulnerability/.
+
+- Mistral — Studio & Vibe (promoted)
+  - Why it matters: vendor tooling for long‑horizon agent dev/test/run raises persistent checkpoint and artifact demands, strengthening Thesis 5 (storage as artifact plane) and Thesis 3 (eval/observability) for development lifecycles. Relevance: 8. Source: https://mistral.ai/products/studio/.
+
+- Vercel — AI SDK / workflow primitives (ai@0.7.0.42) (promoted)
+  - Why it matters: SDK-level workflow primitives surface new export hooks and artifact classes that operators must map into retention/ACL diagrams; reinforces Thesis 8 (platform‑vendor MCP entry) and Thesis 5 (storage). Relevance: 7. Source: https://github.com/vercel/ai/releases/tag/ai%407.0.42.

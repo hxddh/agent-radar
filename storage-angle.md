@@ -2282,3 +2282,44 @@ Rationale: Wikimedia/OpenAI agent edits incident shows triage and legal teams ne
   - Evidence strength: Strong (vendor blog)
   - Source: https://blog.cloudflare.com/pq-your-domain/
   - Watch trigger: spike in exporter TLS errors or vendor advisory that changes supported cipher suites for origins.
+
+
+- 2026-12-13 — Vendor upload sinks as artifact plane (signal).  
+  - Observation: Grok Build and other vendor canvases turn vendor-side uploads into sensitive artifact stores.  
+  - Storage implication: treat vendor upload endpoints and canvases as part of your forensics/retention map; require metadata manifests and per-upload classification.  
+  - Evidence strength: Strong (press) + Medium (social).  
+  - Source: https://arstechnica.com/security/2026/11/grok-build-coding-agent-leaks-oodles-of-confidential-info-some-belonging-to-spacexsi/  
+  - Watch trigger: discovered export manifests or vendor bucket listings containing repo blobs or .env files.
+
+- 2026-12-13 — Managed-agent exporter defaults (signal).  
+  - Observation: Bedrock-managed agents will have default artifact destinations (S3 + Cloud logs) that must be reconciled with org retention policies.  
+  - Storage implication: operators must confirm default ACLs, cross-account access, and retention policies before rollout.  
+  - Evidence strength: Strong (AWS blog).  
+  - Source: https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/  
+  - Watch trigger: Bedrock session manifests referencing S3 or cross-account exporters in logs.
+
+
+## 2026-12-13 storage angle update
+
+- Summary: Vendor-side upload sinks and persistent canvases are behaving like object-storage planes for agent artifacts. This week’s Grok Build reporting and Cursor canvas persistence reinforce that operators must track these endpoints as sensitive buckets in DLP and forensic plans.
+
+- Recommended actions:
+  1. Inventory all exporter endpoints for each vendor in use and log default bucket/ACL/retention values.
+  2. Add exporter smoke-tests in staging that exercise create/read/list on exporter targets to verify ACLs and retention policies.
+  3. For managed-hosted agents, require vendor-exporter documentation before enabling production workloads.
+
+- Sources: Ars Technica Grok Build investigation (Strong); AWS Bedrock managed-agent preview (Strong); Cursor security update (Strong).
+
+
+---
+
+## 2026-12-13 — Promotions with storage implications
+
+- Cloudflare containers cross‑tenant fix (promoted)
+  - Storage implication: any cross‑tenant isolation advisory implies immediate revalidation of exporter→bucket mappings and ACLs. Action: run tenant‑prefix smoke tests, verify per‑tenant immutable prefixes for forensic exports, and add alerting for cross‑tenant reads/writes. Evidence: https://blog.cloudflare.com/containers-cross-tenant-vulnerability/ (Strong).
+
+- Mistral Studio & Vibe (promoted)
+  - Storage implication: long‑horizon dev/test tooling increases checkpointing and session exports; expect larger transient PUT counts and new artifact types (session checkpoints, replay manifests). Action: require manifest sidecars, enforce quarantine‑on‑first‑use for unpinned repo imports, and add resumable/chunked upload handling for large session checkpoints. Evidence: https://mistral.ai/products/studio/ (Strong).
+
+- Vercel AI SDK (ai@0.7.0.42) (promoted)
+  - Storage implication: richer workflow primitives cause more vendor‑side exports and preview artifacts. Action: enumerate SDK exporter defaults, validate ACL/TTL on staging exports, and require manifest/version metadata in any durable export. Evidence: https://github.com/vercel/ai/releases/tag/ai%407.0.42 (Strong).

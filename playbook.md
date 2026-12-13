@@ -1633,3 +1633,25 @@ Evidence: community reports of connector regressions (Reddit) + multiple vendor 
   2. Enforce allowlisted outbound hosts and ports; deny raw DNS egress where possible.
   3. Prevent uploads of sensitive patterns (.env, *.pem) at the agent SDK layer.
   4. Capture short-lived forensic snapshots on detection primitives for post-mortem.
+
+
+## Sandbox + Export Playbook Candidate (2026-12-13)
+
+- When useful: staging and early rollout of any managed or third-party coding agent (Google Ultra eligible agents, Bedrock-managed agents, or high-download editor extensions).  
+- Steps:  
+  1. Blocklist upload of sensitive file patterns (.env, *.pem, node_modules/**) at the client and server side; require explicit allowlisting for file uploads.  
+  2. Run agent session in a microVM or ephemeral container; after session end, produce an export manifest (artifact list + hashes + destination).  
+  3. Verify export destination (S3 bucket or vendor artifact store) ACLs and retention; if vendor-managed, require an org-specific bucket or a signed export.  
+  4. Attach prompt + tool-call trace + artifact manifest to any human-approval ticket.  
+- Evidence: Grok Build press follow-ups (Ars Technica) + E2B sandbox guide + AWS Bedrock managed-agent preview.  
+- Promote to playbook? yes (candidate) — needs templated CI checks and an automated export-manifest collector.
+
+
+
+## 2026-12-13 playbook additions — containment & exporter mapping
+
+- Honeytoken probes: add a low-friction checklist for inserting canary files (.canary, fake.env values) into sandboxes and automating alerts when they appear in exported artifacts. Rationale: repeated operator reports show honeytokens find unwanted uploads.
+
+- Workspace write-containment CI test: include a pre-upgrade smoke test that executes a representative tool-call and asserts no writes outside a mounted workspace. Rationale: addresses TOCTOU-style vulnerabilities detected in advisories.
+
+- Exporter mapping runbook: require a documented mapping of vendor exporter endpoints to on‑prem/cloud buckets, ACLs, and retention windows before enabling managed agent hosting (Bedrock, Vercel, Daytona).

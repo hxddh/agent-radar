@@ -10,18 +10,16 @@ Track mainstream AI Agents and emerging candidates. Keep entries concise, source
 - Evidence strength: Strong
 - Source: https://github.com/openai/codex/releases/tag/rust-v0.173.0
 ## Claude Code
-- Recent changes: Anthropic remains actively updating Claude Code and related policies. Notable items: Anthropic AUP now explicitly prohibits crypto‑breaking research (2026-12); a GHSA advisory (GHSA-5xjx-9qx6-jcrv) documents a TOCTOU race enabling file writes outside the workspace. Immediate operator action: stage affected Claude Code releases only in isolated environments, add CI smoke-tests for workspace write-boundaries, and pin connectors until patches are applied.
-- Source class: legal page (Anthropic AUP); GitHub Advisory
-- Evidence strength: Strong
-- Sources: https://www.anthropic.com/legal/aup ; https://github.com/advisories/GHSA-5xjx-9qx6-jcrv
+- Recent changes: Anthropic remains actively updating Claude Code and related policies. Notable items this week: GHSA advisory GHSA-5xjx-9qx6-jcrv documents a TOCTOU race that can allow writes outside the workspace — treat as critical for containment. Immediate operator action: stage affected Claude Code releases only in isolated environments, add CI smoke-tests for workspace write-boundaries, and pin connectors until patches are applied. Evidence strength: Strong (GitHub Advisory).
+- Sources: https://github.com/advisories/GHSA-5xjx-9qx6-jcrv
+- replace_section anchor: `## Claude Code`
 ## Cursor
 - Category: AI IDE / coding agent
 - Maturity: Widely adopted; vendor active on operational controls
-- Recent changes: Cursor published an Agent SDK and updated its security guidance following malicious extension variants found in extension channels. The SDK formalizes extension hooks and requires operators to pin versions and run provenance checks before org-wide installs.
-- Immediate action: Stage SDK upgrades behind a containment smoke-test, enforce marketplace quarantine rules, and add extension provenance checks to installer workflows.
-- Source class: vendor blog
-- Evidence strength: Strong
-- Source: https://cursor.com/blog/agent-sdk
+- Recent changes: Cursor published an Agent SDK and updated security guidance after malicious extension variants were found in extension channels. Cursor canvases and persisted artifacts are operational considerations; operators must pin extension versions, verify provenance, and map any canvas upload endpoints to retention/ACL policies.
+- Evidence strength: Strong (vendor notice) + Medium (operator discussion)
+- Source: https://cursor.com/blog/security-incident-update
+- replace_section anchor: `## Cursor`
 ## Devin / Cognition
 - Category: Agent runtime / research prototype
 - Recent changes: No dated vendor changelog or public release since 2026-09-13. Deprioritized for active promotion until a new dated release or operator field report appears.
@@ -42,9 +40,8 @@ Track mainstream AI Agents and emerging candidates. Keep entries concise, source
 - Recent changes: No dated vendor changelog since 2026-09-13. Deprioritized for active promotion; keep as index entry for supply-chain mapping when encountered in fleets.
 - Stale check: deprioritized 2026-11-22
 ## Amp
-- Category: Agent surface / runtime
-- Maturity: Previously tracked.
-- Recent changes: No substantive public updates since 2026-09-13; status: deprioritized. Keep monitored for security advisories or runtime releases.
+- Recent changes: No public dated update since 2026-09-13. Deprioritized for active promotion due to prolonged silence; keep on low‑priority rotation for release-note polling. - Evidence strength: stale. - last_checked_at: 2026-12-13
+- Rationale: No fresh dated vendor changelog during the last 21+ days; keep on watch but deprioritize operator gating until new evidence appears.
 - replace_section anchor: `## Amp`
 ## Factory
 - Category: Orchestration / meta-harness candidate
@@ -53,7 +50,9 @@ Track mainstream AI Agents and emerging candidates. Keep entries concise, source
 ## Raycast AI
 - Recent changes: No dated vendor changelog or release since 2026-09-13. Raycast's AI/agent features remain of interest for IDE-to-automation UX, but absent a dated release or operator case study this run we mark it deprioritized for active promotion. Follow-up: periodic (weekly->monthly) check of Raycast release notes and extension marketplace permissions; actionable trigger: a dated vendor changelog or a multi-platform field report. - Evidence strength: stale. - last_checked_at: 2026-12-06
 ## Vercel AI / Sandbox-Related Agent Workflow
-- Recent changes: Vercel agent-browser and detect-agent primitives surfaced in repo releases and npm packages (agent-browser, detect-agent, ai runtime updates). Impact: vendor-level detect-agent hooks and runtime updates change attribution and exporter metadata; check exporter hook changes and canvas persistence defaults when upgrading. Action: add detect-agent runtime integration to CI and staging to validate exporter metadata tagging. - Evidence strength: Strong (GitHub). - Source: https://github.com/vercel-labs/agent-browser - last_checked_at: 2026-12-06
+- Recent changes: Vercel continued to iterate on @vercel/ai and related SDKs (ai releases, detect-agent packages) and runtime export hooks; operators should review exporter hooks and canvas persistence defaults when adopting Vercel-hosted agent runtimes. Evidence: Vercel ai SDK releases and runtime docs (Strong/Medium).
+- Follow-up: enumerate Vercel runtime export defaults and ensure bucket/ACL mapping is explicit before enabling canvas persistence in production.
+- replace_section anchor: `## Vercel AI / Sandbox-Related Agent Workflow`
 ## Vercel AI / Sandbox-Related Agent Workflow
 
 - What it is: Vercel's AI Gateway, SDK and sandbox integrations for deploying agent workloads and vision models at the edge.
@@ -71,7 +70,9 @@ Track mainstream AI Agents and emerging candidates. Keep entries concise, source
 # Emerging Agents
 
 ## Omnigent
-- Recent changes: Last documented activity noted 2026-10-04; community uptake in multi-agent OSS swarms observed but no vendor governance or wide operator case study surfaced this run. Status: experimental / deprioritized for short-term promotion. Follow-up: escalate if a public operator migration case appears or if a conformance/governance milestone is published. - Evidence strength: Medium (OSS/social). - last_checked_at: 2026-12-06
+- Recent changes: Omnigent has visible OSS uptake in multi-agent swarms and meta-harness experiments but lacks a dominant governance or vendor-backed distribution. Status: experimental uptake; monitor for operator case studies and policy-enforcement integrations before promoting relevance.
+- Evidence strength: Medium
+- replace_section anchor: `## Omnigent`
 ## Omnigent
 
 - What it is: A meta-harness / policy-enforcement project for orchestrating and constraining multi-agent runs (previously promoted in research-log).
@@ -902,3 +903,43 @@ replace_section anchor: `## Cloudflare Agents (agents@0.22.0)`
 - Operational actions: Prototype honeytoken workflows in staging, wire honeytoken triggers to retention/promotion logic and SIEM, and request vendor advisory or integration points for deterministic detection in managed sandboxes.
 - Follow-up needed: collect vendor guidance or reproduction notes; test honeytoken false-positive rates and operational runbooks for honeytoken-triggered investigations.
 - Source: https://bsky.app/profile/phi.zzstoatzz.io/post/3n3ssj47fyp27
+
+
+## Vestige
+
+- What it is: agent memory primitive / project (previous watch entries undated or last-2026-10-04).
+- Recent changes: No mainstream absorption evidence surfaced this week; the memory space has multiple competing projects (agenticow, remem-ai, agent-memory-hub). Status: deprioritized pending clear vendor adoption or integration into an MCP server.
+- Evidence strength: Medium (ecosystem signals), last_checked_at: 2026-12-13
+
+
+## Cloudflare — Containers cross‑tenant fix (scr-6f708192)
+
+- What it is: Cloudflare published a fix and advisory addressing a cross‑tenant data exposure in its Containers/hosted runtime offering.
+- Why it matters: Tenant isolation advisories at the edge/hosted runtime level directly affect operator exporter→bucket mappings and forensic boundaries; cross‑tenant exposures are immediate high‑severity risks for hosted agent fleets and MCP server deployments.
+- Evidence strength: Strong (official Cloudflare blog / security advisory).
+- Relevance score: 8
+- Operational impact: Require immediate audit of exporter defaults, per‑tenant prefixes, ACLs, and retention settings for any hosted agent runtimes (including preview buckets and staging exporters). Add automated smoke tests that assert per‑tenant prefixing and deny cross‑tenant reads/writes.
+- Follow-up needed: collect CVE/GHSA entries or vendor advisory link for artifact mapping; validate whether any existing exporter defaults changed during the vulnerable window and identify affected tenants.
+- Source: https://blog.cloudflare.com/containers-cross-tenant-vulnerability/
+
+
+## Mistral — Studio & Vibe (scr-8a9012b4)
+
+- What it is: Vendor tooling (Studio & Vibe) that targets long‑horizon agent dev/test/run lifecycles and integrates model forging, session management, and artifact exports for multi‑step agents.
+- Why it matters: Tools that simplify long‑running agent development change operator workflows for snapshotting, checkpointing, and retention; Studio/Vibe adoption increases pressure on object storage policies (checkpoints, diffs, replayable manifests) and on sandboxing/containment practices for development-to-production handoffs.
+- Evidence strength: Strong (vendor product pages and release notes).
+- Relevance score: 8
+- Operational impact: Expect larger transient checkpoints, more frequent automatic exports, and additional artifact types (session checkpoints, replay manifests). Operators should validate Studio default exporter hooks, require manifest sidecars on exported artifacts, and add replay smoke tests for new artifact shapes.
+- Follow-up needed: test integration with existing MCP servers and workspace snapshot flows; capture sample exports to validate manifest completeness and PII/secret redaction.
+- Source: https://mistral.ai/products/studio/
+
+
+## Vercel — AI SDK / Workflow primitives (ai@0.7.0.42) (scr-vercel-ai-0.7.0.42)
+
+- What it is: Vercel AI SDK release adding richer agent‑workflow primitives (task queues, state‑persistence hooks, multi‑tool orchestration APIs) that ease building long‑horizon agent flows within Vercel runtimes.
+- Why it matters: SDKs that expose built‑in persistence and workflow primitives shift the artifact plane toward vendor exporter defaults and increase the variety of exported artifact types (state hooks, task queues, previews). This materially affects retention, redaction and cost planning for agent operators.
+- Evidence strength: Strong (GitHub release notes).
+- Relevance score: 7
+- Operational impact: Verify SDK exporter defaults and ensure exported artifacts include parser/version manifests; add stage smoke tests for exporter→bucket mapping and ACL/TTL checks before enabling auto‑export in production.
+- Follow-up needed: capture and inspect a sample exported session from the SDK to confirm manifest fields and retention tags; add SDK version to vendor exporter inventory.
+- Source: https://github.com/vercel/ai/releases/tag/ai%407.0.42

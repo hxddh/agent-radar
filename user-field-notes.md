@@ -1772,3 +1772,20 @@ Quick wins: add pre-upgrade behavioral regression tests (tool-calls and reverse-
   - Source class: Social (Bluesky)
   - Evidence strength: Weak
   - Source: https://bsky.app/profile/jaapstronks.nl/post/3n4czhinhxk26
+
+
+- 2026-12-13 — Ask HN operator thread (evidence strength: Medium). Practical extracts: common sandbox flags, container seccomp profile snippets, and a shortlist of mock tool endpoints used in CI. Source: https://news.ycombinator.com/item?id=50366117
+
+- 2026-12-13 — Dev.to pipeline case (evidence strength: Medium). Summary: operator wrapped an untrusted coding agent in a guarded pipeline; common failure modes were test flakiness and large unintended diffs. Short actionable note: require unit-test pass + human approval for >N-line diffs; attach prompt snapshot to PR. Source: https://dev.to/duongbinh/i-dont-trust-my-ai-coding-agent-so-i-built-a-pipeline-around-it-heres-what-broke-ebb
+
+- 2026-12-13 — Bluesky tip: macOS keepalive (evidence strength: Weak). Short: OS-level sleep inhibit commands are useful for local debugging but unsuitable for prod. Source class: social (Bluesky).
+
+
+## 2026-12-13 field notes
+
+- Social/operator threads (Bluesky/Ask HN/Dev.to) are driving immediate operational mitigation steps more reliably than some vendor docs this week—examples: honeytoken patterns, pmset keepalive tricks for local agents, and sandbox config snippets surfaced in operator threads.
+
+- Actionable field snippets to capture in playbooks:
+  - E2B sandbox pattern: microVM + allowlisted egress + no secret paste (source: E2B guide).
+  - Dev.to pipeline case: wrap agent edits in a pre-commit and CI-run test harness to detect automated regressions (source: Dev.to incident write-up).
+  - Ask HN thread: diversity of agent setups used by practitioners (useful for benchmarking operator setups).
