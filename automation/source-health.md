@@ -1,6 +1,6 @@
 # Source Health
 
-Last checked: 2026-12-13
+Last checked: 2026-12-14
 
 | Source | Status | Detail |
 | --- | --- | --- |
@@ -78,9 +78,9 @@ Last checked: 2026-12-13
 | release:pydantic/pydantic-ai | ok |  |
 | release:mastra-ai/mastra | ok |  |
 | release:huggingface/smolagents | ok |  |
-| release:vercel-labs/agent-browser | ok |  |
 | release:omnigent-ai/omnigent | ok |  |
 | release:Mng-dev-ai/agentrove | ok |  |
+| release:vercel-labs/agent-browser | ok |  |
 | release:OpenHands/OpenHands | ok |  |
 | release:MemTensor/MemOS | ok |  |
 | release:xerj-org/xerj | ok |  |

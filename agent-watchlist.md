@@ -943,3 +943,12 @@ replace_section anchor: `## Cloudflare Agents (agents@0.22.0)`
 - Operational impact: Verify SDK exporter defaults and ensure exported artifacts include parser/version manifests; add stage smoke tests for exporter→bucket mapping and ACL/TTL checks before enabling auto‑export in production.
 - Follow-up needed: capture and inspect a sample exported session from the SDK to confirm manifest fields and retention tags; add SDK version to vendor exporter inventory.
 - Source: https://github.com/vercel/ai/releases/tag/ai%407.0.42
+
+
+## Cloudflare — Programmable Flow Protection (GA)
+
+- What it is: Cloudflare's Programmable Flow Protection product is now generally available and pairs edge flow inspection with programmable rules to detect/block anomalous agent flows before they reach backend exporters.
+- Why it matters: Moves an important containment/control plane to the edge; operators can now correlate exporter IDs with flow logs and block suspicious agent egress earlier in the pipeline. Reinforces radar thesis 9 (containment/security) and thesis 5 (storage as artifact plane).
+- Evidence strength: Strong (official blog post, 2026-12)
+- Follow-up needed: enumerate supported telemetry fields and exporter correlation keys; run staged flow‑blocking tests.
+- Source: https://blog.cloudflare.com/programmable-flow-protection-ga/

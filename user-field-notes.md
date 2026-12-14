@@ -1789,3 +1789,22 @@ Quick wins: add pre-upgrade behavioral regression tests (tool-calls and reverse-
   - E2B sandbox pattern: microVM + allowlisted egress + no secret paste (source: E2B guide).
   - Dev.to pipeline case: wrap agent edits in a pre-commit and CI-run test harness to detect automated regressions (source: Dev.to incident write-up).
   - Ask HN thread: diversity of agent setups used by practitioners (useful for benchmarking operator setups).
+
+
+- **Ask HN — operator setups (2026-12)**
+  - Source class: Hacker News (discussion)
+  - Evidence strength: Medium
+  - Public-safe summary: A large thread collects practical operator patterns: runtime pinning in connector CI, pre-upgrade exporter→bucket smoke tests, and sandbox allowlist recipes. Useful for templating staging CI checks.
+  - Source: https://news.ycombinator.com/item?id=50366117
+
+- **E2B sandbox guide — safe execution checklist**
+  - Source class: Operator guide
+  - Evidence strength: Medium
+  - Public-safe summary: MicroVMs/ephemeral sandboxes + egress allowlists + secret vaulting + signed replay artifacts recommended. Suggest adopting as baseline staging policy.
+  - Source: https://e2b.dev/resources/run-ai-generated-code-safely
+
+- **Bluesky field report — AI Hulud config‑planting campaign**
+  - Source class: Social (Bluesky)
+  - Evidence strength: Medium
+  - Public-safe summary: Social reports indicate malicious actor(s) planted agent config files across repos to harvest credentials. Operators should enforce signed-manifest policies and reject unverified agent config PRs.
+  - Source: https://bsky.app/profile/ctsmithiii.bsky.social/post/3n4n6bjqqo22u

@@ -2238,3 +2238,16 @@ Note: This pass prioritized the MUST mainstream candidates flagged in the 2026-0
 - [user_workflow / social] Field report — email agents breaking thread chains when drafting replies. Why it matters: concrete user workflow regression affecting email threading and downstream triage. Evidence strength: Weak (Bluesky social). Source: https://bsky.app/profile/jaapstronks.nl/post/3n4czhinhxk26
 
 - [user_workflow / operator tip] Operator trick — macOS pmset disablesleep to keep coding agent running. Why it matters: practical operator workaround for keeping local agents alive on developer machines; useful short-term mitigation for session/timebox constraints. Evidence strength: Weak (Bluesky social). Source: https://bsky.app/profile/marshalyung.bsky.social/post/3n4d3wolb3c2j
+
+
+### Added 2026-12-14 (source-sweep)
+
+- [infra_primitive / campaign] AI Hulud — malicious campaign planting agent configs across repos. Why it matters: stolen tokens and repo-poisoning used to plant agent config files that harvest credentials and secrets; direct operator containment and token-rotation implications. Evidence strength: Medium (Bluesky field report); Source: https://bsky.app/profile/ctsmithiii.bsky.social/post/3n4n6bjqqo22u
+
+- [infra_primitive / mcp] XERJ — xerj-org/xerj (AI search engine & MCP server). Why it matters: provides a high-scale MCP/search server for RAG and agent memory (BM25 + vector hybrid); relevant for teams building private MCP deployments and agent memory backends. Evidence strength: Medium (GitHub repo); Source: https://github.com/xerj-org/xerj
+
+- [user_workflow / dev UX] DeepSweep — deepsweep-ai/deepsweep VS Code extension. Why it matters: surfaces agent/extension permissions and risky tool access (shell, git push, deploy) in-editor; useful for supply-chain and operator quarantine playbooks. Evidence strength: Medium (OpenVSX listing). Source: https://open-vsx.org/extension/deepsweep-ai/deepsweep
+
+- [user_workflow / memory] Mnemoverse — mnemoverse-vscode persistent memory extension. Why it matters: persistent memory for editor-integrated Copilot/Cursor workflows changes persistence surfaces and sharing/exporter semantics for agent memory. Evidence strength: Medium (OpenVSX listing). Source: https://open-vsx.org/extension/mnemoverse/mnemoverse-vscode
+
+- [user_workflow / realtime] AWS — Build conversational voice agents on WebRTC with Amazon IVS. Why it matters: vendor guide for low-latency voice agent deployment (WebRTC + IVS) with practical operator recipes for streaming, session management, and egress/sandbox patterns. Evidence strength: Strong (AWS blog). Source: https://aws.amazon.com/blogs/machine-learning/build-conversational-voice-agents-on-webrtc-with-amazon-ivs/

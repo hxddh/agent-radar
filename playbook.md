@@ -1655,3 +1655,16 @@ Evidence: community reports of connector regressions (Reddit) + multiple vendor 
 - Workspace write-containment CI test: include a pre-upgrade smoke test that executes a representative tool-call and asserts no writes outside a mounted workspace. Rationale: addresses TOCTOU-style vulnerabilities detected in advisories.
 
 - Exporter mapping runbook: require a documented mapping of vendor exporter endpoints to on‑prem/cloud buckets, ACLs, and retention windows before enabling managed agent hosting (Bedrock, Vercel, Daytona).
+
+
+## Sandbox execution checklist (E2B‑inspired)
+
+- When useful: running agent‑generated code or tools in staging to validate behavior without exposing production data or secrets.
+- Checklist (starter):
+  1. Run in a microVM or ephemeral container with no host mounts.
+  2. Enforce egress allowlist (DNS + HTTP) and deny tunnel protocols.
+  3. Vault secrets access via short-lived tokens; require explicit callouts in manifest for any secret use.
+  4. Produce a signed replay artifact and a manifest hash at job end; CI must verify manifest before any artifact export.
+  5. Automate exporter→bucket verification: CI asserts expected bucket path, retention policy, and ACLs.
+- Evidence: https://e2b.dev/resources/run-ai-generated-code-safely ; community field reports
+- Should promote to playbook? yes (starter template; requires vendor mapping additions)

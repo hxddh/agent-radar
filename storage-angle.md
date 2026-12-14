@@ -2323,3 +2323,16 @@ Rationale: Wikimedia/OpenAI agent edits incident shows triage and legal teams ne
 
 - Vercel AI SDK (ai@0.7.0.42) (promoted)
   - Storage implication: richer workflow primitives cause more vendor‑side exports and preview artifacts. Action: enumerate SDK exporter defaults, validate ACL/TTL on staging exports, and require manifest/version metadata in any durable export. Evidence: https://github.com/vercel/ai/releases/tag/ai%407.0.42 (Strong).
+
+
+- Vendor upload endpoints as artifact planes (Grok Build follow-up)
+  - Implication: vendor upload sinks can contain repo blobs, .env, and other sensitive artifacts; treat vendor uploads as first‑class storage locations that must be inventoried, have retention rules, and support erase APIs.
+  - Evidence strength: Strong (press) + Medium (social)
+  - Source: https://arstechnica.com/security/2026/11/grok-build-coding-agent-leaks-oodles-of-confidential-info-some-belonging-to-spacexsi/
+  - Watch trigger: vendor publishes erase API, or discovery of additional vendors accepting raw repo/.env uploads.
+
+- Edge flow logs and exporter correlation (Cloudflare Flow Protection)
+  - Implication: centralize edge flow logs and tie them to exporter artifact IDs so forensic traces map from flow→exporter→object storage; this reduces time to identify which agent run produced a given artifact.
+  - Evidence strength: Strong (product blog + release)
+  - Source: https://blog.cloudflare.com/programmable-flow-protection-ga/ ; https://github.com/cloudflare/agents/releases/tag/agents%400.36.1
+  - Watch trigger: a measurable increase in edge events flagged as agent-originated or an exporter ID appearing in both flow logs and object storage manifests.
