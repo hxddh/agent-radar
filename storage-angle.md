@@ -2336,3 +2336,25 @@ Rationale: Wikimedia/OpenAI agent edits incident shows triage and legal teams ne
   - Evidence strength: Strong (product blog + release)
   - Source: https://blog.cloudflare.com/programmable-flow-protection-ga/ ; https://github.com/cloudflare/agents/releases/tag/agents%400.36.1
   - Watch trigger: a measurable increase in edge events flagged as agent-originated or an exporter ID appearing in both flow logs and object storage manifests.
+
+
+- Vendor-hosted browser runtimes and canvases are now first-class artifact sinks.
+  - Impact: screenshots, canvases, and session logs must be included in retention/ACL diagrams; vendor erase APIs need SLA checks.
+  - Evidence strength: Medium
+  - Sources: https://github.com/vercel-labs/agent-browser/releases/tag/v0.45.1 ; https://www.npmjs.com/package/browser-use-sdk
+  - Watch trigger: vendor documentation listing default exporter targets (S3, Blob, vendor-managed store) or an incident showing missing erase controls.
+
+- Upload-sink risk (Grok Build follow-up): vendor endpoints accepting repo blobs/.env turn ephemeral workspace artifacts into sensitive stored objects.
+  - Impact: pre-ingest filters and automated sensitive-file blocklists must run client-side and vendor-side.
+  - Evidence strength: Strong (press) + Medium (social)
+  - Source: https://arstechnica.com/security/2026/11/grok-build-coding-agent-leaks-oodles-of-confidential-info-some-belonging-to-spacexsi
+  - Watch trigger: vendor publish of upload manifest or retention policy details.
+
+
+## December notes: storage-as-artifact-plane (actionable changes)
+
+- Exporter→Bucket map: produce an inventory mapping every agent runtime's exporter targets (Vercel canvases, Bedrock session exports, Grok Build uploads, agent-browser downloads) to object-storage buckets, retention windows, and ACL owners.
+
+- For each exporter, require pre-ingest metadata: agent-id, session-id, user-id, originating-repo (if any), and a retention_tag. Enforce a staged ingestion policy for vendor-side uploads until retention/ACL mapping is validated.
+
+- For hosted browsers, treat rendered artifacts as sensitive by default and apply watermark/TTL rules; require manual approval for persistent artifact retention beyond short TTLs.

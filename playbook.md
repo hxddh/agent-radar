@@ -1668,3 +1668,27 @@ Evidence: community reports of connector regressions (Reddit) + multiple vendor 
   5. Automate exporter→bucket verification: CI asserts expected bucket path, retention policy, and ACLs.
 - Evidence: https://e2b.dev/resources/run-ai-generated-code-safely ; community field reports
 - Should promote to playbook? yes (starter template; requires vendor mapping additions)
+
+
+## Screen-watermark + Browser Isolation enforcement
+
+- When useful: enforce for hosted-browser agent tasks that interact with sensitive sites or handle PII to reduce screenshot-based exfiltration risk.
+- Evidence: Cloudflare changelog announcing screen watermarking (2026-12-14); correlated social reports of browser-enabled agents (Perplexity, Vercel).
+- Steps:
+  1. Require Browser Isolation with watermarking for sensitive browsing jobs.
+  2. Add watermark-presence checks to session post-conditions in CI/staging smoke tests.
+  3. Instrument screenshot/dump telemetry and route logs to forensic pipelines.
+  4. Combine with network egress rules (e.g., AWS Network Firewall detections) for layered defense.
+- Should promote to playbook? yes
+- Sources: https://developers.cloudflare.com/changelog/post/2026-12-14-screen-watermarking/ ; https://aws.amazon.com/about-aws/whats-new/2026/12/aws-network-firewall-agentic-offensive-frameworks
+
+
+## 2026-12 Playbook additions
+
+- Bedrock AgentCore HIL template: include explicit handoff checkpoints, decision-logging, and audit-export step. Action: add to HIL runbook and require a pre-decision snapshot export for every HIL event.
+
+- Hosted‑browser safe-run checklist: require screen watermarking (where offered), allowlist egress, and per-session exporter metadata (origin, session-id, agent-id). Action: add preflight checks for any browser-enabled agent runtime.
+
+- Network-detection response: ingest AWS Network Firewall agentic-framework rules into staging IDS; when a rule fires, trigger snapshot/exporter lock and escalate to incident response.
+
+- Extension & marketplace hygiene: pin extensions, verify vendor signatures, add marketplace‑variant quarantine procedures after a malicious-extension detection (e.g., Cursor incident).

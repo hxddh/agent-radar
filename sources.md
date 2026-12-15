@@ -2251,3 +2251,16 @@ Note: This pass prioritized the MUST mainstream candidates flagged in the 2026-0
 - [user_workflow / memory] Mnemoverse — mnemoverse-vscode persistent memory extension. Why it matters: persistent memory for editor-integrated Copilot/Cursor workflows changes persistence surfaces and sharing/exporter semantics for agent memory. Evidence strength: Medium (OpenVSX listing). Source: https://open-vsx.org/extension/mnemoverse/mnemoverse-vscode
 
 - [user_workflow / realtime] AWS — Build conversational voice agents on WebRTC with Amazon IVS. Why it matters: vendor guide for low-latency voice agent deployment (WebRTC + IVS) with practical operator recipes for streaming, session management, and egress/sandbox patterns. Evidence strength: Strong (AWS blog). Source: https://aws.amazon.com/blogs/machine-learning/build-conversational-voice-agents-on-webrtc-with-amazon-ivs/
+
+
+### Added 2026-12-15 (must-cover sources)
+
+- Cloudflare — Screen watermarking for Browser Isolation (changelog). Source: https://developers.cloudflare.com/changelog/post/2026-12-14-screen-watermarking/  (Evidence strength: Strong; linked-public)
+
+- AWS — Network Firewall: detection rules for agentic offensive frameworks (whats-new). Source: https://aws.amazon.com/about-aws/whats-new/2026/12/aws-network-firewall-agentic-offensive-frameworks  (Evidence strength: Strong; linked-public)
+
+- Google Gemini Agent — HN discussion (social-first). Source: https://news.ycombinator.com/item?id=50891739  (Evidence strength: Medium; linked-public; corroboration: pending-official)
+
+- Perplexity — Browser tool in Agent API (HN/social). Source: https://news.ycombinator.com/item?id=50422628  (Evidence strength: Medium-Strong; linked-public; corroboration: pending-changelog)
+
+- AWS — Build human-in-the-loop multi-agent workflows with Amazon Bedrock AgentCore (vendor blog). Source: https://aws.amazon.com/blogs/machine-learning/build-human-in-the-loop-multi-agent-workflows-with-amazon-bedrock-agentcore/  (Evidence strength: Strong; linked-public)

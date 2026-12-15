@@ -876,13 +876,7 @@ replace_section anchor: `## Cloudflare Agents (agents@0.22.0)`
 
 
 ## Google — Gemini CLI (nightly)
-
-- What it is: Google-provided command-line tooling for Gemini-based agent dev and local runners; nightly pushes expand local dev ergonomics and exporter surfaces.
-- Why it matters: CLI-driven agent workflows change the origin of traces/artifacts (developer machines and CI) and therefore where operators must map retention and RBAC controls; treats gemini-cli releases as staging-risk events.
-- Evidence strength: Strong (official GitHub release).
-- Source: https://github.com/google-gemini/gemini-cli/releases/tag/v0.73.0-nightly.20261204.gd2d10b90a
-
-
+- Recent changes: Hacker News surfaced a Google Gemini Agent preview (2026-12-15). No dated official Google changelog was found in this pass; treat as social-first early warning. Immediate action: prioritize isolated-stage compatibility tests for any Gemini connectors and watch for an official Google developer post. Evidence strength: Medium (HN). - last_checked_at: 2026-12-15
 ## Amp
 
 - What it is: Historical/legacy agent product listed on the watchlist.
@@ -952,3 +946,21 @@ replace_section anchor: `## Cloudflare Agents (agents@0.22.0)`
 - Evidence strength: Strong (official blog post, 2026-12)
 - Follow-up needed: enumerate supported telemetry fields and exporter correlation keys; run staged flow‑blocking tests.
 - Source: https://blog.cloudflare.com/programmable-flow-protection-ga/
+
+
+## Amazon Bedrock — AgentCore
+
+- What it is: Amazon Bedrock AgentCore and Guardrails for building human-in-the-loop multi-agent workflows with policy authoring and new Guardrail effects.
+- Why it matters: Provides vendor-authored HIL patterns and policy effects operators can immediately map to CI gates and runtime policy evaluators; materially affects orchestration and containment designs (Thesis 3 & 8).
+- Evidence strength: Strong (vendor blog)
+- Follow-up needed: codify Bedrock AgentCore policy examples into staging templates and add policy-effect tests to pre-deploy suites.
+- Source: https://aws.amazon.com/blogs/machine-learning/build-human-in-the-loop-multi-agent-workflows-with-amazon-bedrock-agentcore/
+
+
+## Perplexity
+
+- What it is: Perplexity's Agent API with a new Browser tool that enables hosted browsing actions for agents (social / HN surfaced).
+- Why it matters: Browser-enabled tool expands agent capabilities to interact with live web pages and form-POST flows, increasing exfiltration and credential-replay risk when exporters or canvas uploads are enabled. Operators must validate hosted-browser exporter defaults, ensure allowlisted egress, and require watermarking or other visual tagging when rendering sensitive content.
+- Evidence strength: Medium-Strong (Hacker News / social-first; monitor vendor changelog).
+- Follow-up: test Perplexity Agent Browser in an isolated network with enforced egress policies; map exporter sinks and retention defaults.
+- Source: https://news.ycombinator.com/item?id=50422628

@@ -1808,3 +1808,29 @@ Quick wins: add pre-upgrade behavioral regression tests (tool-calls and reverse-
   - Evidence strength: Medium
   - Public-safe summary: Social reports indicate malicious actor(s) planted agent config files across repos to harvest credentials. Operators should enforce signed-manifest policies and reject unverified agent config PRs.
   - Source: https://bsky.app/profile/ctsmithiii.bsky.social/post/3n4n6bjqqo22u
+
+
+- **JetBrains / Rider — IDE-driven agent debugging (2026-12-14)**
+  - Tool: JetBrains Rider + in-IDE agent instrumentation
+  - Scenario: debugging a HoverBot that wouldn't follow the player
+  - Positive: short reproduce cycles and integrated traces
+  - Pain point: local agent state risks being persisted unintentionally
+  - Useful trick: capture deterministic seeds + full tool-call traces for replay in CI
+  - Evidence strength: Medium
+  - Source: https://blog.jetbrains.com/dotnet/2026/12/14/why-wont-this-hoverbot-follow-the-player-let-rider-set-up-an-ai-agent-to-find-out/
+
+- **Operator test — 40 prompt-injection cases (Dev.to)**
+  - Tool: AWS SRE prompt/hardening tests
+  - Scenario: testing and patching prompt-injection vectors in CI
+  - Positive: documented fixes and regression suite
+  - Pain point: chained-tool calls are harder to coverage-test
+  - Useful trick: add prompt-injection regression suite to pre-deploy CI
+  - Evidence strength: Medium
+  - Source: https://dev.to/aws-builders/i-tested-40-prompt-injection-attacks-on-my-aws-ai-sre-12-worked-then-i-fixed-it-1ojl
+
+- **Deepsweep VS Code — extension permission auditing (OpenVSX)**
+  - Tool: Deepsweep VS Code extension
+  - Scenario: auditing extensions that grant agents shell/git/deploy access
+  - Useful trick: enumerate requested capabilities in an isolated VM before enabling in developer fleet
+  - Evidence strength: Medium
+  - Source: https://open-vsx.org/extension/deepsweep-ai/deepsweep

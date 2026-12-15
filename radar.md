@@ -14,17 +14,17 @@ Last updated: 2026-07-09
 9. Agent containment and security (blast-radius isolation, sandbox/worktree boundaries, tool scoping, supply-chain hardening) are becoming first-class agent infrastructure, driven by first-party engineering practice, network/edge detection primitives, and real agent CVEs/bugs. Confidence Δ: ↑ (August incidents & vendor primitives strengthened this thesis).
 10. Agent cost economics (model pricing pressure, token budgets, quota windows) increasingly shape agent adoption and tool choice; operators route work across tools by remaining quota rather than committing to one.
 ## Changed Thesis
-### 2026-11-15
+### 2026-12-15
 
-- Added signal: OpenAI — ChatGPT Wallet (agents can initiate payments). Why it matters: introduces billing/audit/privilege surfaces that map into operator incident & accounting playbooks. Evidence: OpenAI product page + Reuters. Confidence: Strong.
+- Added signal: Cloudflare — Screen watermarking (edge hosted browsers). Why it matters: mitigates screenshot/exfiltration risk for browser-enabled agents and provides a UI-level deterrent; Evidence strength: Strong (Cloudflare changelog). Confidence: Medium-Strong. Impact: reinforces containment primitives and increases practical remediation options for hosted-browser exporters.
 
-- Added signal: Anthropic — Projects redesign (parallel workers). Why it matters: parallel worker semantics change concurrency, session export/merge behavior, and containment tests. Evidence: Anthropic product resources + community threads. Confidence: Medium-Strong; operator-impact requires staged validation.
+- Added signal: AWS — Network Firewall detection rules for "agentic offensive frameworks". Why it matters: introduces network-level detection as an operator control to detect or block agentic offensive behavior; Evidence strength: Strong (AWS whats-new). Confidence: Strong. Impact: raises thesis 9 (containment/security) by adding an operational network choke-point.
 
-- Added signal: Cloudflare — adaption guidance for AI penetration-testing orchestrators. Why it matters: formalizes edge-level detection & response patterns; maps to exporter→object-storage and IOC ingestion tasks. Evidence: Cloudflare blog. Confidence: Strong.
+- Added signal: Google Gemini Agent (HN surfaced). Why it matters: major vendor preview indicates broader tool and CLI experiments that affect connector compatibility and tool-call semantics; Evidence strength: Medium (HN). Confidence: Medium. Impact: requires compatibility gating and isolated staging tests.
 
-- Added security signals: GHSA advisories (Claude Code TOCTOU; mem0 cross-tenant leak) and Cursor marketplace compromise. Why it matters: immediate tenant-isolation and supply-chain remediation required. Evidence: GitHub Advisories + vendor security blog. Confidence: Strong.
+- Added signal: Perplexity Browser tool in Agent API (HN/social-first). Why it matters: browser action surface expansion changes web-exfiltration and exporter-sink planning; Evidence strength: Medium-Strong. Confidence: Medium. Impact: strengthens thesis 5 (storage as artifact plane) because rendered/downloaded artifacts become first-class exports.
 
-Notes: these changes collectively push thesis 8 (platform-vendor MCP entry) and thesis 9 (containment/security) upward this month; storage-as-artifact-plane (thesis 5) is materially stronger as vendors and incidents surface persisted canvases and repo-blob uploads.
+Notes: these additions push thesis 8 (platform-vendor MCP entry) and thesis 9 (containment/security) upward for December. Where social-first signals are present (Gemini/Perplexity), we flag follow-up tasks to capture official vendor docs and changelogs.
 ## Open Questions
 - Will agent usage remain IDE-centric, or shift toward cloud task runners? — New evidence: Copilot CLI / JetBrains IDE updates / Vercel AI Gateway / Daytona sandboxes point to a hybrid trajectory (IDEs for short-cycle coding, cloud task runners for long-running/background automation). Evidence: JetBrains Mellum/Kite release, Vercel runtime logs/SDK updates, Copilot decision-model reports. Status: New evidence.
 - Will MCP become the default tool integration layer? — New evidence: multiple MCP server implementations and routers surfaced (mcp-ai-router, browser-agent-mcp, many MCP server packages). Status: New evidence.
