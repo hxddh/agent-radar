@@ -964,3 +964,12 @@ replace_section anchor: `## Cloudflare Agents (agents@0.22.0)`
 - Evidence strength: Medium-Strong (Hacker News / social-first; monitor vendor changelog).
 - Follow-up: test Perplexity Agent Browser in an isolated network with enforced egress policies; map exporter sinks and retention defaults.
 - Source: https://news.ycombinator.com/item?id=50422628
+
+
+## Cloudflare — Agents @0.37.0 / think@0.26.0
+- What it is: Cloudflare edge-hosted agent runtime and Think library updates (agents@0.37.0, think@0.26.0).
+- Why it matters: Edge runtime changes can alter exporter defaults, tenant isolation, and where session artifacts (screenshots, canvases, logs) are persisted; operators must re-verify tenant isolation and storage mappings after upgrades.
+- Evidence strength: Strong (official GitHub release)
+- Action: stage the new runtime in mirrored environments, run exporter/retention tests, and add a CI smoke-test that asserts write-bounds and cross-tenant isolation.
+- Source: https://github.com/cloudflare/agents/releases/tag/agents%400.37.0
+- replace_section anchor: `## Cloudflare — Agents @0.37.0 / think@0.26.0`

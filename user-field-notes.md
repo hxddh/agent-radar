@@ -1834,3 +1834,25 @@ Quick wins: add pre-upgrade behavioral regression tests (tool-calls and reverse-
   - Useful trick: enumerate requested capabilities in an isolated VM before enabling in developer fleet
   - Evidence strength: Medium
   - Source: https://open-vsx.org/extension/deepsweep-ai/deepsweep
+
+
+- **Prompt-injection regression suite (2026-12-16)**
+  - Source class: dev.to (operator writeup)
+  - Summary: Operators documented ~40 prompt-injection variants and iterated mitigations that reduced successful injections; practical checklist suitable for CI inclusion.
+  - Evidence strength: Medium
+  - Actionable note: Add a lightweight prompt-injection regression job to pre-deploy CI; store failing prompts as non-sensitive test vectors.
+  - Source: https://dev.to/aws-builders/i-tested-40-prompt-injection-attacks-on-my-aws-ai-sre-12-worked-then-i-fixed-it-1ojl
+
+- **Parallel coding-agent sandbox pattern (2026-12-16)**
+  - Source class: e2b operator guide
+  - Summary: One-sandbox-per-task pattern reduces cross-run contamination and simplifies timeout/pacing; aggregator collects outputs for downstream verification.
+  - Evidence strength: Medium
+  - Actionable note: Use per-task ephemeral sandboxes + aggregated collector; enforce strict egress rules per sandbox.
+  - Source: https://e2b.dev/resources/run-ai-generated-code-safely
+
+- **VS Code extension provenance (NexrallCode) observation (2026-12-16)**
+  - Source class: OpenVSX listing
+  - Summary: NexrallCode lists run/command permissions; extension-level agents amplify supply-chain and workspace write risks.
+  - Evidence strength: Medium
+  - Actionable note: Vet extension builds in an isolated VM and restrict org-wide installs until vetted.
+  - Source: https://open-vsx.org/extension/NexrallCode/nexrall-code-vscode

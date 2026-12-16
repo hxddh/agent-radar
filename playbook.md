@@ -1692,3 +1692,17 @@ Evidence: community reports of connector regressions (Reddit) + multiple vendor 
 - Network-detection response: ingest AWS Network Firewall agentic-framework rules into staging IDS; when a rule fires, trigger snapshot/exporter lock and escalate to incident response.
 
 - Extension & marketplace hygiene: pin extensions, verify vendor signatures, add marketplace‑variant quarantine procedures after a malicious-extension detection (e.g., Cursor incident).
+
+
+## Playbook candidate: Staged upgrade & containment test for Cloudflare agents@0.37.0
+- When useful: before upgrading edge-hosted agent fleets or enabling new Think features in production
+- Steps:
+  1. Mirror production environment with identical tenant partitions and exporter configs.
+  2. Deploy agents@0.37.0 and think@0.26.0 to staging only.
+  3. Run tenant-isolation smoke tests: assert no cross-tenant filesystem writes, confirm network ACL enforcement, and validate exporter sink mapping (where canvases/screenshots/logs are stored).
+  4. Run a memory/snapshot audit for any in-flight session artifacts and verify retention/ACL behavior.
+  5. Run prompt-injection regression suite and tool-call permission checks.
+  6. If all tests pass, schedule a phased rollout with monitoring and quick rollback hooks.
+- Evidence: Cloudflare release notes; prompt-injection operator writeups; Redis memory SDK signals.
+- Should promote to playbook? yes
+- Source: https://github.com/cloudflare/agents/releases/tag/agents%400.37.0 ; https://dev.to/aws-builders/i-tested-40-prompt-injection-attacks-on-my-aws-ai-sre-12-worked-then-i-fixed-it-1ojl

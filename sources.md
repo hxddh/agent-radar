@@ -2264,3 +2264,14 @@ Note: This pass prioritized the MUST mainstream candidates flagged in the 2026-0
 - Perplexity — Browser tool in Agent API (HN/social). Source: https://news.ycombinator.com/item?id=50422628  (Evidence strength: Medium-Strong; linked-public; corroboration: pending-changelog)
 
 - AWS — Build human-in-the-loop multi-agent workflows with Amazon Bedrock AgentCore (vendor blog). Source: https://aws.amazon.com/blogs/machine-learning/build-human-in-the-loop-multi-agent-workflows-with-amazon-bedrock-agentcore/  (Evidence strength: Strong; linked-public)
+
+
+### Added 2026-12-16 (daily pass)
+
+- [mainstream_product / social-first] Google Flow agent preview (Bluesky). Why it matters: early UX preview from a major vendor signals connector/staging urgency. Evidence strength: Medium (Bluesky). Source: https://bsky.app/profile/technology-news.bsky.social/post/3n4rtxhvhvp2v
+
+- [mainstream_product / release] Cloudflare — agents@0.37.0 + think@0.26.0. Why it matters: edge runtime release that can change exporter defaults and isolation boundaries. Evidence strength: Strong (GitHub release). Source: https://github.com/cloudflare/agents/releases/tag/agents%400.37.0
+
+- [mainstream_product / memory] @redis-iris/agent-memory (npm). Why it matters: vendor-backed agent memory SDK increases operator responsibility for snapshot/ACL controls. Evidence strength: Medium-Strong (npm). Source: https://www.npmjs.com/package/%40redis-iris/agent-memory
+
+- [dev UX / extension] NexrallCode — nexrall-code-vscode (OpenVSX listing). Why it matters: editor-integrated agent that edits files and runs commands; extension provenance matters for supply-chain risk. Evidence strength: Medium. Source: https://open-vsx.org/extension/NexrallCode/nexrall-code-vscode

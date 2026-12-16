@@ -2358,3 +2358,21 @@ Rationale: Wikimedia/OpenAI agent edits incident shows triage and legal teams ne
 - For each exporter, require pre-ingest metadata: agent-id, session-id, user-id, originating-repo (if any), and a retention_tag. Enforce a staged ingestion policy for vendor-side uploads until retention/ACL mapping is validated.
 
 - For hosted browsers, treat rendered artifacts as sensitive by default and apply watermark/TTL rules; require manual approval for persistent artifact retention beyond short TTLs.
+
+
+- Memory-as-artifact: Redis Iris agent-memory (npm)
+  - Implication: Memory snapshots and shared memory backends must be treated like logs and attachments. Define retention, ACLs, and export/import semantics before adopting vendor SDKs.
+  - Evidence strength: Medium-Strong
+  - Source: https://www.npmjs.com/package/%40redis-iris/agent-memory
+  - Watch trigger: default persistence documented to a cloud blob store or a snapshot API that exports memory blobs.
+
+- Edge/browser exporter mapping & watermarking (Cloudflare)
+  - Implication: Watermarking reduces visual exfil risk but operators must still map renderer/exporter sinks (canvas stores, screenshots) to retention and forensics policies.
+  - Evidence strength: Strong
+  - Source: https://developers.cloudflare.com/changelog/post/2026-12-14-screen-watermarking/
+  - Watch trigger: vendor docs that enumerate exporter sink defaults and retention windows for canvases and session replays.
+
+- Vendor upload sinks risk (Grok Build precedent)
+  - Implication: Vendor endpoints that accept workspace/repo blobs become additional artifact stores; add them to retention/ACL diagrams and incident response playbooks.
+  - Evidence strength: Strong (press / prior coverage)
+  - Watch trigger: any vendor publishes an explicit upload API for repo/workspace artifacts.
