@@ -1856,3 +1856,25 @@ Quick wins: add pre-upgrade behavioral regression tests (tool-calls and reverse-
   - Evidence strength: Medium
   - Actionable note: Vet extension builds in an isolated VM and restrict org-wide installs until vetted.
   - Source: https://open-vsx.org/extension/NexrallCode/nexrall-code-vscode
+
+
+- **CI prompt-injection tests (operator write-up)**
+  - When seen: 2026-12-18
+  - What: AWS Builders/dev.to report demonstrating a 40‑case prompt-injection corpus integrated into CI, reducing exploitable regressions.
+  - Why it matters: Practical, reusable operator testcases that should be copied into agent CI jobs.
+  - Evidence strength: Medium (dev.to)
+  - Source: https://dev.to/aws-builders/i-tested-40-prompt-injection-attacks-on-my-aws-ai-sre-12-worked-then-i-fixed-it-1ojl
+
+- **Mobile PRoot trick for Hermes (Bluesky field report)**
+  - When seen: 2026-12-18
+  - What: Running Hermes agent inside an unprivileged PRoot in-app Ubuntu on Android to experiment without root.
+  - Why it matters: Mobile experimentation broadens deployment surfaces and increases secret/token handling risk on devices.
+  - Evidence strength: Medium (Bluesky)
+  - Source: https://bsky.app/profile/goofytigerai.bsky.social/post/3n4wc2fapp226
+
+- **Token handover / duplicate API token context (Bluesky)**
+  - When seen: 2026-12-18
+  - What: Operators reported duplicate API token contexts causing token confusion across machines.
+  - Why it matters: Operational token hygiene gap; leads to accidental sharing or stale tokens in use.
+  - Evidence strength: Medium (Bluesky)
+  - Source: https://bsky.app/profile/stratumpraxis.bsky.social/post/3n4w7pp2wyz26

@@ -1706,3 +1706,16 @@ Evidence: community reports of connector regressions (Reddit) + multiple vendor 
 - Evidence: Cloudflare release notes; prompt-injection operator writeups; Redis memory SDK signals.
 - Should promote to playbook? yes
 - Source: https://github.com/cloudflare/agents/releases/tag/agents%400.37.0 ; https://dev.to/aws-builders/i-tested-40-prompt-injection-attacks-on-my-aws-ai-sre-12-worked-then-i-fixed-it-1ojl
+
+
+## CI prompt-injection test job (candidate)
+
+- When useful: Protecting agent fleets and connectors from regressions that re-introduce prompt-injection vulnerabilities.
+- Evidence: Dev.to / AWS Builders operator write-up (2026-12-18) showing reduction from 12→0 exploitable cases by adding a corpus and failing CI on regressions.
+- Steps (sketch):
+  1. Curate a small corpus of prompt-injection attacks representative of your agent's integrations.
+  2. Add a pre-merge CI job that runs the corpus against a mocked agent harness (deterministic fixtures where possible).
+  3. Fail the job on policy-violating outputs or on newly introduced regressions; record known-good snapshots for stable baselines.
+  4. Run the job on nightly canaries to catch environment drift.
+- Should promote to playbook? yes
+- Source: https://dev.to/aws-builders/i-tested-40-prompt-injection-attacks-on-my-aws-ai-sre-12-worked-then-i-fixed-it-1ojl

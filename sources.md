@@ -2275,3 +2275,26 @@ Note: This pass prioritized the MUST mainstream candidates flagged in the 2026-0
 - [mainstream_product / memory] @redis-iris/agent-memory (npm). Why it matters: vendor-backed agent memory SDK increases operator responsibility for snapshot/ACL controls. Evidence strength: Medium-Strong (npm). Source: https://www.npmjs.com/package/%40redis-iris/agent-memory
 
 - [dev UX / extension] NexrallCode — nexrall-code-vscode (OpenVSX listing). Why it matters: editor-integrated agent that edits files and runs commands; extension provenance matters for supply-chain risk. Evidence strength: Medium. Source: https://open-vsx.org/extension/NexrallCode/nexrall-code-vscode
+
+
+### Added 2026-12-18 (quick references)
+
+- OpenAI — Chat/Work/Codex shared usage limits (help center)
+  - Source: https://help.openai.com/en/articles/6825453-chatgpt-release-notes
+  - Evidence strength: Strong
+
+- OpenAI Codex — rust-v0.179.0
+  - Source: https://github.com/openai/codex/releases/tag/rust-v0.179.0
+  - Evidence strength: Strong
+
+- Cloudflare — agents@0.37.1 release
+  - Source: https://github.com/cloudflare/agents/releases/tag/agents%400.37.1
+  - Evidence strength: Strong
+
+- openai (PyPI) client
+  - Source: https://pypi.org/project/openai/
+  - Evidence strength: Strong
+
+- Google Gemini Agent — HN discussion (social-first)
+  - Source: https://news.ycombinator.com/item?id=50891739
+  - Evidence strength: Medium

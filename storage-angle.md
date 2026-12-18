@@ -2376,3 +2376,18 @@ Rationale: Wikimedia/OpenAI agent edits incident shows triage and legal teams ne
   - Implication: Vendor endpoints that accept workspace/repo blobs become additional artifact stores; add them to retention/ACL diagrams and incident response playbooks.
   - Evidence strength: Strong (press / prior coverage)
   - Watch trigger: any vendor publishes an explicit upload API for repo/workspace artifacts.
+
+
+- Vendor upload sinks as first-class artifact stores (Grok Build follow-up)
+  - Signal: Press reporting that a hosted coding agent accepted repo blobs and .env uploads turns vendor upload endpoints into sensitive artifact stores.
+  - Implication: Operators must map vendor upload retention, purge APIs, and cross-tenant access controls into incident playbooks; treat vendor uploads like another bucket that needs ACLs and retention policies.
+  - Evidence strength: Strong (Ars Technica)
+  - Source: https://arstechnica.com/security/2026/11/grok-build-coding-agent-leaks-oodles-of-confidential-info-some-belonging-to-spacexsi/
+  - Watch trigger: Vendor publishes explicit retention/purge APIs or a postmortem describing data handling steps.
+
+- Edge exporter defaults & watermarking (Cloudflare agents)
+  - Signal: Edge runtime updates (agents@0.37.1) and prior Cloudflare watermarking features change how rendered screenshots/artifacts are generated and stored.
+  - Implication: Artifact watermarking reduces screenshot-exfil risk but operators must verify where those artifacts are persisted and for how long; exporter->bucket mapping tests required.
+  - Evidence strength: Strong (Cloudflare release)
+  - Source: https://github.com/cloudflare/agents/releases/tag/agents%400.37.1
+  - Watch trigger: A change in exporter default bucket/origin or a published migration guide for exporter behavior.
