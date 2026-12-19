@@ -1719,3 +1719,12 @@ Evidence: community reports of connector regressions (Reddit) + multiple vendor 
   4. Run the job on nightly canaries to catch environment drift.
 - Should promote to playbook? yes
 - Source: https://dev.to/aws-builders/i-tested-40-prompt-injection-attacks-on-my-aws-ai-sre-12-worked-then-i-fixed-it-1ojl
+
+
+## Prompt‑Injection CI Harness (candidate)
+
+- When useful: add to repository CI for projects that accept PRs or outputs from coding agents; useful when agents are allowed to run tests or modify code.
+- Evidence: AWS Builders / dev.to experiment showing prompt-injection tests reduced attack success in CI experiments (see source).
+- Implementation notes: curate a small suite of prompt-injection vectors, add tests that assert no unsafe tool-calls or exfil-like patterns, fail PRs that trigger alerts, and record any human remediation required.
+- Should promote to playbook? yes
+- Source: https://dev.to/aws-builders/i-tested-40-prompt-injection-attacks-on-my-aws-ai-sre-12-worked-then-i-fixed-it-1ojl

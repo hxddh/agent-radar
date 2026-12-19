@@ -1878,3 +1878,13 @@ Quick wins: add pre-upgrade behavioral regression tests (tool-calls and reverse-
   - Why it matters: Operational token hygiene gap; leads to accidental sharing or stale tokens in use.
   - Evidence strength: Medium (Bluesky)
   - Source: https://bsky.app/profile/stratumpraxis.bsky.social/post/3n4w7pp2wyz26
+
+
+- 2026-12-19 — Agent PRs passing CI but missing semantic correctness (dev.to).
+  - Tool: coding agents producing PRs.
+  - Scenario: agent-generated PR passed unit tests/CI but introduced a semantic bug discovered by a human reviewer.
+  - Pain point: CI focuses on unit/regression checks and misses higher-level semantic regressions; agent PRs need extra human or semantic validation.
+  - Useful trick: require a short human semantic-review checklist for agent PRs and convert found issues into targeted regression tests that run in CI for future PRs.
+  - Source class: dev.to (public discussion);
+  - Evidence strength: Medium.
+  - Source: https://dev.to/kidkender/my-agents-pr-passed-every-test-a-human-still-found-the-bug-2jom

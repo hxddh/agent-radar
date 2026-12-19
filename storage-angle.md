@@ -2391,3 +2391,20 @@ Rationale: Wikimedia/OpenAI agent edits incident shows triage and legal teams ne
   - Evidence strength: Strong (Cloudflare release)
   - Source: https://github.com/cloudflare/agents/releases/tag/agents%400.37.1
   - Watch trigger: A change in exporter default bucket/origin or a published migration guide for exporter behavior.
+
+
+- 2026-12-19 — Exporter defaults and artifact sinks (Vercel + Cloudflare).
+  - Observation: recent vendor SDK/runtime releases can change default exporter hooks and persistence surfaces used by hosted agents.
+  - Storage implication: operators must re-assert where artifacts (canvases, rendered outputs, repo blobs) land and ensure explicit ACL/retention mapping; undocumented defaults create forensic blind spots.
+  - Source class: GitHub releases.
+  - Evidence strength: Strong.
+  - Source: https://github.com/vercel/ai/releases/tag/%40ai-sdk/workflow%402.0.137; https://github.com/cloudflare/agents/releases/tag/agents%400.37.1
+  - Recommended operator action: add exporter→storage mapping checks to staging smoke-test suites and include storage-mapping assertions in upgrade playbooks.
+
+- 2026-12-19 — Vendor upload sinks as sensitive stores (Grok follow-up).
+  - Observation: vendor endpoints that accept repo blobs or environment uploads act as de facto artifact stores and require retention and forensic controls.
+  - Storage implication: platform uploads should be treated as regulated artifact stores; retention, legal holds, and access logs must be available to operators.
+  - Source class: press/security reporting.
+  - Evidence strength: Strong.
+  - Source: https://arstechnica.com/security/2026/11/grok-build-coding-agent-leaks-oodles-of-confidential-info-some-belonging-to-spacexsi/
+  - Watch trigger: vendor changelog adding 'repo upload' / 'project canvas' defaults without explicit retention/ACL docs.

@@ -968,3 +968,11 @@ replace_section anchor: `## Cloudflare Agents (agents@0.22.0)`
 
 ## Cloudflare — Agents @0.37.0 / think@0.26.0
 - Recent changes: Cloudflare published agents@0.37.1 (2026-12-18) — minor edge runtime and exporter hook deltas that may change where browser/edge artifacts are persisted. Operators should verify exporter→storage mappings and tenant ACL defaults in staging, and re-run tenant-isolation smoke tests. Evidence strength: Strong (GitHub release). - Source: https://github.com/cloudflare/agents/releases/tag/agents%400.37.1
+
+
+## GitHub Copilot
+- Recent changes: GitHub announced deprecation of specific Copilot models on 2026-12-18. Impact: connectors and IDE integrations that bind to deprecated models must test fallback paths, billing and quotas may change, and operators should pin compatible client versions in CI until migration guidance is published.
+- Immediate action: inventory all Copilot model bindings in fleets, run compatibility smoke-tests, and update billing/alerting dashboards for model changes.
+- Evidence strength: Strong (official changelog).
+- Source: https://blog.github.com/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026/
+- replace_section anchor: `## GitHub Copilot`
