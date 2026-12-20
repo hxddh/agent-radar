@@ -1728,3 +1728,32 @@ Evidence: community reports of connector regressions (Reddit) + multiple vendor 
 - Implementation notes: curate a small suite of prompt-injection vectors, add tests that assert no unsafe tool-calls or exfil-like patterns, fail PRs that trigger alerts, and record any human remediation required.
 - Should promote to playbook? yes
 - Source: https://dev.to/aws-builders/i-tested-40-prompt-injection-attacks-on-my-aws-ai-sre-12-worked-then-i-fixed-it-1ojl
+
+
+## Connector pinning + CI smoke-tests (candidate playbook)
+
+- When useful: before upgrading agent runtimes, after security advisories (TOCTOU), or when enabling new exporter/browser tools.
+- Evidence: Claude Code GHSA + Anthropic release; community field reports on upload sinks; Foundry CI/CD guidance.
+- Actionable steps:
+  1. Pin connector and runtime versions in CI manifests.
+  2. Add a pre-upgrade job that runs workspace write-boundary tests, prompt-injection suites, and Modal-style adversarial runs against a staging tenant.
+  3. If uploads are accepted, route them to a quarantined bucket with enforced ACLs and short retention; log and snapshot for forensics.
+- Should promote to playbook? yes
+- Sources: https://github.com/advisories/GHSA-5xjx-9qx6-jcrv; https://github.com/anthropics/claude-code/releases/tag/v2.1.353; https://modal.com/blog/the-best-defense-is-a-good-offense-red-teaming-modal-with-ai-agents
+
+
+- Playbook entry: Pre‑ingest file filter and quarantine
+  - What: Client/CLI/editor extension prevents automatic upload of files matching suspicious patterns (.*env, *.secret, archived repo blobs) and routes them to an operator review queue with short retention.
+  - Why: Vendor upload sinks have acted as long‑lived artifact stores in incidents; preventing accidental ingestion reduces leak surface.
+  - Evidence: Grok Build press follow‑ups; operator threads. Evidence strength: Strong/Medium.
+  - Action: Implement client‑side denylist + quarantine + audit logging; add automated tests that assert quarantine triggers in CI.
+
+- Playbook entry: Prompt‑injection CI harness
+  - What: Integrate a curated suite of prompt‑injection tests into connector CI that run pre‑merge and on runtime upgrades. Tests should assert tool‑call allow/deny semantics and semantic content filters.
+  - Why: Operator reports show substantial reduction in successful injections when tested regularly. Evidence strength: Medium.
+  - Action: Add test harness templates and sample attack cases to playbook; require passing these tests before runtime/connector upgrades.
+
+- Playbook entry: Claude Code v2.1.353 staged rollout
+  - What: Stage Anthropic Claude Code v2.1.353 in isolated envs; run write‑boundary smoke tests and enforce FS ACLs to block workspace‑escape writes.
+  - Why: GitHub Advisory (TOCTOU) documents race allowing writes outside workspace. Evidence strength: Strong.
+  - Action: Add gating step to release checklist and pin connector SDKs until validated.

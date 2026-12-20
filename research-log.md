@@ -5847,3 +5847,42 @@ Notes:
 
 
 - **GitHub Copilot models deprecation** (scr-gh-copilot-deprec-2026-12-18): Why it matters: vendor model deprecation affects connector bindings, billing, and runtime compatibility for coding agents; operators must stage-test fallback and update dashboards. Evidence strength: Strong (GitHub changelog). Relevance score: 10. Follow-up needed: enumerate affected model names/versions, add migration guidance to playbook, and pin connector SDKs in CI. candidate_seen_at: 2026-12-19; last_checked_at: 2026-12-19; promotion_status: candidate; defer_count: 0; stale_after_days: 30. Source: https://blog.github.com/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026/
+
+
+- **Modal — red‑teaming Modal with AI agents** (scr-modal-redteam-2026-12-20): Why it matters: vendor-published adversarial testing recipes help operators scale red-team tests against agent sandboxes; Evidence strength: Medium-Strong; promotion_status: candidate
+  - Source: https://modal.com/blog/the-best-defense-is-a-good-offense-red-teaming-modal-with-ai-agents
+  - candidate_seen_at: 2026-12-20; last_checked_at: 2026-12-20; defer_count: 0; stale_after_days: 30
+
+- **Google — Code Graphs on Spanner (token cost tooling)** (scr-google-codegraphs-2026-12-20): Why it matters: changes cost/storage tradeoffs for coding agents by moving repeating context into indexed storage; Evidence strength: Strong; promotion_status: candidate
+  - Source: https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner
+  - candidate_seen_at: 2026-12-20; last_checked_at: 2026-12-20; defer_count: 0; stale_after_days: 30
+
+- **Perplexity — Browser in the Agent API** (scr-perplexity-browser-2026-12-20): Why it matters: expands agent browser surface and exporter class; Evidence strength: Strong; promotion_status: candidate
+  - Source: https://www.perplexity.ai/hub/blog/introducing-the-browser-in-the-agent-api
+  - candidate_seen_at: 2026-12-20; last_checked_at: 2026-12-20; defer_count: 0; stale_after_days: 30
+
+- **Anthropic — Claude Code v2.1.353 + GHSA mapping** (scr-claude-353-ghsa-2026-12-20): Why it matters: security advisory + release requires immediate staging and test gating; Evidence strength: Strong; promotion_status: candidate
+  - Source: https://github.com/anthropics/claude-code/releases/tag/v2.1.353, https://github.com/advisories/GHSA-5xjx-9qx6-jcrv
+  - candidate_seen_at: 2026-12-20; last_checked_at: 2026-12-20; defer_count: 0; stale_after_days: 14
+
+- **xAI Grok Build leakage follow-up (press)** (scr-grok-followup-2026-12-20): Why it matters: reconfirms upload sink risk; Evidence strength: Strong; promotion_status: candidate
+  - Source: https://arstechnica.com/security/2026/11/grok-build-coding-agent-leaks-oodles-of-confidential-info-some-belonging-to-spacexsi/
+  - candidate_seen_at: 2026-12-20; last_checked_at: 2026-12-20; defer_count: 0; stale_after_days: 30
+
+
+- **Corroboration queue resolutions / weekly pass (2026-12-20):**
+  - **GitHub Copilot models deprecation (2026-12-18)**: Verified primary source (GitHub changelog). Impact: connectors must test fallback bindings; added to playbook migration checklist. Evidence strength: Strong. Source: https://blog.github.com/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026/
+  - **Perplexity — Browser in the Agent API (2026-12-20)**: Verified vendor blog; class: mainstream_product; action: add browser exporter audit to playbook. Evidence strength: Strong. Source: https://www.perplexity.ai/hub/blog/introducing-the-browser-in-the-agent-api
+  - **Google Code Graphs (2026-12-20)**: Verified vendor blog; action: create pilot to measure token vs storage tradeoffs. Evidence strength: Strong. Source: https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner
+  - **Number checks still open:** 1M / 196k download counts cited in social/market summaries were not found in primary snapshots in this pass (NexrallCode, abacusai). Action: verify storefront metrics before publishing numeric claims; labeled 'Number check: verify before trusting'.
+  - **detect-coding-agent (crates)**: package presence verified; keep as infra_primitive candidate and run integration smoke tests in staging. Source: https://crates.io/crates/detect-coding-agent
+  - **Field note: prompt‑injection CI harness (2026-12-19)**: operator post on dev.to documented a 40‑case harness that reduced success; action: extract test cases into playbook and CI templates. Source: https://dev.to/aws-builders/i-tested-40-prompt-injection-attacks-on-my-aws-ai-sre-12-worked-then-i-fixed-it-1ojl
+
+- **Corroboration queue items left for follow‑up:** NexrallCode download counts, abacusai download counts, AgentJam / Gemini attribution claims (AgentJam vs Google Gemini preview) — these require primary vendor snapshots or marketplace metrics to resolve.
+
+
+- **Anthropic — Claude Code TOCTOU (CVE-2026-88968)** (scr-2a6f4b1e): promotion_status: promoted; reason: GHSA advisory documents a TOCTOU allowing file writes outside the intended workspace — immediate containment and patch guidance required; last_checked_at: 2026-12-20; promotion_date: 2026-12-20; Source: https://github.com/advisories/GHSA-5xjx-9qx6-jcrv
+
+- **deer-flow (ByteDance) — SuperAgent harness / large OSS traction** (scr-8c1d5e): promotion_status: promoted; reason: growing OSS traction and clear agent-harness role with exporter/sandbox implications warrants watchlist promotion; follow-up: interoperability tests with MCP servers and sandbox runtimes; last_checked_at: 2026-12-20; promotion_date: 2026-12-20; Source: research-log entry (GitHub repo referenced)
+
+- **Mem0 SDK v2.0.14 — memory primitives & auditable shared state**: promotion_status: promoted; reason: release formalizes persistent/shared memory primitives that directly affect storage, retention, and forensic snapshot design; follow-up: validate manifest shapes and connector integrations; last_checked_at: 2026-12-20; promotion_date: 2026-12-20; Source: https://github.com/mem0ai/mem0/releases/tag/v2.0.14

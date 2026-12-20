@@ -151,3 +151,15 @@ Operational signal (2026-10-17): community posts and operator smoke runs should 
 
 - Vercel — AI SDK / workflow primitives (ai@0.7.0.42) (promoted)
   - Why it matters: SDK-level workflow primitives surface new export hooks and artifact classes that operators must map into retention/ACL diagrams; reinforces Thesis 8 (platform‑vendor MCP entry) and Thesis 5 (storage). Relevance: 7. Source: https://github.com/vercel/ai/releases/tag/ai%407.0.42.
+
+
+### 2026-12-20 Promotions — quick notes
+
+- Anthropic — Claude Code TOCTOU (CVE-2026-88968) (promoted)
+  - Why it matters for the radar: a high-severity containment advisory for a major coding-agent runtime forces immediate operational mitigations (sandbox tightening, ACLs, connector pinning) and raises Thesis 9 (containment/security). Relevance: 9. Evidence: GitHub advisory. Source: https://github.com/advisories/GHSA-5xjx-9qx6-jcrv
+
+- deer-flow (ByteDance) — SuperAgent harness (promoted)
+  - Why it matters for the radar: growing OSS harness adoption concentrates exporter, snapshot, and MCP integration defaults into a single integration point; supports Thesis 6 (meta-harnesses) and Thesis 5 (storage as artifact plane). Relevance: 7. Evidence: community/GitHub traction noted in research-log. Source: research-log.md (scr-8c1d5e)
+
+- Mem0 SDK v2.0.14 (promoted)
+  - Why it matters for the radar: memory primitives that surface auditable shared state materially change storage/retention planning and replay strategies; reinforces Thesis 5 (object storage as artifact plane) and Thesis 7 (memory + MCP convergence). Relevance: 8. Evidence: official release. Source: https://github.com/mem0ai/mem0/releases/tag/v2.0.14

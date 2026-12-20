@@ -1888,3 +1888,19 @@ Quick wins: add pre-upgrade behavioral regression tests (tool-calls and reverse-
   - Source class: dev.to (public discussion);
   - Evidence strength: Medium.
   - Source: https://dev.to/kidkender/my-agents-pr-passed-every-test-a-human-still-found-the-bug-2jom
+
+
+- 2026-12-20: Guard uploads and pre-ingest filters (community trick)
+  - Summary: Operators report effective short-term mitigation by quarantining uploads that match .*env, hidden dotfiles, or archive blobs and routing them to manual review buckets with short retention.
+  - Evidence strength: Medium (Bluesky community post)
+  - Source: https://bsky.app/profile/shanemccaw.com/post/3n52qleeiz22h
+
+- 2026-12-20: Prompt-injection CI suite (repro recipe)
+  - Summary: An operator published a 40-case prompt-injection test suite that, when integrated into connector CI, reduced successful injections to zero; pattern includes assertive tool-call preconditions and allow-listing of external commands.
+  - Evidence strength: Medium
+  - Source: https://dev.to/aws-builders/i-tested-40-prompt-injection-attacks-on-my-aws-ai-sre-12-worked-then-i-fixed-it-1ojl
+
+
+- Field note (2026-12-20): Before ingest/upload, block/quarantine filenames / blobs matching regex: /(^|/)\.?env(\.|$)/i, /secret/i, archive blobs (.zip, .tar, .tgz) and large repo tarballs. Practical: surface a review/approve flow and short retention timeline (24–72h) for quarantined artifacts. Source: Bluesky operator threads + Ars Technica Grok Build followups; Evidence strength: Medium.
+
+- Field note (2026-12-20): Prompt‑injection CI harness: incorporate the 40‑case test battery into connector CI to assert tool‑call preconditions and allow‑lists. Operators reported driving successful injection counts to 0 in a test harness; extract and parametrise cases per model. Source: dev.to operator post; Evidence strength: Medium.

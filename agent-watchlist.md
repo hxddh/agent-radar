@@ -10,21 +10,22 @@ Track mainstream AI Agents and emerging candidates. Keep entries concise, source
 - Evidence strength: Strong
 - Source: https://github.com/openai/codex/releases/tag/rust-v0.173.0
 ## Claude Code
-- Recent changes: Anthropic remains actively updating Claude Code and related policies. Notable items this week: GHSA advisory GHSA-5xjx-9qx6-jcrv documents a TOCTOU race that can allow writes outside the workspace — treat as critical for containment. Immediate operator action: stage affected Claude Code releases only in isolated environments, add CI smoke-tests for workspace write-boundaries, and pin connectors until patches are applied. Evidence strength: Strong (GitHub Advisory).
-- Sources: https://github.com/advisories/GHSA-5xjx-9qx6-jcrv
+- Recent changes: Anthropic published Claude Code v2.1.353 (2026-12-20). Separately, GHSA-5xjx-9qx6-jcrv documents a TOCTOU race allowing writes outside the workspace; treat as critical for containment. Immediate operator action: stage v2.1.353 in isolated environments, add CI smoke-tests for workspace write-boundaries, pin connectors until patches are validated, and enforce temporary FS-level ACLs or container policies to constrain write locations.
+- Evidence strength: Strong (GitHub release + GitHub Advisory)
+- Sources: https://github.com/anthropics/claude-code/releases/tag/v2.1.353; https://github.com/advisories/GHSA-5xjx-9qx6-jcrv
 - replace_section anchor: `## Claude Code`
 ## Cursor
 - Category: AI IDE / coding agent
 - Maturity: Widely adopted; vendor active on operational controls
-- Recent changes: Cursor published an Agent SDK and updated security guidance after malicious extension variants were found in extension channels. Cursor canvases and persisted artifacts are operational considerations; operators must pin extension versions, verify provenance, and map any canvas upload endpoints to retention/ACL policies.
-- Evidence strength: Strong (vendor notice) + Medium (operator discussion)
+- Recent changes: Cursor published an Agent SDK and released an extension security advisory after malicious extension variants were found in extension channels. Cursor canvases and persisted artifacts are operational considerations; operators must pin extension versions, verify provenance, and map any canvas upload endpoints to retention/ACL policies. Immediate action: enforce extension provenance checks in onboarding and add marketplace‑artifact quarantine for new installs.
+- Evidence strength: Strong (vendor advisory + blog)
 - Source: https://cursor.com/blog/security-incident-update
-- replace_section anchor: `## Cursor`
+- last_checked_at: 2026-12-20
 ## Devin / Cognition
 - Category: Agent runtime / research prototype
-- Recent changes: No dated vendor changelog or public release since 2026-09-13. Deprioritized for active promotion until a new dated release or operator field report appears.
-- Stale check: deprioritized 2026-11-22 (no new evidence in 21+ days)
-- Follow-up: watch for a dated release or operator report before re-promoting.
+- Recent changes: No dated vendor changelog or public release since 2026-09-13. Deprioritized for active promotion until a new dated release or operator field report appears. Maintain low‑priority polling for release notes.
+- Status: deprioritized
+- last_checked_at: 2026-12-20
 ## GitHub Copilot / Coding Agent
 - Recent changes: GitHub announced Copilot Fusion (packaged coding-agent offering at a lower price tier) and marked image generation in Copilot generally available (2026-12-10). These changes expand Copilot's artifact types and lower adoption friction for small teams.
 - Immediate action: Add image/canvas artifacts to exporter->storage mappings, pin Fusion preview builds in connector CI, and run golden-trace compatibility tests before fleet rollout.
@@ -32,27 +33,32 @@ Track mainstream AI Agents and emerging candidates. Keep entries concise, source
 - Evidence strength: Strong
 - Source: https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/ ; https://blog.github.com/changelog/2026-12-10-image-generation-in-copilot-ga/
 ## Replit Agent
-- Recent changes: Replit had a partial outage in October 2026 affecting agent/workspace interactions (2026-10-09 field reports); no new dated vendor changelog since. Status: deprioritized for active promotion until new dated vendor release/notice appears.
-- Stale check: deprioritized 2026-11-22
-- Source: https://outages.live/outages/replit-221k6q7oc
+- Category: Hosted IDE / cloud IDE agent
+- Recent changes: No dated vendor changelog observed in this pass (stale). Deprioritized pending a dated release note or operator field report. Operator teams should continue to block unvetted workspace uploads and treat cloud IDE upload sinks as sensitive stores if Replit surfaces repo upload features.
+- Status: deprioritized (last vendor update: 2026-11-22)
+- last_checked_at: 2026-12-20
 ## Warp
-- Category: IDE/terminal agent integration
-- Recent changes: No dated vendor changelog since 2026-09-13. Deprioritized for active promotion; keep as index entry for supply-chain mapping when encountered in fleets.
-- Stale check: deprioritized 2026-11-22
+- Category: Terminal / developer UX agent
+- Recent changes: No public dated update since 2026-11-22; deprioritized from active promotion until fresh evidence of product delta or operator adoption appears. Continue monitoring marketplace and extension listings.
+- Status: deprioritized
+- last_checked_at: 2026-12-20
 ## Amp
 - Recent changes: No public dated update since 2026-09-13. Deprioritized for active promotion due to prolonged silence; keep on low‑priority rotation for release-note polling. - Evidence strength: stale. - last_checked_at: 2026-12-13
 - Rationale: No fresh dated vendor changelog during the last 21+ days; keep on watch but deprioritize operator gating until new evidence appears.
 - replace_section anchor: `## Amp`
 ## Factory
-- Category: Orchestration / meta-harness candidate
-- Recent changes: No dated vendor changelog since 2026-09-13. Deprioritized for active promotion; continue to watch for framework-stabilizing releases or operator writeups.
-- Stale check: deprioritized 2026-11-22
+- Category: Agent orchestration / meta‑harness
+- Recent changes: No public dated update since 2026-11-22 in this pass. Marked deprioritized pending fresh releases or operator field reports; retain watch status for future promotion if vendor publishes dated changelog.
+- Status: deprioritized
+- last_checked_at: 2026-12-20
 ## Raycast AI
 - Recent changes: No dated vendor changelog or release since 2026-09-13. Raycast's AI/agent features remain of interest for IDE-to-automation UX, but absent a dated release or operator case study this run we mark it deprioritized for active promotion. Follow-up: periodic (weekly->monthly) check of Raycast release notes and extension marketplace permissions; actionable trigger: a dated vendor changelog or a multi-platform field report. - Evidence strength: stale. - last_checked_at: 2026-12-06
 ## Vercel AI / Sandbox-Related Agent Workflow
-- Recent changes: Vercel continued to iterate on @vercel/ai and related SDKs (ai releases, detect-agent packages) and runtime export hooks; operators should review exporter hooks and canvas persistence defaults when adopting Vercel-hosted agent runtimes. Evidence: Vercel ai SDK releases and runtime docs (Strong/Medium).
-- Follow-up: enumerate Vercel runtime export defaults and ensure bucket/ACL mapping is explicit before enabling canvas persistence in production.
-- replace_section anchor: `## Vercel AI / Sandbox-Related Agent Workflow`
+- Category: Platform runtime / SDK
+- Recent changes: Vercel published ai SDK / workflow updates (ai-sdk/workflow@2.0.137) and ai@ releases this month; these runtime/SDK primitives expose exporter hooks and change builder/operator integration points. Action: stage Vercel runtime updates in a sandbox fleet and re‑verify exporter→storage mappings and MCP connector behavior.
+- Evidence strength: Strong
+- Source: https://github.com/vercel/ai/releases/tag/%40ai-sdk/workflow%402.0.137
+- last_checked_at: 2026-12-20
 ## Vercel AI / Sandbox-Related Agent Workflow
 
 - What it is: Vercel's AI Gateway, SDK and sandbox integrations for deploying agent workloads and vision models at the edge.
@@ -60,7 +66,11 @@ Track mainstream AI Agents and emerging candidates. Keep entries concise, source
 - Why it matters: Makes multi-model agent setups and edge sandboxing easier, which increases adoption but requires careful retention/egress policy review. Evidence strength: Strong
 - Action: Test sandbox defaults, retention/egress settings in staging; document model-selection and cost implications for common flows.
 ## Cloudflare Agents / Workers AI Agent Workflow
-- Recent changes: Cloudflare Agents release v0.35.0 (Dec 2026) found in screening pass. Impact: runtime/bundler changes can alter exporter defaults and bundling semantics at the edge; extract release-note deltas that change exporter behavior and multi-tenant ACLs. Action: test multi-tenant ACLs and exporter endpoints in staging before rolling to production. - Evidence strength: Strong (GitHub release). - Source: https://github.com/cloudflare/agents/releases/tag/agents%400.35.0 - last_checked_at: 2026-12-06
+- Category: Edge runtime / agent hosting
+- Recent changes: Cloudflare released agents@0.37.1 (2026-12-18) — runtime and exporter hook changes that can alter where session artifacts persist (object storage, canvases). Operators should re-run exporter→bucket smoke tests and tenant‑isolation checks in staging when upgrading edge runtimes.
+- Evidence strength: Strong
+- Source: https://github.com/cloudflare/agents/releases/tag/agents%400.37.1
+- last_checked_at: 2026-12-20
 ## Cloudflare Agents / Workers AI Agent Workflow
 
 - What it is: Cloudflare's agent/Workers AI surface, MCP updates, and bot/write-guarding features.
@@ -976,3 +986,35 @@ replace_section anchor: `## Cloudflare Agents (agents@0.22.0)`
 - Evidence strength: Strong (official changelog).
 - Source: https://blog.github.com/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026/
 - replace_section anchor: `## GitHub Copilot`
+
+
+## Anthropic — Claude Code TOCTOU (CVE-2026-88968)
+
+- What it is: A time-of-check/time-of-use (TOCTOU) vulnerability in the Claude Code runtime that can allow file writes outside the intended agent workspace boundary.
+- Why it matters: High-severity breakout vector for coding agents; enables arbitrary write escalation from a compromised or malicious tool-call and undermines sandbox assumptions. Operators should treat affected releases as an immediate containment and patching priority.
+- Evidence strength: Strong (GitHub advisory)
+- Relevance score: 9
+- Follow-up needed: enumerate affected releases, publish recommended temporary sandboxing/ACL mitigations, add advisory-driven upgrade/pin guidance to connector CI, and schedule forensic snapshots where exposed.
+- Source: https://github.com/advisories/GHSA-5xjx-9qx6-jcrv
+- Research log id: scr-2a6f4b1e
+
+
+## deer-flow (ByteDance) — SuperAgent harness
+
+- What it is: An open harness for multi-agent, long-horizon workflows (SuperAgent-style orchestration) with growing OSS traction in operator tooling and integrations.
+- Why it matters: A widely adopted harness changes operator integration, sandbox, and exporter expectations: default exporter hooks, workspace snapshot shapes, and MCP/routing compatibility become important operational variables. It also concentrates an attack/compatibility surface if used as an integration point across fleets.
+- Evidence strength: Medium-Strong (public GitHub repo; community traction noted in research-log)
+- Relevance score: 7
+- Follow-up needed: hands-on interoperability tests with common MCP servers and sandbox runtimes, inventory of default exporters and artifact sinks used by the harness, and an evaluation of recommended containment patterns for its default workflows.
+- Source: GitHub repo (see research-log entry)
+- Research log id: scr-8c1d5e
+
+
+## Mem0 SDK — mem0 v2.0.14 (memory primitives & auditable shared state)
+
+- What it is: Memory primitives and SDK supporting auditable shared state and replayable agent histories (mem0 v2.0.14 release).
+- Why it matters: Persistent agent memories and replayable histories push object storage, manifest/versioned snapshots, and tamper-evident metadata into the core operator checklist; adoption by connectors or agent runtimes would materially change storage, retention, and forensic requirements.
+- Evidence strength: Strong (official GitHub release)
+- Relevance score: 8
+- Follow-up needed: test mem0 integration paths with common coding agents (Claude, Codex), validate snapshot manifest shapes, and add mem0-specific exporter→bucket mapping tests to staging smoke suites.
+- Source: https://github.com/mem0ai/mem0/releases/tag/v2.0.14

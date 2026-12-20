@@ -2408,3 +2408,38 @@ Rationale: Wikimedia/OpenAI agent edits incident shows triage and legal teams ne
   - Evidence strength: Strong.
   - Source: https://arstechnica.com/security/2026/11/grok-build-coding-agent-leaks-oodles-of-confidential-info-some-belonging-to-spacexsi/
   - Watch trigger: vendor changelog adding 'repo upload' / 'project canvas' defaults without explicit retention/ACL docs.
+
+
+- 2026-12-20 — Vendor upload sinks = sensitive artifact stores
+  - Signal: Reports that coding agents (e.g., Grok Build) accepted local repo blobs and .env files mean uploads must be treated as primary artifacts.
+  - Implication: Map all vendor ingestion endpoints to explicit buckets with ACLs, retention policies, and forensic export hooks; include those buckets in incident response runbooks.
+  - Evidence strength: Strong
+  - Source: https://arstechnica.com/security/2026/11/grok-build-coding-agent-leaks-oodles-of-confidential-info-some-belonging-to-spacexsi/
+  - Watch trigger: vendor changelog adding new ingestion APIs or community reports of additional sensitive uploads.
+
+- 2026-12-20 — Indexing hot context shifts cost from token to storage/query
+  - Signal: Google Code Graphs on Spanner advocates moving repeat code context into an indexed store to reduce tokens.
+  - Implication: Operators must include indices in backup/retention planning and measure query cost vs. token savings; ensure indices are covered by ACLs and cross-tenant isolation.
+  - Evidence strength: Strong
+  - Source: https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner
+  - Watch trigger: pilot results showing >20% token-cost reduction or published benchmarks tying index growth to cost parity.
+
+
+- Storage posture update (2026-12-20): Treat vendor upload endpoints as first‑class sensitive stores
+  - Observation: Multiple incidents and press reports show vendor coding‑agent upload endpoints accepting repo blobs and .env files; these endpoints act as long‑lived artifact stores and therefore must be mapped in retention/ACL/forensic diagrams.
+  - Practical actions: map every vendor export/upload endpoint to a storage account and retention policy; enforce short default retention for unapproved artifacts; add rapid erase and forensic export playbooks.
+  - Token vs storage tradeoff: Google Code Graphs (token‑saving indices) shifts costs from token bills to persistent index storage and query costs — include indexing size and backup/retention in cost models and storage SLAs.
+  - Sources: Ars Technica Grok Build followups; Google Code Graphs blog. Evidence strength: Strong.
+
+
+### Promotion: Mem0 SDK v2.0.14 — storage implications (2026-12-20)
+
+- Summary: Mem0 v2.0.14 formalizes memory primitives and auditable shared state. Promotion to the watchlist indicates this project is likely to be an operator-facing memory primitive with direct storage implications.
+- Storage implications:
+  - Persistent memories become first-class artifacts: require manifest sidecars (agent-id, run-id, schema version), per-artifact provenance, and WORM/immutable forensic prefixes for promoted artifacts.
+  - Operators should treat mem0-backed snapshots like logs: implement retention tiers (preview → forensic), per-run TTLs, and redaction hooks before durable promotion.
+  - Integrations with mem0 will increase transient PUT counts and snapshot volume; recommend resumable/chunked upload support and compression metadata for long-horizon sessions.
+- Immediate actions:
+  - Add mem0 exporter tests to staging that assert manifest completeness and tenant-prefixing.
+  - Map mem0 snapshot endpoints to approved buckets and retention policies before production integration.
+- Evidence: https://github.com/mem0ai/mem0/releases/tag/v2.0.14
