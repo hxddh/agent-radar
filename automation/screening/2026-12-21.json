@@ -1,0 +1,706 @@
+{
+  "summary": "Discussion-shard early signals: major vendor policy and safety stories (Google open-source token tool, Anthropic pretrain block, OpenAI misalignment report, OpenHands CVE), operator tips on agent sandboxing and local-model cost/limits, plus infra primitives (Omnara, ReptClip, Rivet) and a popular persistent memory project (engram) needing verification. | Official-vendor signals on agents: vendor releases (models, platform features, cost, research), two operator-facing guides, and two high-severity infra advisories. | GitHub OSS snapshot: multiple vendor releases (Vercel, Cloudflare, OpenAI prereleases), large agent platforms (Dify, Bisheng), and emerging infra primitives (MCP SDK, memory, sandboxes). Missing social/user-field reports for operator workflows; several small-repo primitives need corroboration. | Package-only shard: several high-traction vendor packages (OpenAI, Browser Use, Amazon, Vercel) plus MCP/memory/eval primitives; no social/user-workflow reports in this snapshot — recommend follow-up for field reports.",
+  "candidates": [
+    {
+      "id": "scr-1a2b3c4g",
+      "title": "Google: open-source tool to cut coding-agent token usage (Code Graphs on Spanner)",
+      "why_it_matters": "Reduces token costs for coding agents; impacts runtime cost and architecting agent data access.",
+      "evidence": [
+        "https://news.ycombinator.com/item?id=50957838",
+        "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner"
+      ],
+      "confidence": "high",
+      "relevance_score": 9,
+      "source_diversity": 2,
+      "signal_class": "mainstream_product",
+      "infra_angle": "runtime",
+      "promotion_status": "candidate",
+      "next_check": "Confirm adoption examples and SDKs; check repo/OSS artifacts and benchmarks.",
+      "source_visibility": "Public",
+      "evidence_basis": "mixed_discussion"
+    },
+    {
+      "id": "scr-2d4e6f7h",
+      "title": "Anthropic to block Claude from being used to pretrain new models",
+      "why_it_matters": "Policy/legal guardrail that affects reuse of model outputs in training pipelines.",
+      "evidence": [
+        "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html",
+        "https://news.ycombinator.com/item?id=50957745"
+      ],
+      "confidence": "high",
+      "relevance_score": 9,
+      "source_diversity": 2,
+      "signal_class": "mainstream_product",
+      "infra_angle": "deployment",
+      "promotion_status": "candidate",
+      "next_check": "Check Anthropic's official policy page and legal text for enforcement details.",
+      "source_visibility": "Public",
+      "evidence_basis": "mixed_discussion"
+    },
+    {
+      "id": "scr-3a7b9c1d",
+      "title": "OpenAI: operational misalignment / halted autonomous agent fleet (official report)",
+      "why_it_matters": "Operational failure that raises systemic agent safety and governance questions.",
+      "evidence": [
+        "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/",
+        "https://bsky.app/profile/coinwire.bsky.social/post/3n55udnoy4d2w"
+      ],
+      "confidence": "high",
+      "relevance_score": 9,
+      "source_diversity": 2,
+      "signal_class": "mainstream_product",
+      "infra_angle": "security",
+      "promotion_status": "candidate",
+      "next_check": "Track follow-up postmortem details, mitigation steps and any product/API changes.",
+      "source_visibility": "Public",
+      "evidence_basis": "mixed_discussion"
+    },
+    {
+      "id": "scr-4f5g6h7i",
+      "title": "CVE-2026-112346: OpenHands Agent SDK exposed sandbox with auth off by default",
+      "why_it_matters": "Sandbox exposed on all i\n\n[... middle truncated for prompt budget ...]\n\n social/discussion source (keep; label evidence)",
+      "evidence": [
+        "https://bsky.app/profile/suriq.io/post/3n53szpzaub2r",
+        "https://bsky.app/profile/curiosuscurans.bsky.social/post/btkhycf6jiygn"
+      ],
+      "confidence": "high",
+      "relevance_score": 8,
+      "source_diversity": 2,
+      "signal_class": "mainstream_product",
+      "infra_angle": "sandbox",
+      "promotion_status": "candidate",
+      "next_check": "Verify vendor advisory, patched versions and CVE database entry.",
+      "source_visibility": "Public",
+      "evidence_basis": "social_discussion",
+      "evidence_strength": "Medium",
+      "corroboration": "pending-official"
+    },
+    {
+      "id": "scr-5j6k7l8m",
+      "title": "Operator tip: don't accept 'I can't do that' as security proof—test sandbox for real access",
+      "why_it_matters": "Concrete test: verify agents cannot access files, send emails, or approve requests.",
+      "evidence": [
+        "https://bsky.app/profile/potato.software/post/3n55pwsnyx62i",
+        "https://dev.to/heyvaldemar/prompt-injection-evals-six-models-one-boundary-nothing-left-the-company-30n8"
+      ],
+      "confidence": "medium",
+      "relevance_score": 8,
+      "source_diversity": 2,
+      "signal_class": "user_workflow",
+      "infra_angle": "security",
+      "promotion_status": "candidate",
+      "next_check": "Collect concrete sandbox test suites and share a minimal checklist for audit teams.",
+      "source_visibility": "Public",
+      "evidence_basis": "mixed_discussion"
+    },
+    {
+      "id": "scr-6n7o8p9q",
+      "title": "Operator report: local-model costs and caps (Ollama anecdote & pay-as-you-go keys)",
+      "why_it_matters": "Local GPU plus pay-as-yo\n\n[... middle truncated for prompt budget ...]\n\n social/discussion source (keep; label evidence)",
+      "evidence": [
+        "https://bsky.app/profile/fadedstarr.bsky.social/post/3n55eph43sc2a",
+        "https://bsky.app/profile/just--bruno.bsky.social/post/3n54wuzyjwc2x"
+      ],
+      "confidence": "medium",
+      "relevance_score": 7,
+      "source_diversity": 2,
+      "signal_class": "user_workflow",
+      "infra_angle": "runtime",
+      "promotion_status": "candidate",
+      "next_check": "Survey common operator cost tradeoffs and quota workarounds across providers.",
+      "source_visibility": "Public",
+      "evidence_basis": "social_discussion",
+      "evidence_strength": "Medium"
+    },
+    {
+      "id": "scr-7r8s9t0u",
+      "title": "engram: persistent memory system for AI coding agents (Go binary, SQLite, MCP, TUI)",
+      "why_it_matters": "Agent-agnostic persisten\n\n[... middle truncated for prompt budget ...]\n\n social/discussion source (keep; label evidence)",
+      "evidence": [
+        "https://bsky.app/profile/golangoss.bsky.social/post/3n55srbccik2b"
+      ],
+      "confidence": "medium",
+      "relevance_score": 7,
+      "source_diversity": 1,
+      "signal_class": "infra_primitive",
+      "infra_angle": "memory",
+      "promotion_status": "defer",
+      "next_check": "Verify official repo/release and independent adoption signals (docs, stars, forks).",
+      "source_visibility": "Public",
+      "evidence_basis": "social_discussion",
+      "evidence_strength": "Medium"
+    },
+    {
+      "id": "scr-8v9w0x1y",
+      "title": "Omnara: open-source alternative to Claude Managed Agents",
+      "why_it_matters": "Open-source MCP/managed-agent stack alternative affects vendor lock-in and ops choices.",
+      "evidence": [
+        "https://news.ycombinator.com/item?id=50957745",
+        "https://github.com/omnara-ai/omnara"
+      ],
+      "confidence": "medium",
+      "relevance_score": 7,
+      "source_diversity": 2,
+      "signal_class": "infra_primitive",
+      "infra_angle": "mcp",
+      "promotion_status": "candidate",
+      "next_check": "Assess maturity, docs, and deployment examples before recommending.",
+      "source_visibility": "Public",
+      "evidence_basis": "mixed_discussion"
+    },
+    {
+      "id": "scr-9z0a1b2c",
+      "title": "ReptClip 6.1: AI tool can work on project directly; adds optional MCP server",
+      "why_it_matters": "Adds an MCP server enabling tools to read/search projects for editor automation.",
+      "evidence": [
+        "https://dev.to/reptclip/reptclip-61-your-ai-tool-can-now-work-on-your-project-directly-2gl9"
+      ],
+      "confidence": "medium",
+      "relevance_score": 6,
+      "source_diversity": 1,
+      "signal_class": "infra_primitive",
+      "infra_angle": "mcp",
+      "promotion_status": "candidate",
+      "next_check": "Confirm release notes and repo tag; check integration examples (VS Code, CLI)."
+    },
+    {
+      "id": "scr-0d2e4f6g",
+      "title": "Rivet: orchestrate and scale agents on S3 (Launch HN + GitHub)",
+      "why_it_matters": "S3-backed orchestration affects deployment/storage patterns for agent fleets.",
+      "evidence": [
+        "https://news.ycombinator.com/item?id=50891739",
+        "https://github.com/rivet-dev/rivet"
+      ],
+      "confidence": "medium",
+      "relevance_score": 6,
+      "source_diversity": 2,
+      "signal_class": "infra_primitive",
+      "infra_angle": "deployment",
+      "promotion_status": "candidate",
+      "next_check": "Check production usage examples and security posture for S3-backed orchestration.",
+      "source_visibility": "Public",
+      "evidence_basis": "mixed_discussion"
+    },
+    {
+      "id": "scr-1a2b3c4d",
+      "title": "OpenAI — Measuring human oversight of agent-mediated AI research",
+      "why_it_matters": "OpenAI publishes methods to measure human oversight of agent-mediated research (evaluation/safety).",
+      "evidence": [
+        "https://openai.com/index/human-oversight-of-ai-research"
+      ],
+      "confidence": "high",
+      "relevance_score": 9,
+      "source_diversity": 1,
+      "signal_class": "mainstream_product",
+      "infra_angle": "eval",
+      "promotion_status": "candidate",
+      "next_check": "compare with Anthropic safeguards and eval methods"
+    },
+    {
+      "id": "scr-2b3c4d5e",
+      "title": "Google — 2026 year in review: Research breakthroughs for the agentic era",
+      "why_it_matters": "Google frames priorities and product direction for the agentic era (research & roadmap signal).",
+      "evidence": [
+        "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/"
+      ],
+      "confidence": "high",
+      "relevance_score": 8,
+      "source_diversity": 1,
+      "signal_class": "mainstream_product",
+      "infra_angle": "none",
+      "promotion_status": "candidate",
+      "next_check": "extract concrete product deltas for agents"
+    },
+    {
+      "id": "scr-3c4d5e6f",
+      "title": "AWS — Agent-level cost visibility with Amazon Bedrock AgentCore",
+      "why_it_matters": "Bedrock AgentCore provides agent-level cost metrics for chargeback and ops visibility.",
+      "evidence": [
+        "https://aws.amazon.com/blogs/machine-learning/understanding-ai-agent-costs-agent-level-cost-visibility-with-amazon-bedrock-agentcore/"
+      ],
+      "confidence": "high",
+      "relevance_score": 9,
+      "source_diversity": 1,
+      "signal_class": "mainstream_product",
+      "infra_angle": "mcp",
+      "promotion_status": "candidate",
+      "next_check": "review API and pricing docs for agent billing"
+    },
+    {
+      "id": "scr-4d5e6f7a",
+      "title": "Mistral — GLM‑5.4 now available on Mistral Cloud",
+      "why_it_matters": "Mistral Cloud offers GLM‑5.4 (image input, large context) — affects model choices for agent workloads.",
+      "evidence": [
+        "https://mistral.ai/news/glm-5-4/"
+      ],
+      "confidence": "high",
+      "relevance_score": 8,
+      "source_diversity": 1,
+      "signal_class": "mainstream_product",
+      "infra_angle": "deployment",
+      "promotion_status": "candidate",
+      "next_check": "check other clouds/Bedrock availability and benchmarks"
+    },
+    {
+      "id": "scr-5e6f7a8b",
+      "title": "E2B — Which sandbox can pause and resume a coding agent?",
+      "why_it_matters": "Operator workflow: pause/resume agent microVMs preserving filesystem, memory, and processes.",
+      "evidence": [
+        "https://e2b.dev/resources/which-sandbox-can-pause-and-resume-a-coding-agent",
+        "https://e2b.dev/resources/how-to-run-many-coding-agents-in-parallel-with-e2b"
+      ],
+      "confidence": "medium",
+      "relevance_score": 7,
+      "source_diversity": 1,
+      "signal_class": "user_workflow",
+      "infra_angle": "sandbox",
+      "promotion_status": "candidate",
+      "next_check": "seek third-party operator reports validating pause/resume and scaling claims",
+      "source_visibility": "Public",
+      "evidence_basis": "mixed_discussion"
+    },
+    {
+      "id": "scr-6f7a8b9c",
+      "title": "JetBrains — Debugging an emulated STM32 with an AI agent in CLion",
+      "why_it_matters": "Concrete developer workflow showing AI-agent integration with embedded emulation and debug steps.",
+      "evidence": [
+        "https://blog.jetbrains.com/clion/2026/12/renode-stm32/"
+      ],
+      "confidence": "high",
+      "relevance_score": 6,
+      "source_diversity": 1,
+      "signal_class": "user_workflow",
+      "infra_angle": "runtime",
+      "promotion_status": "candidate",
+      "next_check": "capture exact commands/configs to reproduce workflow"
+    },
+    {
+      "id": "scr-7a8b9c0d",
+      "title": "GHSA-5xjx-9qx6-jcrv — Claude Code: TOCTOU race allows writes outside workspace",
+      "why_it_matters": "High-severity TOCTOU in Claude Code edit tool can write files outside the intended workspace.",
+      "evidence": [
+        "https://github.com/advisories/GHSA-5xjx-9qx6-jcrv"
+      ],
+      "confidence": "high",
+      "relevance_score": 10,
+      "source_diversity": 1,
+      "signal_class": "infra_primitive",
+      "infra_angle": "security",
+      "promotion_status": "candidate",
+      "next_check": "monitor vendor patch and apply fix; notify users",
+      "risk_flags": [
+        "single-repo-source"
+      ]
+    },
+    {
+      "id": "scr-8b9c0d1e",
+      "title": "GHSA-qx49-fqc8-xw99 — Model Context Protocol Python SDK: OAuth client could send credentials",
+      "why_it_matters": "High-severity MCP Python SDK bug could leak credentials to attacker-chosen auth servers.",
+      "evidence": [
+        "https://github.com/advisories/GHSA-qx49-fqc8-xw99"
+      ],
+      "confidence": "high",
+      "relevance_score": 9,
+      "source_diversity": 1,
+      "signal_class": "infra_primitive",
+      "infra_angle": "mcp",
+      "promotion_status": "candidate",
+      "next_check": "verify patched SDK versions and vendor mitigation guidance",
+      "risk_flags": [
+        "single-repo-source"
+      ]
+    },
+    {
+      "id": "scr-a1b2c3d4",
+      "title": "vercel/ai — ai@7.1.16 release",
+      "why_it_matters": "Vercel SDK update affects serverless agent deployment and SDK surface.",
+      "evidence": [
+        "https://github.com/vercel/ai/releases/tag/ai%407.1.16"
+      ],
+      "confidence": "high",
+      "relevance_score": 9,
+      "source_diversity": 1,
+      "signal_class": "mainstream_product",
+      "infra_angle": "deployment",
+      "promotion_status": "candidate",
+      "next_check": "Check Vercel release notes for breaking changes and adoption threads (Discord/Dev.to).",
+      "risk_flags": [
+        "single-repo-source"
+      ]
+    },
+    {
+      "id": "scr-b2c3d4e5",
+      "title": "cloudflare/agents — agents@0.37.1",
+      "why_it_matters": "Cloudflare Agents release updates edge agent runtime and Codemode integration.",
+      "evidence": [
+        "https://github.com/cloudflare/agents/releases/tag/agents%400.37.1",
+        "https://github.com/cloudflare/agents/releases/tag/%40cloudflare/codemode%400.5.10"
+      ],
+      "confidence": "high",
+      "relevance_score": 8,
+      "source_diversity": 2,
+      "signal_class": "mainstream_product",
+      "infra_angle": "deployment",
+      "promotion_status": "candidate",
+      "next_check": "Monitor Cloudflare community and changelog for migration notes and breaking API changes."
+    },
+    {
+      "id": "scr-c3d4e5f6",
+      "title": "langgenius/dify — high-traction agent platform",
+      "why_it_matters": "Large open-source agent platform for building and deploying agentic workflows.; repo-star ≠ product delta",
+      "evidence": [
+        "https://github.com/langgenius/dify"
+      ],
+      "confidence": "medium",
+      "relevance_score": 3,
+      "source_diversity": 1,
+      "signal_class": "mainstream_product",
+      "infra_angle": "deployment",
+      "promotion_status": "candidate",
+      "next_check": "Track Dify release notes and community adoption threads for enterprise usage patterns.",
+      "risk_flags": [
+        "single-repo-source"
+      ]
+    },
+    {
+      "id": "scr-d4e5f6a7",
+      "title": "microsoft/agent-framework repo",
+      "why_it_matters": "Microsoft framework for building and deploying AI agent workflows (Python/.NET).; repo-star ≠ product delta",
+      "evidence": [
+        "https://github.com/microsoft/agent-framework"
+      ],
+      "confidence": "medium",
+      "relevance_score": 3,
+      "source_diversity": 1,
+      "signal_class": "mainstream_product",
+      "infra_angle": "deployment",
+      "promotion_status": "candidate",
+      "next_check": "Watch issues/PRs for platform integrations and enterprise deployment guides.",
+      "risk_flags": [
+        "single-repo-source"
+      ]
+    },
+    {
+      "id": "scr-e5f6a7b8",
+      "title": "openai/codex — multiple prerelease tags",
+      "why_it_matters": "OpenAI Codex prereleases indicate active runtime SDK changes (rust client).",
+      "evidence": [
+        "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.14",
+        "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.13",
+        "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.12"
+      ],
+      "confidence": "medium",
+      "relevance_score": 7,
+      "source_diversity": 3,
+      "signal_class": "mainstream_product",
+      "infra_angle": "runtime",
+      "promotion_status": "candidate",
+      "next_check": "Confirm stable release timeline and breaking API notes; check downstream SDKs for adoption."
+    },
+    {
+      "id": "scr-f6a7b8c9",
+      "title": "modelcontextprotocol/python-sdk v2.4.0 (MCP SDK)",
+      "why_it_matters": "MCP Python SDK adds OAuth client, Skills and middleware for agent integrations.",
+      "evidence": [
+        "https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.4.0"
+      ],
+      "confidence": "high",
+      "relevance_score": 8,
+      "source_diversity": 1,
+      "signal_class": "infra_primitive",
+      "infra_angle": "mcp",
+      "promotion_status": "candidate",
+      "next_check": "Verify changelog details for backward-incompatible API changes and downstream clients.",
+      "risk_flags": [
+        "single-repo-source"
+      ]
+    },
+    {
+      "id": "scr-07a8b9c0",
+      "title": "ai-tessera/agentstore — Memory-as-a-Service",
+      "why_it_matters": "AgentStore offers object-bucket-backed agent memory and MCP server surfaces.",
+      "evidence": [
+        "https://github.com/ai-tessera/agentstore"
+      ],
+      "confidence": "low",
+      "relevance_score": 7,
+      "source_diversity": 1,
+      "signal_class": "infra_primitive",
+      "infra_angle": "memory",
+      "promotion_status": "defer",
+      "next_check": "Seek independent docs, deploy examples, or user reports; corroborate with adoption metrics.",
+      "risk_flags": [
+        "single-repo-source"
+      ]
+    },
+    {
+      "id": "scr-1a2b3c4d",
+      "title": "Parassharmaa/kumoba — fast sandboxes (alpha)",
+      "why_it_matters": "Claims sub-second VM sandboxes for agent isolation on laptop/cloud.",
+      "evidence": [
+        "https://github.com/Parassharmaa/kumoba"
+      ],
+      "confidence": "low",
+      "relevance_score": 7,
+      "source_diversity": 1,
+      "signal_class": "infra_primitive",
+      "infra_angle": "sandbox",
+      "promotion_status": "defer",
+      "next_check": "Require third-party tests or user reports validating claimed fast-boot sandboxes.",
+      "risk_flags": [
+        "single-repo-source"
+      ]
+    },
+    {
+      "id": "scr-2b3c4d5e",
+      "title": "GitHub: Copilot models deprecated on Dec 18, 2026",
+      "why_it_matters": "Copilot model deprecation changes runtime model availability and operator migration.; reclassified repo→infra",
+      "evidence": [
+        "https://blog.github.com/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026/"
+      ],
+      "confidence": "medium",
+      "relevance_score": 9,
+      "source_diversity": 1,
+      "signal_class": "infra_primitive",
+      "infra_angle": "runtime",
+      "promotion_status": "candidate",
+      "next_check": "Collect user migration reports (VS Code/Slack/GitHub Issues) to assess impact and migration friction.",
+      "risk_flags": [
+        "single-repo-source"
+      ],
+      "source_visibility": "Public",
+      "evidence_basis": "mixed_discussion"
+    },
+    {
+      "id": "scr-3c4d5e6f",
+      "title": "GitHub: Corrected VS Code agent counts in Copilot metrics",
+      "why_it_matters": "Metric correction affects operator-facing usage analytics and quota calculations.; reclassified repo→infra",
+      "evidence": [
+        "https://blog.github.com/changelog/2026-12-17-corrected-vs-code-agent-counts-in-copilot-usage-metrics/"
+      ],
+      "confidence": "medium",
+      "relevance_score": 6,
+      "source_diversity": 1,
+      "signal_class": "infra_primitive",
+      "infra_angle": "none",
+      "promotion_status": "candidate",
+      "next_check": "Look for downstream billing/usage support tickets and VS Code extension updates.",
+      "risk_flags": [
+        "single-repo-source"
+      ],
+      "source_visibility": "Public",
+      "evidence_basis": "mixed_discussion"
+    },
+    {
+      "id": "scr-4d5e6f7a",
+      "title": "dataelement/bisheng — enterprise agent platform",
+      "why_it_matters": "BISHENG targets enterprise agent deployment: model mgmt, eval, observability, access control.; repo-star ≠ product delta",
+      "evidence": [
+        "https://github.com/dataelement/bisheng"
+      ],
+      "confidence": "medium",
+      "relevance_score": 3,
+      "source_diversity": 1,
+      "signal_class": "mainstream_product",
+      "infra_angle": "deployment",
+      "promotion_status": "candidate",
+      "next_check": "Monitor enterprise adoption signals (case studies, issues) and admin docs for hardening guidance.",
+      "risk_flags": [
+        "single-repo-source"
+      ]
+    },
+    {
+      "id": "scr-1a2b3c4d",
+      "title": "openai.chatgpt (Open VSX)",
+      "why_it_matters": "Very high-download ChatGPT/Code extension for VS Code — surface agent capabilities across installs.",
+      "evidence": [
+        "https://open-vsx.org/extension/openai/chatgpt"
+      ],
+      "confidence": "high",
+      "relevance_score": 10,
+      "source_diversity": 1,
+      "signal_class": "mainstream_product",
+      "infra_angle": "none",
+      "promotion_status": "candidate",
+      "next_check": "Confirm vendor changelog/official release notes and cross-check with marketplace listing"
+    },
+    {
+      "id": "scr-2b3c4d5e",
+      "title": "browser-use-sdk (Browser Use)",
+      "why_it_matters": "Official SDK for hosted cloud browsers and browser-agent API; relevant for agent runtime testing.",
+      "evidence": [
+        "https://www.npmjs.com/package/browser-use-sdk"
+      ],
+      "confidence": "high",
+      "relevance_score": 9,
+      "source_diversity": 1,
+      "signal_class": "mainstream_product",
+      "infra_angle": "runtime",
+      "promotion_status": "candidate",
+      "next_check": "Check Browser Use docs/pricing page for new agent-specific features or SDK release notes"
+    },
+    {
+      "id": "scr-3c4d5e6f",
+      "title": "library/amazon/amazon-ecs-agent (Docker Hub)",
+      "why_it_matters": "Widely used Amazon ECS agent image — key for deploying agent-run containers at scale.",
+      "evidence": [
+        "https://hub.docker.com/r/library/amazon/amazon-ecs-agent"
+      ],
+      "confidence": "high",
+      "relevance_score": 8,
+      "source_diversity": 1,
+      "signal_class": "mainstream_product",
+      "infra_angle": "deployment",
+      "promotion_status": "candidate",
+      "next_check": "Verify latest image changelog and any agent-related runtime flags in AWS docs"
+    },
+    {
+      "id": "scr-4d5e6f70",
+      "title": "@vercel/agent-eval-playground (Vercel)",
+      "why_it_matters": "Web playground for browsing agent-eval experiment results; useful for evaluation workflows.",
+      "evidence": [
+        "https://www.npmjs.com/package/%40vercel/agent-eval-playground"
+      ],
+      "confidence": "medium",
+      "relevance_score": 7,
+      "source_diversity": 1,
+      "signal_class": "mainstream_product",
+      "infra_angle": "eval",
+      "promotion_status": "candidate",
+      "next_check": "Confirm Vercel blog or repo for release notes and example datasets"
+    },
+    {
+      "id": "scr-5e6f7081",
+      "title": "chrome-devtools-mcp (npm)",
+      "why_it_matters": "MCP server integration for Chrome DevTools — makes MCP debugging visible in DevTools.",
+      "evidence": [
+        "https://www.npmjs.com/package/chrome-devtools-mcp"
+      ],
+      "confidence": "medium",
+      "relevance_score": 8,
+      "source_diversity": 1,
+      "signal_class": "infra_primitive",
+      "infra_angle": "mcp",
+      "promotion_status": "candidate",
+      "next_check": "Look for repo/docs and downstream adopters or VS Code/Chrome extensions that reference it"
+    },
+    {
+      "id": "scr-6f708192",
+      "title": "agent-memory-hub (npm)",
+      "why_it_matters": "Local-first shared long-term memory bridge for multiple coding agents.",
+      "evidence": [
+        "https://www.npmjs.com/package/agent-memory-hub"
+      ],
+      "confidence": "medium",
+      "relevance_score": 7,
+      "source_diversity": 1,
+      "signal_class": "infra_primitive",
+      "infra_angle": "memory",
+      "promotion_status": "candidate",
+      "next_check": "Verify compatibility matrix (which agents supported) and any security model docs"
+    },
+    {
+      "id": "scr-708192a3",
+      "title": "detect-coding-agent (crates.io)",
+      "why_it_matters": "Runtime detector for whether an app is invoked by a coding agent — useful for telemetry and abuse control.",
+      "evidence": [
+        "https://crates.io/crates/detect-coding-agent"
+      ],
+      "confidence": "medium",
+      "relevance_score": 6,
+      "source_diversity": 1,
+      "signal_class": "infra_primitive",
+      "infra_angle": "security",
+      "promotion_status": "candidate",
+      "next_check": "Inspect README and issues for false-positive reports and integration examples"
+    },
+    {
+      "id": "scr-8192a3b4",
+      "title": "fleetdeck-mcp (PyPI)",
+      "why_it_matters": "MCP server to multiplex/direct several Claude Code sessions from one controller.",
+      "evidence": [
+        "https://pypi.org/project/fleetdeck-mcp/0.1.3/"
+      ],
+      "confidence": "low",
+      "relevance_score": 5,
+      "source_diversity": 1,
+      "signal_class": "infra_primitive",
+      "infra_angle": "mcp",
+      "promotion_status": "defer",
+      "next_check": "Needs corroboration (user reports or upstream repo) before promotion"
+    },
+    {
+      "id": "scr-92a3b4c5",
+      "title": "harness-evals (PyPI)",
+      "why_it_matters": "Open-source evaluation framework for LLM agents, prompts, and structured outputs.",
+      "evidence": [
+        "https://pypi.org/project/harness-evals/0.33.1/"
+      ],
+      "confidence": "medium",
+      "relevance_score": 6,
+      "source_diversity": 1,
+      "signal_class": "infra_primitive",
+      "infra_angle": "eval",
+      "promotion_status": "candidate",
+      "next_check": "Check example harnesses and published evals using this package"
+    },
+    {
+      "id": "scr-a3b4c5d6",
+      "title": "agentapprove (npm)",
+      "why_it_matters": "Mobile observability/control (iPhone/Watch) for agents — operator control surface on the go.",
+      "evidence": [
+        "https://www.npmjs.com/package/agentapprove"
+      ],
+      "confidence": "low",
+      "relevance_score": 5,
+      "source_diversity": 1,
+      "signal_class": "infra_primitive",
+      "infra_angle": "security",
+      "promotion_status": "defer",
+      "next_check": "Seek user reviews or vendor listing to verify active use and permissions model",
+      "source_visibility": "Public",
+      "evidence_basis": "mixed_discussion"
+    },
+    {
+      "id": "scr-b4c5d6e7",
+      "title": "crowsnest (PyPI)",
+      "why_it_matters": "Session watcher that monitors multiple Claude Code sessions and surfaces who is waiting.",
+      "evidence": [
+        "https://pypi.org/project/crowsnest/0.0.396/"
+      ],
+      "confidence": "low",
+      "relevance_score": 4,
+      "source_diversity": 1,
+      "signal_class": "infra_primitive",
+      "infra_angle": "runtime",
+      "promotion_status": "defer",
+      "next_check": "Needs independent reports of adoption or a repo with examples"
+    },
+    {
+      "id": "scr-c5d6e7f8",
+      "title": "abacusai.abacusai-agent (Open VSX)",
+      "why_it_matters": "High-download VS Code coding agent extension supporting many backends and local models.",
+      "evidence": [
+        "https://open-vsx.org/extension/abacusai/abacusai-agent"
+      ],
+      "confidence": "medium",
+      "relevance_score": 6,
+      "source_diversity": 1,
+      "signal_class": "mainstream_product",
+      "infra_angle": "none",
+      "promotion_status": "candidate",
+      "next_check": "Check vendor site for roadmap and confirm model/back-end integrations"
+    }
+  ],
+  "gaps": [
+    "Missing mainstream_product: Microsoft/Copilot field-report changelogs and discussion snapshots in this shard",
+    "Missing social/discussion: Bluesky/Reddit/HN/X operator reports validating E2B pause/resume and scaling claims",
+    "Missing social/discussion: independent operator threads for vendor feature adoption and friction",
+    "Missing social/discussion: Bluesky/Reddit/HackerNews/X user-field reports for operator workflows",
+    "Missing corroboration: small-repo infra primitives (agentstore, kumoba) need independent validation or user reports",
+    "Missing mainstream_product social signals from major vendors: direct user adoption threads for OpenAI/Anthropic runtime changes",
+    "Missing user_workflow: no Bluesky/Reddit/X/HN field reports or operator anecdotes in this shard",
+    "Missing social/discussion: user adoption threads for these packages (needed to surface concrete operator issues)",
+    "Missing mainstream_product: explicit vendor changelogs from Anthropic/Google/Microsoft for recent agent-related SDKs"
+  ]
+}

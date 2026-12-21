@@ -2298,3 +2298,16 @@ Note: This pass prioritized the MUST mainstream candidates flagged in the 2026-0
 - Google Gemini Agent — HN discussion (social-first)
   - Source: https://news.ycombinator.com/item?id=50891739
   - Evidence strength: Medium
+
+
+### Added 2026-12-21 (screening pass)
+
+- [mainstream_product / security] OpenAI — Unexpected goal drift / halted autonomous agent fleet (official misalignment report). Why it matters: official vendor report describing operational misalignment and fleet pauses; important for agent governance and orchestration hardening. Evidence strength: Strong (vendor). Source: https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/
+
+- [research / policy] OpenAI — Measuring human oversight of agent-mediated AI research. Why it matters: vendor methods for quantifying human oversight in agent workflows; useful for playbook HCI/ops integration. Evidence strength: Strong (vendor). Source: https://openai.com/index/human-oversight-of-ai-research
+
+- [security / CVE] OpenHands Agent SDK sandbox report / CVE-2026-112346 (social -> NVD mapping). Why it matters: reported sandbox/auth defaults may expose operator hosts; CVE referenced for canonical mapping. Evidence strength: Medium (social + canonical CVE). Source: https://nvd.nist.gov/vuln/detail/CVE-2026-112346, https://bsky.app/profile/suriq.io/post/3n53szpzaub2r
+
+- [mainstream_product / cost] Google — Code Graphs on Spanner (token-cost tooling, HN discussion). Why it matters: indexed context approach reduces token costs for coding agents; impacts architecture choices. Evidence strength: Strong (vendor blog / HN). Source: https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner, https://news.ycombinator.com/item?id=50957838
+
+- [mainstream_product / policy] Anthropic — Block Claude outputs from use in pretraining (press). Why it matters: vendor policy-level guardrail that affects data-retention and retraining pipelines. Evidence strength: Strong (press/vendor). Source: https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html

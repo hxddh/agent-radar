@@ -1757,3 +1757,16 @@ Evidence: community reports of connector regressions (Reddit) + multiple vendor 
   - What: Stage Anthropic Claude Code v2.1.353 in isolated envs; run write‑boundary smoke tests and enforce FS ACLs to block workspace‑escape writes.
   - Why: GitHub Advisory (TOCTOU) documents race allowing writes outside workspace. Evidence strength: Strong.
   - Action: Add gating step to release checklist and pin connector SDKs until validated.
+
+
+## Sandbox negative-access acceptance test (candidate playbook)
+
+- When useful: onboarding any new hosted sandbox or upgrading sandbox runtimes for coding agents.
+- Steps:
+  1. In an isolated staging tenant, run the agent with an unprivileged account and attempt: read /etc/hosts (or another innocuous but local file), send an email via SMTP to an operator-controlled address, open an outbound TCP socket to a known sink.
+  2. Verify the sandbox denies each action at the syscall/network level (not only by returning a textual refusal).
+  3. Capture a replayable trace and artifact snapshot for any denied/allowed action.
+  4. Fail the onboarding test if any action is allowed; require config change or patch before production.
+- Evidence: Bluesky operator tips (negative-access checks) and multiple CI hardening writeups (dev.to prompt-injection CI examples).
+- Should promote to playbook? yes
+- Sources: https://bsky.app/profile/potato.software/post/3n55pwsnyx62i, https://dev.to/aws-builders/i-tested-40-prompt-injection-attacks-on-my-aws-ai-sre-12-worked-then-i-fixed-it-1ojl

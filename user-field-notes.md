@@ -1904,3 +1904,13 @@ Quick wins: add pre-upgrade behavioral regression tests (tool-calls and reverse-
 - Field note (2026-12-20): Before ingest/upload, block/quarantine filenames / blobs matching regex: /(^|/)\.?env(\.|$)/i, /secret/i, archive blobs (.zip, .tar, .tgz) and large repo tarballs. Practical: surface a review/approve flow and short retention timeline (24–72h) for quarantined artifacts. Source: Bluesky operator threads + Ars Technica Grok Build followups; Evidence strength: Medium.
 
 - Field note (2026-12-20): Prompt‑injection CI harness: incorporate the 40‑case test battery into connector CI to assert tool‑call preconditions and allow‑lists. Operators reported driving successful injection counts to 0 in a test harness; extract and parametrise cases per model. Source: dev.to operator post; Evidence strength: Medium.
+
+
+- 2026-12-21 — Sandbox negative-access test (operator tip from Bluesky)
+  - Tool: any claimed sealed sandbox / hosted coding agent runner
+  - Scenario: validating sandbox hardening before production onboarding
+  - Useful trick: attempt three concrete negative actions as an acceptance test: (1) read a local sensitive file path, (2) send an outbound email, (3) open a non-whitelisted network socket. A sandbox that returns only a human-readable refusal but allows any of these is not sealed.
+  - Source class: social / operator tip
+  - Source: https://bsky.app/profile/potato.software/post/3n55pwsnyx62i
+  - Evidence strength: Medium
+  - Public-safe summary: automated negative tests are a faster, more reliable sandbox check than text-only refusal heuristics.

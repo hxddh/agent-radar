@@ -2443,3 +2443,16 @@ Rationale: Wikimedia/OpenAI agent edits incident shows triage and legal teams ne
   - Add mem0 exporter tests to staging that assert manifest completeness and tenant-prefixing.
   - Map mem0 snapshot endpoints to approved buckets and retention policies before production integration.
 - Evidence: https://github.com/mem0ai/mem0/releases/tag/v2.0.14
+
+
+- 2026-12-21 — Artifact governance delta: vendor policy + exporter mapping
+  - Signal: Anthropic's block on reusing Claude outputs for pretraining (press).
+  - Storage implication: operators must classify exported model outputs as either ephemeral inference artifacts or research artifacts; classification determines retention windows, ACLs, and whether outputs may be included in downstream training artefacts.
+  - Actionable next step: enumerate exporter endpoints (IDE uploads, cloud canvases, MCP exporters) and map each to a retention/ACL policy; implement tagging at export time.
+  - Source: https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html
+
+- 2026-12-21 — Indexed context vs token spend (cost/storage tradeoff)
+  - Signal: Google Code Graphs on Spanner shows a vendor move toward indexed context stores for coding agents.
+  - Storage implication: indexed storage becomes a first-class operational cost and a compliance vector (backup, access logs, and data residency). Operators must add DB capacity, backup, and auditing responsibilities to agent provisioning runbooks.
+  - Watch trigger: internal pilot shows storage + DB ops cost < token costs per-month for hot repos, or vendor posts a recommended architecture and cost model.
+  - Source: https://news.ycombinator.com/item?id=50957838
