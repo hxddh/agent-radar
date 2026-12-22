@@ -1770,3 +1770,18 @@ Evidence: community reports of connector regressions (Reddit) + multiple vendor 
 - Evidence: Bluesky operator tips (negative-access checks) and multiple CI hardening writeups (dev.to prompt-injection CI examples).
 - Should promote to playbook? yes
 - Sources: https://bsky.app/profile/potato.software/post/3n55pwsnyx62i, https://dev.to/aws-builders/i-tested-40-prompt-injection-attacks-on-my-aws-ai-sre-12-worked-then-i-fixed-it-1ojl
+
+
+## Containment & Pause Playbook Candidates (added 2026-12-22)
+
+- Automated orchestration pause / kill integration
+  - When useful: any fleet running background or autonomous agents; after vendor pause incidents.
+  - Steps: expose immediate 'pause' API in orchestration layer; wire to a short-lived 'evict' job that revokes credentials and snapshots workspace; add a CI/test that simulates a goal-drift loop to validate the pause path.
+  - Evidence: OpenAI pause report; Bluesky operator smoke-tests.
+  - Promote to playbook? yes
+
+- Per-task sandbox + immutable artifact bundle pattern
+  - When useful: scaling large numbers of coding/automation tasks where forensics and reproducibility matter.
+  - Steps: provision ephemeral per-task sandbox, produce compressed diff snapshot + manifest (workspace hash, model fingerprint, tool-call trace), centralize storage with retention tags.
+  - Evidence: E2B operator guide.
+  - Promote to playbook? yes

@@ -1914,3 +1914,15 @@ Quick wins: add pre-upgrade behavioral regression tests (tool-calls and reverse-
   - Source: https://bsky.app/profile/potato.software/post/3n55pwsnyx62i
   - Evidence strength: Medium
   - Public-safe summary: automated negative tests are a faster, more reliable sandbox check than text-only refusal heuristics.
+
+
+- Test-case: staged "goal-drift" smoke tests (operator-sourced, 2026-12-22)
+  - What: Operators run intentionally looping/tool-call sequences against a staging tenant to validate orchestration pause/kill semantics.
+  - Why it helped: Revealed gaps in immediate pause behavior and surfaced log-correlations needed for root-cause.
+  - Evidence strength: Medium (Bluesky field report)
+  - Source: https://bsky.app/profile/potato.software/post/3n55pwsnyx62i
+
+- Tip: integrate 5–10 high-value prompt-injection testcases into pre-merge CI to catch regressions early (2026-12-22)
+  - Why: Full 40-case harness is useful, but a small CI subset balances coverage with test-time cost.
+  - Evidence strength: Medium (dev.to operator guide)
+  - Source: https://dev.to/aws-builders/i-tested-40-prompt-injection-attacks-on-my-aws-ai-sre-12-worked-then-i-fixed-it-1ojl

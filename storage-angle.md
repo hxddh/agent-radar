@@ -2456,3 +2456,16 @@ Rationale: Wikimedia/OpenAI agent edits incident shows triage and legal teams ne
   - Storage implication: indexed storage becomes a first-class operational cost and a compliance vector (backup, access logs, and data residency). Operators must add DB capacity, backup, and auditing responsibilities to agent provisioning runbooks.
   - Watch trigger: internal pilot shows storage + DB ops cost < token costs per-month for hot repos, or vendor posts a recommended architecture and cost model.
   - Source: https://news.ycombinator.com/item?id=50957838
+
+
+### 2026-12-22 additions — Storage implications from vendor/product deltas
+
+- Vendor upload endpoints as artifact stores
+  - Implication: Treat any vendor-side upload/canvas/repo-blob endpoint as a first-class artifact store (ACLs, retention, exportability). Map vendor-side retention defaults to operator retention policy and ensure export APIs exist for forensic needs.
+  - Evidence: xAI Grok Build reporting (press) and OpenRouter router discussion.
+  - Watch trigger: discovery of a canvas/repo-upload endpoint in a mainstream vendor marketplace or a vendor docs page that documents persistent retention settings.
+
+- Snapshot & manifest formats for per-task sandboxes
+  - Implication: Standardize a minimal manifest (workspace hash, origin commit, model fingerprint, tool-call trace summary, time window) so artifacts are replayable and searchable across vendor silos.
+  - Evidence: operator guides (E2B) and emerging sandbox patterns.
+  - Watch trigger: a tooling repo that publishes a stable manifest schema or a vendor that documents an export manifest format.
