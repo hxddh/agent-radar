@@ -2469,3 +2469,16 @@ Rationale: Wikimedia/OpenAI agent edits incident shows triage and legal teams ne
   - Implication: Standardize a minimal manifest (workspace hash, origin commit, model fingerprint, tool-call trace summary, time window) so artifacts are replayable and searchable across vendor silos.
   - Evidence: operator guides (E2B) and emerging sandbox patterns.
   - Watch trigger: a tooling repo that publishes a stable manifest schema or a vendor that documents an export manifest format.
+
+
+- Anthropic retention → snapshot reconciliation
+  - Implication: Vendor retention defaults require operators to align object-store retention and redaction flows so that vendor-side retention does not invalidate forensic timelines.
+  - Evidence strength: Strong (Anthropic support doc).
+  - Source: https://support.claude.com/en/articles/15425996-data-retention-practices-for-covered-models
+  - Watch trigger: vendor-side retention-window change or contractual clause restricting export of specific artifact classes.
+
+- Edge runtime exporter sink changes (Cloudflare agents@0.38.1)
+  - Implication: Runtime upgrades may change artifact metadata and destination paths; breakage can render prior snapshots incomplete if not re-tested.
+  - Evidence strength: Strong (GitHub release).
+  - Source: https://github.com/cloudflare/agents/releases/tag/agents%400.38.1
+  - Watch trigger: staging observation of a changed artifact destination path, or missing tenant metadata after upgrade.

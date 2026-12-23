@@ -2311,3 +2311,22 @@ Note: This pass prioritized the MUST mainstream candidates flagged in the 2026-0
 - [mainstream_product / cost] Google — Code Graphs on Spanner (token-cost tooling, HN discussion). Why it matters: indexed context approach reduces token costs for coding agents; impacts architecture choices. Evidence strength: Strong (vendor blog / HN). Source: https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner, https://news.ycombinator.com/item?id=50957838
 
 - [mainstream_product / policy] Anthropic — Block Claude outputs from use in pretraining (press). Why it matters: vendor policy-level guardrail that affects data-retention and retraining pipelines. Evidence strength: Strong (press/vendor). Source: https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html
+
+
+### Added 2026-12-23 (daily pass)
+
+- OpenAI — internal agent pause (press): Reuters report on internal experiment pause (goal-drift). Source: https://www.reuters.com/business/openai-halts-experimental-ai-after-agents-begin-pursuing-own-goals-2026-12-21 (Evidence: Strong)
+
+- Anthropic — Data retention practices for covered models (support article). Source: https://support.claude.com/en/articles/15425996-data-retention-practices-for-covered-models (Evidence: Strong)
+
+- Cloudflare — Autonomous WAF (blog). Source: https://blog.cloudflare.com/autonomous-waf/ (Evidence: Strong)
+
+- Cloudflare — agents@0.38.1 release (GitHub). Source: https://github.com/cloudflare/agents/releases/tag/agents%400.38.1 (Evidence: Strong)
+
+- GHSA-5xjx-9qx6-jcrv (Claude Code TOCTOU advisory). Source: https://github.com/advisories/GHSA-5xjx-9qx6-jcrv (Evidence: Strong)
+
+- Vercel marketplace removals (community): Bluesky report. Source: https://bsky.app/profile/cybersec24.com/post/3n5cu2kixe32m (Evidence: Medium)
+
+- Headron receipts (community): Bluesky report. Source: https://bsky.app/profile/headron.tech/post/3n5ci4734ac2a (Evidence: Medium)
+
+- e2b — operator guide for running AI-generated code safely. Source: https://e2b.dev/resources/run-ai-generated-code-safely (Evidence: Medium)

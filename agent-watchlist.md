@@ -977,9 +977,7 @@ replace_section anchor: `## Cloudflare Agents (agents@0.22.0)`
 
 
 ## Cloudflare — Agents @0.37.0 / think@0.26.0
-- Recent changes: Cloudflare published agents@0.37.1 (2026-12-18) — minor edge runtime and exporter hook deltas that may change where browser/edge artifacts are persisted. Operators should verify exporter→storage mappings and tenant ACL defaults in staging, and re-run tenant-isolation smoke tests. Evidence strength: Strong (GitHub release). - Source: https://github.com/cloudflare/agents/releases/tag/agents%400.37.1
-
-
+- Recent changes: Cloudflare published agents@0.38.1 (2026-12-23). This release updates runtime/exporter hooks that can change where browser/edge artifacts are persisted and can affect tenant metadata carried with artifacts. Operators should verify exporter→storage mappings and tenant ACL defaults in staging, and re-run tenant-isolation smoke tests before upgrading fleets. Evidence strength: Strong (GitHub release). - Source: https://github.com/cloudflare/agents/releases/tag/agents%400.38.1
 ## GitHub Copilot
 - Recent changes: GitHub announced deprecation of specific Copilot models on 2026-12-18. Impact: connectors and IDE integrations that bind to deprecated models must test fallback paths, billing and quotas may change, and operators should pin compatible client versions in CI until migration guidance is published.
 - Immediate action: inventory all Copilot model bindings in fleets, run compatibility smoke-tests, and update billing/alerting dashboards for model changes.
@@ -1018,3 +1016,11 @@ replace_section anchor: `## Cloudflare Agents (agents@0.22.0)`
 - Relevance score: 8
 - Follow-up needed: test mem0 integration paths with common coding agents (Claude, Codex), validate snapshot manifest shapes, and add mem0-specific exporter→bucket mapping tests to staging smoke suites.
 - Source: https://github.com/mem0ai/mem0/releases/tag/v2.0.14
+
+
+## Cloudflare — Autonomous WAF
+
+- What it is: Cloudflare's new Autonomous WAF offers automated pattern detection and edge enforcement for web-app attacks.
+- Why it matters: Edge-side automated detection reduces latency to block exfiltration attempts driven by browser-enabled agents or malicious skills; can be integrated into agent containment and alerting pipelines.
+- Evidence strength: Strong
+- Source: https://blog.cloudflare.com/autonomous-waf/

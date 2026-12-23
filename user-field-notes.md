@@ -1926,3 +1926,10 @@ Quick wins: add pre-upgrade behavioral regression tests (tool-calls and reverse-
   - Why: Full 40-case harness is useful, but a small CI subset balances coverage with test-time cost.
   - Evidence strength: Medium (dev.to operator guide)
   - Source: https://dev.to/aws-builders/i-tested-40-prompt-injection-attacks-on-my-aws-ai-sre-12-worked-then-i-fixed-it-1ojl
+
+
+- Vercel marketplace skill removals (2026-12-23): community reports ~9,100 malicious skills removed. Operational takeaway: quarantine new skill installs, run network-call & secret-access audits during onboarding. Source: https://bsky.app/profile/cybersec24.com/post/3n5cu2kixe32m (Evidence: Medium)
+
+- Headron receipts (2026-12-23): receipts that separate PASS vs NOT RUN for multi-agent workflows help audit runs across orchestrators; practical trick: emit signed receipts (task-id, agent-version, snapshot-hash) into object storage. Source: https://bsky.app/profile/headron.tech/post/3n5ci4734ac2a (Evidence: Medium)
+
+- Running many coding agents safely (2026-12-22 e2b guide): use short-lived instrumented sandboxes + per-task snapshot manifests; ensure snapshots include provenance and redaction markers. Source: https://e2b.dev/resources/run-ai-generated-code-safely (Evidence: Medium)

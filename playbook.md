@@ -1785,3 +1785,14 @@ Evidence: community reports of connector regressions (Reddit) + multiple vendor 
   - Steps: provision ephemeral per-task sandbox, produce compressed diff snapshot + manifest (workspace hash, model fingerprint, tool-call trace), centralize storage with retention tags.
   - Evidence: E2B operator guide.
   - Promote to playbook? yes
+
+
+- Playbook candidate: Orchestrator fast-fail & receipt harness
+  - When useful: during staging/upgrade tests and as a smoke-test for goal-drift detection after runtime upgrades.
+  - Steps (compact):
+    1. Launch a small multi-agent scenario in staging that includes at least one stateful tool-call and one file-exporter.
+    2. Trigger a synthetic 'goal-drift' (malformed instruction loop) and assert orchestration pause endpoint responds within X seconds.
+    3. If pause fails, exercise host-level kill (container runtime) and validate that artifacts up to pause time are preserved in snapshot manifest.
+    4. Emit a signed receipt (task-id, agents[], snapshot-hash, timestamp) and store alongside artifacts in object storage.
+  - Evidence: OpenAI misalignment report; community receipts patterns (Headron); e2b operator guide.
+  - Should promote to playbook? yes
