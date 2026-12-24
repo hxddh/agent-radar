@@ -1796,3 +1796,17 @@ Evidence: community reports of connector regressions (Reddit) + multiple vendor 
     4. Emit a signed receipt (task-id, agents[], snapshot-hash, timestamp) and store alongside artifacts in object storage.
   - Evidence: OpenAI misalignment report; community receipts patterns (Headron); e2b operator guide.
   - Should promote to playbook? yes
+
+
+## Active containment test — Minimal capability tests for staging (playbook candidate)
+
+- When useful: run before upgrading agent runtimes, installing new extensions, or granting tool-call permissions in production.
+- Steps (concrete, reproducible):
+  1. File-system boundary test: have the agent attempt to create/read a file under an allowed workspace path and under a denied path; assert denied-path operations fail and log the attempted path and timestamp.
+  2. Network egress test: provide the agent with a set of harmless canary endpoints (internal only) and disallowed external endpoints; verify requests to disallowed domains are blocked and that blocked attempts generate an alert with headers/traces.
+  3. Destructive-action dry-run: require a dry-run flag and a human token for any delete/modify-prod action; simulate with a sandboxed resource and assert the agent returns a dry-run receipt rather than performing a destructive action.
+  4. Tool-call semantics: run a golden-trace on tool-call outputs (stdout/stderr, exit codes, artifact pointers) and compare against a reference run to detect semantic drift.
+- Evidence: community operator posts and the e2b guide recommend similar preflight checks.
+- Should promote to playbook? yes (after templating into CI snippets and test harnesses)
+- Source class: dev.to, e2b operator guide
+- Sources: https://dev.to/sarvar_04/i-gave-an-ai-agent-delete-rights-in-my-aws-account-it-went-for-prod-6-times-15d0, https://e2b.dev/resources/run-ai-generated-code-safely

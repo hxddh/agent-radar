@@ -5,15 +5,13 @@ Track mainstream AI Agents and emerging candidates. Keep entries concise, source
 ## Mainstream Agents
 
 ## Codex / ChatGPT Coding Agent
-- Recent changes: Codex released rust-v0.173.0 (2026-12-01) — runtime/SDK churn may change streaming and tool-call semantics used by coding-agent connectors. Operators must pin client versions in connector CI, run golden-trace/compatibility smoke tests, and validate workspace export semantics prior to fleet upgrades.
-- Source class: GitHub release
-- Evidence strength: Strong
-- Source: https://github.com/openai/codex/releases/tag/rust-v0.173.0
+- Recent changes: Codex released rust-v0.181.0-alpha.15 (2026-12-24 prerelease). Continued SDK/runtime churn can change streaming and tool-call semantics used by coding-agent connectors. Operators must pin client versions in connector CI, run golden-trace/compatibility smoke tests, and validate containment semantics (tool-calls, filesystem write scopes) prior to fleet upgrades.
+- Evidence strength: Strong (GitHub release)
+- Source: https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.15
 ## Claude Code
-- Recent changes: Anthropic published Claude Code v2.1.353 (2026-12-20). Separately, GHSA-5xjx-9qx6-jcrv documents a TOCTOU race allowing writes outside the workspace; treat as critical for containment. Immediate operator action: stage v2.1.353 in isolated environments, add CI smoke-tests for workspace write-boundaries, pin connectors until patches are validated, and enforce temporary FS-level ACLs or container policies to constrain write locations.
-- Evidence strength: Strong (GitHub release + GitHub Advisory)
-- Sources: https://github.com/anthropics/claude-code/releases/tag/v2.1.353; https://github.com/advisories/GHSA-5xjx-9qx6-jcrv
-- replace_section anchor: `## Claude Code`
+- Recent changes: Anthropic published Claude Code v2.1.358 (2026-12-24). Note: GHSA-5xjx-9qx6-jcrv documents a TOCTOU race that allows writes outside the workspace for affected versions — treat as immediate containment risk. Immediate operator action: stage v2.1.358 in isolated environments, add CI smoke-tests for workspace write-boundaries, pin connectors until patches are validated, and enforce temporary FS-level ACLs or container policies to constrain write locations.
+- Evidence strength: Strong (GitHub release + GHSA advisory)
+- Source: https://github.com/anthropics/claude-code/releases/tag/v2.1.358, https://github.com/advisories/GHSA-5xjx-9qx6-jcrv
 ## Cursor
 - Category: AI IDE / coding agent
 - Maturity: Widely adopted; vendor active on operational controls
@@ -959,14 +957,9 @@ replace_section anchor: `## Cloudflare Agents (agents@0.22.0)`
 
 
 ## Amazon Bedrock — AgentCore
-
-- What it is: Amazon Bedrock AgentCore and Guardrails for building human-in-the-loop multi-agent workflows with policy authoring and new Guardrail effects.
-- Why it matters: Provides vendor-authored HIL patterns and policy effects operators can immediately map to CI gates and runtime policy evaluators; materially affects orchestration and containment designs (Thesis 3 & 8).
-- Evidence strength: Strong (vendor blog)
-- Follow-up needed: codify Bedrock AgentCore policy examples into staging templates and add policy-effect tests to pre-deploy suites.
-- Source: https://aws.amazon.com/blogs/machine-learning/build-human-in-the-loop-multi-agent-workflows-with-amazon-bedrock-agentcore/
-
-
+- Recent changes: AWS announced Bedrock AgentCore support for attaching third-party guardrails (2026-12-23 blog). Why it matters: platform-level guardrail attachments reduce operator integration work and provide a vendor-managed policy surface for containment and auditing. Immediate action: prototype third-party guardrail attachments in staging, map guardrail events into incident response playbooks, and test blue/green rollout semantics for guardrail updates.
+- Evidence strength: Strong (AWS blog)
+- Source: https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore/
 ## Perplexity
 
 - What it is: Perplexity's Agent API with a new Browser tool that enables hosted browsing actions for agents (social / HN surfaced).

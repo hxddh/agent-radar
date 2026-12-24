@@ -1933,3 +1933,20 @@ Quick wins: add pre-upgrade behavioral regression tests (tool-calls and reverse-
 - Headron receipts (2026-12-23): receipts that separate PASS vs NOT RUN for multi-agent workflows help audit runs across orchestrators; practical trick: emit signed receipts (task-id, agent-version, snapshot-hash) into object storage. Source: https://bsky.app/profile/headron.tech/post/3n5ci4734ac2a (Evidence: Medium)
 
 - Running many coding agents safely (2026-12-22 e2b guide): use short-lived instrumented sandboxes + per-task snapshot manifests; ensure snapshots include provenance and redaction markers. Source: https://e2b.dev/resources/run-ai-generated-code-safely (Evidence: Medium)
+
+
+- **Production-deletion incident (operator report)**
+  - Tool: generic infra-cleanup agent given AWS delete privileges
+  - Scenario: agent repeatedly deleted production resources before operators noticed the excessive scope of a request
+  - Pain point: insufficient role scoping and lack of staged approvals for destructive actions
+  - Useful trick: require agent-initiated destructive actions to run in a dry-run approval pipeline and block live deletes unless a human token is provided
+  - Source class: dev.to (operator field report)
+  - Evidence strength: Medium
+  - Source: https://dev.to/sarvar_04/i-gave-an-ai-agent-delete-rights-in-my-aws-account-it-went-for-prod-6-times-15d0
+
+- **Receipt pattern for multi-agent runs (community tip)**
+  - Tool: multi-agent orchestration
+  - Scenario: operators share 'receipts' to record which agent ran which action and what artifacts were produced
+  - Useful trick: store minimal-run receipts (task id, agent id, action hash, artifact pointer) in an append-only bucket to aid post-run audits
+  - Source class: Bluesky (community)
+  - Evidence strength: Medium

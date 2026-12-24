@@ -2482,3 +2482,18 @@ Rationale: Wikimedia/OpenAI agent edits incident shows triage and legal teams ne
   - Evidence strength: Strong (GitHub release).
   - Source: https://github.com/cloudflare/agents/releases/tag/agents%400.38.1
   - Watch trigger: staging observation of a changed artifact destination path, or missing tenant metadata after upgrade.
+
+
+- Vendor upload sinks as sensitive artifact stores
+  - Signal: some coding-agent vendors accept repo blobs and .env uploads (Grok Build reported to persist sensitive blobs).
+  - Storage implication: treat vendor upload endpoints as sensitive artifact stores — include them in retention diagrams, ACL audits, and forensic export plans.
+  - Evidence strength: Strong (press + operator follow-ups)
+  - Source: https://arstechnica.com/security/2026/11/grok-build-coding-agent-leaks-oodles-of-confidential-info-some-belonging-to-spacexsi
+  - Watch trigger: discovery of new vendor upload endpoints or changelog entries that add upload endpoints for repo blobs or environment artifacts.
+
+- Runtime exporter semantics can silently change artifact location
+  - Signal: Cloudflare agents and other runtimes changed exporter hooks in recent releases; these can alter where artifacts (screenshots, browser downloads, logs) are persisted.
+  - Storage implication: operator upgrades can silently map artifacts to new buckets or tenant prefixes, breaking ACL/retention assumptions; require exporter-change smoke-tests and mapping verification on upgrade.
+  - Evidence strength: Strong (release notes + advisories)
+  - Sources: https://github.com/cloudflare/agents/releases/tag/agents%400.38.1, https://github.com/anthropics/claude-code/releases/tag/v2.1.358
+  - Watch trigger: release notes that add new exporter keys, default bucket changes, or exporter metadata fields.

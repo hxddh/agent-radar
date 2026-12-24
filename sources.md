@@ -2330,3 +2330,20 @@ Note: This pass prioritized the MUST mainstream candidates flagged in the 2026-0
 - Headron receipts (community): Bluesky report. Source: https://bsky.app/profile/headron.tech/post/3n5ci4734ac2a (Evidence: Medium)
 
 - e2b — operator guide for running AI-generated code safely. Source: https://e2b.dev/resources/run-ai-generated-code-safely (Evidence: Medium)
+
+
+### Added 2026-12-24 (quick references)
+
+- Cursor — Claude Code extension security notice (malicious extension versions identified). Evidence strength: Strong. Source: https://cursor.com/blog/claude-code-extension-security-notice
+
+- NexrallCode — VS Code extension (Open‑VSX listing). Why it matters: editor-integrated agent that edits files and runs commands; extension provenance matters for supply-chain risk. Evidence strength: Medium. Source: https://open-vsx.org/extension/NexrallCode/nexrall-code-vscode
+
+- GHSA-4vv7-w5fq-6r65 — browser-use allowed-domains bypass (CVE mapping). Why it matters: bypass could let agents reach disallowed domains via URL prefixes. Evidence strength: Strong. Source: https://github.com/advisories/GHSA-4vv7-w5fq-6r65
+
+- HackMyAgent (opena2a-org) — offensive agent testing toolkit (repo). Why it matters: dual-use toolkit for attacking/scanning agents; important for red-team and defensive readiness. Evidence strength: Medium. Source: https://github.com/opena2a-org/hackmyagent
+
+- Dev.to operator report — AI agent with delete rights hit prod multiple times. Why it matters: concrete operator incident showing privilege/guardrail failures; useful runbook example. Evidence strength: Medium. Source: https://dev.to/sarvar_04/i-gave-an-ai-agent-delete-rights-in-my-aws-account-it-went-for-prod-6-times-15d0
+
+- HN discussion — "Where did you move to from Claude Code?" (community migration thread). Evidence strength: Medium. Source: https://news.ycombinator.com/item?id=51002896
+
+- Bluesky operator post — suggest moving access control outside runtime (Twingate pattern). Evidence strength: Medium. Source: https://bsky.app/profile/everydevai.bsky.social/post/3n5eyxtqlto2e
