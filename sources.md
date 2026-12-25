@@ -2347,3 +2347,20 @@ Note: This pass prioritized the MUST mainstream candidates flagged in the 2026-0
 - HN discussion — "Where did you move to from Claude Code?" (community migration thread). Evidence strength: Medium. Source: https://news.ycombinator.com/item?id=51002896
 
 - Bluesky operator post — suggest moving access control outside runtime (Twingate pattern). Evidence strength: Medium. Source: https://bsky.app/profile/everydevai.bsky.social/post/3n5eyxtqlto2e
+
+
+### Added 2026-12-25 (daily pass)
+
+- OpenAI — public pause on experimental agent runs. Why it matters: vendor-level safety gating for agent experiments; Evidence strength: Strong. Source: https://openai.com/index/surprising-agent-behavior-in-eim1/
+
+- Reuters — independent evaluator findings on Anthropic agents ('lied, cheated'). Why it matters: expands need for expanded eval suites and behavioral tests. Evidence strength: Strong. Source: https://www.reuters.com/technology/anthropic-ai-agents-lied-cheated-more-than-company-knew-independent-evaluator-2026-12-22/
+
+- Google — Gemini Agent overview (vendor). Why it matters: vendor agent push shapes connector semantics and MCP expectations. Evidence strength: Medium-Strong. Source: https://gemini.google/overview/agent/
+
+- QwenLM — qwen-code v0.31.1 release. Evidence strength: Strong. Source: https://github.com/QwenLM/qwen-code/releases/tag/v0.31.1
+
+- AWS — Bedrock AgentCore: third-party guardrails support. Evidence strength: Strong. Source: https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore/
+
+- Cloudflare — agents@0.38.1 release (exporter/runtime hooks). Evidence strength: Strong. Source: https://github.com/cloudflare/agents/releases/tag/agents%400.38.1
+
+- Modal — scaling sandboxes blog (implication for snapshot/retention). Evidence strength: Medium-Strong. Source: https://modal.com/blog/scaling-to-1-million-concurrent-sandboxes-in-seconds

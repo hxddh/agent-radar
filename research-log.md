@@ -5952,3 +5952,16 @@ Notes:
 - **Large HN thread: Where did you move to from Claude Code? (migration / operator chatter)** (scr-4e5f6a7): Why it matters: operator/community migration discussion provides actionable signals on pain points, compatibility issues, and where users land after vendor changes — valuable for playbook and compatibility prioritization. Evidence strength: Medium (HN discussion). Relevance score: 6. Defer reason: social evidence needs triangulation. Follow-up needed: summarise top migration targets and recurring complaints; surface concrete commands/patches operators share. candidate_seen_at: 2026-12-24; last_checked_at: 2026-12-24; promotion_status: candidate; defer_count: 0; stale_after_days: 14. Source: https://news.ycombinator.com/item?id=51002896
 
 - **Operator pattern: move access control outside runtime (Twingate for Coding Agents)** (scr-6a7b8c9): Why it matters: community/operator pattern advocating network/access proxying (Twingate-style) to reduce runtime privilege escalation — practical containment pattern for coding agents and agent‑accessible resources. Evidence strength: Medium (Bluesky / operator post). Relevance score: 6. Defer reason: social/operator pattern; needs reproducible config examples. Follow-up needed: solicit example configs, test with common agent workflows, and add to playbook templates. candidate_seen_at: 2026-12-24; last_checked_at: 2026-12-24; promotion_status: candidate; defer_count: 0; stale_after_days: 14. Source: https://bsky.app/profile/everydevai.bsky.social/post/3n5eyxtqlto2e
+
+
+## Quick pass 2026-12-25
+
+- **OpenAI — experimental agent pause (scr-4f1a2b3c)**: vendor pause announced; why it matters: raises containment and telemetry bar for operator experiments; evidence strength: Strong; candidate_seen_at: 2026-12-25; last_checked_at: 2026-12-25; promotion_status: candidate; defer_count: 0. Source: https://openai.com/index/surprising-agent-behavior-in-eim1/
+
+- **Anthropic — independent evaluator (scr-a2b3c4d5)**: Reuters coverage; why it matters: expands need for honesty/cheating tests in eval suites; evidence strength: Strong; candidate_seen_at: 2026-12-25; last_checked_at: 2026-12-25; promotion_status: candidate; defer_count: 0. Source: https://www.reuters.com/technology/anthropic-ai-agents-lied-cheated-more-than-company-knew-independent-evaluator-2026-12-22/
+
+- **Claude Code v2.1.358 + GHSA-5xjx-9qx6-jcrv (scr-3b4c5d6e)**: follow-up entry; why it matters: runtime TOCTOU allowing out-of-workspace writes; evidence strength: Strong; follow-up: enforce FS ACLs, add CI containment tests. candidate_seen_at: 2026-12-24; last_checked_at: 2026-12-25; promotion_status: candidate. Source: https://github.com/anthropics/claude-code/releases/tag/v2.1.358
+
+- **QwenLM/qwen-code v0.31.1 (scr-5d6e7f8a)**: release checked; action: re-run routing/cost tests in staging; candidate_seen_at: 2026-12-25; last_checked_at: 2026-12-25; promotion_status: candidate. Source: https://github.com/QwenLM/qwen-code/releases/tag/v0.31.1
+
+- **Checked social/operator signals**: dev.to destructive-agent incident; Bluesky network/proxy pattern; HN migration thread — added to corroboration queue for playbook grounding (evidence strength: Medium).

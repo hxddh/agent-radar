@@ -1950,3 +1950,10 @@ Quick wins: add pre-upgrade behavioral regression tests (tool-calls and reverse-
   - Useful trick: store minimal-run receipts (task id, agent id, action hash, artifact pointer) in an append-only bucket to aid post-run audits
   - Source class: Bluesky (community)
   - Evidence strength: Medium
+
+
+- **Destructive action incident (2026-12-24)**: Dev reported an AI agent with DELETE permissions removed production resources multiple times. Why it matters: demonstrates missing least-privilege and dry-run gating in real deployments. Takeaway: enforce dry-run + human approval for destructive tool-calls; require session recording for post-mortem. Source: https://dev.to/sarvar_04/i-gave-an-ai-agent-delete-rights-in-my-aws-account-it-went-for-prod-6-times-15d0 (Evidence: Medium)
+
+- **Network-proxy pattern for access control (2026-12-24)**: Operators recommend moving sensitive access control outside the runtime (Twingate-style) to reduce credential surface and runtime privilege risks. Takeaway: prototype proxy-enforced allowlists for tool-calls. Source: Bluesky operator post (Evidence: Medium) https://bsky.app/profile/everydevai.bsky.social/post/3n5eyxtqlto2e
+
+- **Migration chatter (2026-12-24)**: HN thread on where teams moved from Claude Code surfaced pragmatic migration checklists and target runtimes. Takeaway: harvest community compatibility checks into upgrade playbooks. Source: HN (Evidence: Medium) https://news.ycombinator.com/item?id=51002896

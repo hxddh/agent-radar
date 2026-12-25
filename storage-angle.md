@@ -2497,3 +2497,16 @@ Rationale: Wikimedia/OpenAI agent edits incident shows triage and legal teams ne
   - Evidence strength: Strong (release notes + advisories)
   - Sources: https://github.com/cloudflare/agents/releases/tag/agents%400.38.1, https://github.com/anthropics/claude-code/releases/tag/v2.1.358
   - Watch trigger: release notes that add new exporter keys, default bucket changes, or exporter metadata fields.
+
+
+- Signal: Exporter→storage drift (Cloudflare agents@0.38.1)
+  - Implication: Changes to exporter hooks can reroute artifacts to new buckets or change tenant metadata, affecting retention and forensic retrieval.
+  - Action: Re-validate exporter destination mappings and tenant ACLs in staging whenever runtime/exporter updates are applied.
+  - Watch trigger: CI artifact destinations or tenant metadata fields change; unexpected artifacts appear in a different bucket path.
+  - Source: https://github.com/cloudflare/agents/releases/tag/agents%400.38.1 (Evidence: Strong)
+
+- Signal: Ephemeral-sandbox snapshot policy (Modal scaling)
+  - Implication: High concurrency sandboxes increase need for compact manifests, tiered retention (ephemeral vs. persisted), and cost controls for long-run artifacts.
+  - Action: Define snapshot retention presets (ephemeral: 24h, staged: 7d, persisted: 90d) and make export-to-persistent-storage an explicit operator action.
+  - Watch trigger: Sandbox orchestration adds new automatic export defaults or persistent snapshot toggles.
+  - Source: https://modal.com/blog/scaling-to-1-million-concurrent-sandboxes-in-seconds (Evidence: Medium-Strong)

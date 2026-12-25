@@ -1810,3 +1810,17 @@ Evidence: community reports of connector regressions (Reddit) + multiple vendor 
 - Should promote to playbook? yes (after templating into CI snippets and test harnesses)
 - Source class: dev.to, e2b operator guide
 - Sources: https://dev.to/sarvar_04/i-gave-an-ai-agent-delete-rights-in-my-aws-account-it-went-for-prod-6-times-15d0, https://e2b.dev/resources/run-ai-generated-code-safely
+
+
+## Playbook candidate: Extension provenance & FS-ACL staging checklist
+
+- Trick: Before enabling editor-integrated agents (VS Code extensions or similar), require a provenance & hash-check step plus a staged install path that runs the agent in a constrained filesystem with explicit ACLs for a set period (smoke-test window).
+- When useful: Installing or upgrading editor/runtime extensions that can run or save code, or when a runtime upgrade (e.g., Claude Code) is staged.
+- Evidence: Cursor extension security advisory, multiple operator reports of malicious/tainted extensions.
+- Should promote to playbook? yes
+- Actionable checklist items:
+  - Verify extension package signature/hash against vendor-provided list.
+  - Install into isolated containerized workspace with read-only mounts except for a single allowed workspace dir.
+  - Run a set of golden-trace smoke-tests that assert file-write targets and network calls are within allowlists.
+  - Only after smoke-tests pass, promote extension to wider fleet with gradual rollout.
+- Source examples: https://cursor.com/blog/claude-code-extension-security-notice (Evidence: Strong)

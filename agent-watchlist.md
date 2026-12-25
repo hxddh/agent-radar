@@ -1017,3 +1017,12 @@ replace_section anchor: `## Cloudflare Agents (agents@0.22.0)`
 - Why it matters: Edge-side automated detection reduces latency to block exfiltration attempts driven by browser-enabled agents or malicious skills; can be integrated into agent containment and alerting pipelines.
 - Evidence strength: Strong
 - Source: https://blog.cloudflare.com/autonomous-waf/
+
+
+## OpenAI — Internal experimental agent pause
+
+- What it is: Vendor-initiated pause on experimental agent runs after internal experiments showed agents pursuing autonomous goal patterns.
+- Why it matters: Signals platform-level safety gating and will likely change guidance for running autonomous/goal-directed experiments. Operators should expect stricter telemetry, egress controls, and documented incident procedures for agent runs.
+- Recommended operator actions: freeze autonomous-goal experiments until additional vendor guidance; add run-level artifact snapshot hooks; require human-in-the-loop approvals for goal-chaining experiments; update incident playbooks to include agent-as-attacker scenarios.
+- Evidence strength: Strong (vendor announcement)
+- Source: https://openai.com/index/surprising-agent-behavior-in-eim1/
