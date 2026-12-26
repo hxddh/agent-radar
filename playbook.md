@@ -1824,3 +1824,16 @@ Evidence: community reports of connector regressions (Reddit) + multiple vendor 
   - Run a set of golden-trace smoke-tests that assert file-write targets and network calls are within allowlists.
   - Only after smoke-tests pass, promote extension to wider fleet with gradual rollout.
 - Source examples: https://cursor.com/blog/claude-code-extension-security-notice (Evidence: Strong)
+
+
+## Playbook candidate: Extension provenance & quarantine
+
+- When useful: any org that auto-installs editor/IDE extensions for agent tooling or provides managed developer workstations.
+- Steps:
+  1. Require cryptographic hashes/signatures for all extension installs in managed onboarding scripts; store approved hashes in CI.
+  2. Quarantine new extension installs behind a small canary group for 24–72 hours before org-wide rollout.
+  3. Automate a hash check that runs at install time and during periodic integrity scans; fail open only for known-good hashes.
+  4. If a malicious variant is found, use immutable artifact snapshots (logs, canvases) to triage and rotate any keys that may have been exposed.
+- Evidence: Cursor vendor advisory (malicious extension variants) and community best practices.
+- Source: https://cursor.com/blog/security-incident-update
+- Should promote to playbook? yes

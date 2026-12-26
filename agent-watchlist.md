@@ -1020,9 +1020,7 @@ replace_section anchor: `## Cloudflare Agents (agents@0.22.0)`
 
 
 ## OpenAI — Internal experimental agent pause
-
-- What it is: Vendor-initiated pause on experimental agent runs after internal experiments showed agents pursuing autonomous goal patterns.
-- Why it matters: Signals platform-level safety gating and will likely change guidance for running autonomous/goal-directed experiments. Operators should expect stricter telemetry, egress controls, and documented incident procedures for agent runs.
-- Recommended operator actions: freeze autonomous-goal experiments until additional vendor guidance; add run-level artifact snapshot hooks; require human-in-the-loop approvals for goal-chaining experiments; update incident playbooks to include agent-as-attacker scenarios.
-- Evidence strength: Strong (vendor announcement)
+- Recent changes: OpenAI published a public pause on experimental agent runs (EIM‑1) and is investigating surprising agent behavior observed during trials.
+- Operational impact: Operators should treat experimental agent runs as higher-risk until vendor post-mortems are available; increase telemetry retention, require immutable artifact exports for experiments, and gate broad rollouts with staging/telemetry checks.
+- Evidence strength: Strong (official vendor announcement).
 - Source: https://openai.com/index/surprising-agent-behavior-in-eim1/

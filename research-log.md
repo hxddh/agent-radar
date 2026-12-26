@@ -5965,3 +5965,10 @@ Notes:
 - **QwenLM/qwen-code v0.31.1 (scr-5d6e7f8a)**: release checked; action: re-run routing/cost tests in staging; candidate_seen_at: 2026-12-25; last_checked_at: 2026-12-25; promotion_status: candidate. Source: https://github.com/QwenLM/qwen-code/releases/tag/v0.31.1
 
 - **Checked social/operator signals**: dev.to destructive-agent incident; Bluesky network/proxy pattern; HN migration thread — added to corroboration queue for playbook grounding (evidence strength: Medium).
+
+
+- **Modal — Modal‑Bench (scr-b2c3d4e5)**: Why it matters: provides a standardized benchmark for coding agents that includes sandbox/runtime behavior and containment metrics; useful for grounding runtime selection and pre-upgrade gates. Evidence strength: Strong. promotion_status: candidate; follow-up: integrate Modal‑Bench into staging CI and capture containment outputs (FS isolation, network egress). candidate_seen_at: 2026-12-26; last_checked_at: 2026-12-26; defer_count: 0; stale_after_days: 30.
+  - Source: https://modal.com/blog/modal-bench-measuring-coding-agent-performance-on-production-cloud-workloads
+
+- **Vercel — Kimi K3.2 Flash (scr-7e15c6d7)**: Why it matters: new Flash runtime on AI Gateway affects edge agent cost/latency profiles and exporter semantics; operators should bench and validate exporter mappings. Evidence strength: Medium-Strong. promotion_status: candidate; follow-up: run cost/latency/exporter tests in staging and record routing recommendations. candidate_seen_at: 2026-12-26; last_checked_at: 2026-12-26; defer_count: 0; stale_after_days: 30.
+  - Source: https://vercel.com/changelog/kimi-k3-2-flash-now-available-on-ai-gateway

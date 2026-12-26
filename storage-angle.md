@@ -2510,3 +2510,16 @@ Rationale: Wikimedia/OpenAI agent edits incident shows triage and legal teams ne
   - Action: Define snapshot retention presets (ephemeral: 24h, staged: 7d, persisted: 90d) and make export-to-persistent-storage an explicit operator action.
   - Watch trigger: Sandbox orchestration adds new automatic export defaults or persistent snapshot toggles.
   - Source: https://modal.com/blog/scaling-to-1-million-concurrent-sandboxes-in-seconds (Evidence: Medium-Strong)
+
+
+- 2026-12-26: exporter→storage mapping (Cloudflare agents@0.38.1).
+  - Why it matters: runtime/exporter hook changes can redirect artifacts to different buckets or change tenant metadata, breaking retention/ACL assumptions.
+  - Actionable check: add an automated staging test that asserts artifacts from a canonical scenario land in the expected bucket with expected tenant tags and retention metadata.
+  - Watch trigger: artifact created without expected tenant metadata or in an unexpected bucket.
+  - Source: https://github.com/cloudflare/agents/releases/tag/agents%400.38.1
+
+- 2026-12-26: benchmarked artifact sizing (Modal‑Bench implication).
+  - Why it matters: bench outputs should include snapshot sizes and replayability cost to make storage economics explicit when selecting runtimes.
+  - Actionable check: add "artifact size" and "replay cost" columns to existing benchmark spreadsheets; use anomalies to flag storage policy reviews.
+  - Watch trigger: benchmark run reports artifact snapshot size variance > 3x across similar workloads.
+  - Source: https://modal.com/blog/modal-bench-measuring-coding-agent-performance-on-production-cloud-workloads
