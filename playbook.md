@@ -1837,3 +1837,24 @@ Evidence: community reports of connector regressions (Reddit) + multiple vendor 
 - Evidence: Cursor vendor advisory (malicious extension variants) and community best practices.
 - Source: https://cursor.com/blog/security-incident-update
 - Should promote to playbook? yes
+
+
+## Candidate playbook entry — 2026-12-27
+
+- Title: Guardrail attachment & dry-run gating for agent tool-calls (Bedrock AgentCore pattern)
+  - When useful: deploying agents that can call mutating infra APIs or run generated code in staging/production
+  - Steps: 1) attach third-party guardrail policy via vendor-provided hooks (e.g., AWS Bedrock AgentCore), 2) enforce dry-run mode for any mutating tool-call, 3) require external approval token minted by a separate control plane for destructive operations, 4) capture replayable logs and snapshot workspace before any approved mutating action
+  - Evidence: AWS Bedrock AgentCore docs + operator incidents (Medium/Strong)
+  - Should promote to playbook? yes (prototype and publish a template for staging)
+  - Source: https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore/
+
+
+## Immediate playbook additions (2026-12-27)
+
+- Enable GitHub secret scanning detectors for Anthropic & Baseten keys at org-level; add a policy to block pushes with detected keys.
+
+- Exporter→storage mapping test: after any runtime/sdk upgrade (Vercel, Cloudflare, vendor runtimes), run per-tenant exporter mapping smoke tests that confirm: exporter path, TTL, ACL, and tenant metadata propagation. Fail upgrade if tenant metadata is lost or default TTL/ACLs are more permissive.
+
+- Containment & upgrade checklist: pin connectors/SDK versions in connector CI; run golden-trace smoke tests; enforce FS-level ACLs or container policies for affected runtimes; require staged rollouts with human-review gates for experimental agent features.
+
+- Sandbox baseline: adopt microVM (Firecracker) or equivalent microVM pause/resume pattern for running untrusted generated code; enforce allowlisted network egress and deny direct artifact uploads to vendor endpoints until audited.

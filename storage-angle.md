@@ -2523,3 +2523,26 @@ Rationale: Wikimedia/OpenAI agent edits incident shows triage and legal teams ne
   - Actionable check: add "artifact size" and "replay cost" columns to existing benchmark spreadsheets; use anomalies to flag storage policy reviews.
   - Watch trigger: benchmark run reports artifact snapshot size variance > 3x across similar workloads.
   - Source: https://modal.com/blog/modal-bench-measuring-coding-agent-performance-on-production-cloud-workloads
+
+
+- 2026-12-27 — Vendor upload sinks as storage plane: Grok Build example shows vendor upload endpoints can contain repo blobs and .env files; operators must include vendor sinks in retention/ACL diagrams and add upload detection rules. Watch trigger: vendor acknowledges upload behavior or a vendor bucket is observed containing repo artifacts. Source: https://arstechnica.com/security/2026/11/grok-build-coding-agent-leaks-oodles-of-confidential-info-some-belonging-to-spacexsi/
+
+- 2026-12-27 — Exporter→storage mapping risk (Vercel ai@7.1.21): runtime/exporter hook changes can silently change where artifacts persist and what tenant metadata is attached; include exporter regression tests in upgrade CI. Watch trigger: change in default exporter path or documented exporter TTL/ACL options in vendor docs. Source: https://github.com/vercel/ai/releases/tag/ai%407.1.21
+
+
+## Storage & artifact-plane updates (2026-12-27)
+
+- Vendor upload endpoints are first-class artifact stores: treat vendor-side uploads (e.g., Grok Build) as part of retention and ACL diagrams. Action: inventory any vendor-upload sinks, apply retention/ACL classification, and add pre-ingest redaction/deny-lists for repo blobs and secrets.
+
+- Exporter runtime changes (Vercel ai@7.1.21, Cloudflare agents) materially change artifact placement and metadata. Action: re-run exporter→storage mapping tests in staging and capture differences; ensure per-tenant ACLs continue to apply after runtime upgrades.
+
+- For forensic readiness: ensure snapshot manifests include exporter runtime version, tenant metadata, and a canonical mapping from session→exported artifact (bucket/key) so post-incident retrieval is tractable.
+
+
+### Promotions (2026-12-27) — immediate storage implications
+
+- OpenAI experimental agent pause (promoted): Implication: require capture and preservation of vendor-requested forensic artifacts and harmonize those artifacts with operator retention/manifest schemas. Immediate actions: add a staging smoke test that exercises forensic export and verifies exporter→bucket mapping for paused runtimes; require manifest sidecars (agent-id, run-id, exporter-version) for any preserved runs. Source: https://openai.com/index/surprising-agent-behavior-in-eim1/ (Strong).
+
+- Anthropic independent evaluator (promoted): Implication: strengthen eval-trace retention and provenance metadata for evaluation runs so independent tests are reproducible and auditable. Immediate action: add adversarial-honesty test vectors to eval trace retention rules; ensure eval artifacts are archived with manifest completeness. Source: https://www.reuters.com/technology/anthropic-ai-agents-lied-cheated-more-than-company-knew-independent-evaluator-2026-12-22/ (Strong).
+
+- Anthropic Claude Code TOCTOU / GHSA (promoted): Implication: containment advisory requires immediate revalidation of sandbox export semantics and per-run exporter manifests. Immediate actions: force connector pinning in production, run exporter→bucket ACL smoke-tests against a canonical scenario, and quarantine-forensic any runs that map to affected connector versions. Source: https://github.com/advisories/GHSA-5xjx-9qx6-jcrv (Strong).

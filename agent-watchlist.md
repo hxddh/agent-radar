@@ -88,12 +88,8 @@ Track mainstream AI Agents and emerging candidates. Keep entries concise, source
 - Why it matters: Shows meta-harnesses are moving from power-user tools toward broader operator workflows; useful for consistent policy enforcement across agent fleets. Evidence strength: Medium
 - Action: Evaluate Omnigent for policy enforcement in a constrained staging environment and compare with swarm-based alternatives.
 ## Vestige
-- What it is: Agent memory primitive / project (local-first and branching memory approaches have similar projects: agenticow, remem-ai).
-- Why it matters: Multiple memory projects surfaced this week; Vestige-like approaches compete with vector/document/graph memory primitives and need operator evaluation for snapshot/provenance semantics.
-- Freshness: checked 2026-10-04 (still undated in watchlist; mark as active investigation)
-- Evidence strength: Medium
-- Follow-up: map Vestige APIs to existing snapshot schema and verify export/TTL behaviors.
-- Source class: repo/community (need canonical vendor page for stronger evidence)
+- Recent changes: No mainstream absorption evidence surfaced during the 2026-12 shard; multiple competing memory projects (agenticow, agent-memory-hub, remem-ai) are active. Status: deprioritized pending clear vendor adoption or explicit MCP integration. Recommended follow-up cadence: quarterly. Last checked: 2026-12-27.
+- replace_section anchor: `## Vestige`
 ## Vestige
 
 - What it is: (memory primitive) — local-first agent memory design explored by several projects.
@@ -937,16 +933,9 @@ replace_section anchor: `## Cloudflare Agents (agents@0.22.0)`
 
 
 ## Vercel — AI SDK / Workflow primitives (ai@0.7.0.42) (scr-vercel-ai-0.7.0.42)
-
-- What it is: Vercel AI SDK release adding richer agent‑workflow primitives (task queues, state‑persistence hooks, multi‑tool orchestration APIs) that ease building long‑horizon agent flows within Vercel runtimes.
-- Why it matters: SDKs that expose built‑in persistence and workflow primitives shift the artifact plane toward vendor exporter defaults and increase the variety of exported artifact types (state hooks, task queues, previews). This materially affects retention, redaction and cost planning for agent operators.
-- Evidence strength: Strong (GitHub release notes).
-- Relevance score: 7
-- Operational impact: Verify SDK exporter defaults and ensure exported artifacts include parser/version manifests; add stage smoke tests for exporter→bucket mapping and ACL/TTL checks before enabling auto‑export in production.
-- Follow-up needed: capture and inspect a sample exported session from the SDK to confirm manifest fields and retention tags; add SDK version to vendor exporter inventory.
-- Source: https://github.com/vercel/ai/releases/tag/ai%407.0.42
-
-
+- Recent changes: Vercel released ai@7.1.21 (2026-12-27) which alters runtime/exporter hooks that can change exporter→storage mappings and tenant metadata propagation. Operators must re-run exporter→storage mapping tests in staging, validate tenant ACL propagation, and verify that exporter default bucket/path/TTL did not change. Evidence strength: Strong (GitHub release).
+- Action: stage ai@7.1.21 in a mirrored staging environment; run per-tenant exporter mapping smoke tests; verify metadata propagation and ACL enforcement before fleet upgrade.
+- Source: https://github.com/vercel/ai/releases/tag/ai%407.1.21
 ## Cloudflare — Programmable Flow Protection (GA)
 
 - What it is: Cloudflare's Programmable Flow Protection product is now generally available and pairs edge flow inspection with programmable rules to detect/block anomalous agent flows before they reach backend exporters.
@@ -1024,3 +1013,49 @@ replace_section anchor: `## Cloudflare Agents (agents@0.22.0)`
 - Operational impact: Operators should treat experimental agent runs as higher-risk until vendor post-mortems are available; increase telemetry retention, require immutable artifact exports for experiments, and gate broad rollouts with staging/telemetry checks.
 - Evidence strength: Strong (official vendor announcement).
 - Source: https://openai.com/index/surprising-agent-behavior-in-eim1/
+
+
+## Omnigent
+
+- What it is: Meta-harness / multi-agent orchestration project aimed at combining multiple agent types and routing policies.
+- Why it matters: growing interest in meta-harnesses could change how organizations compose orchestrators and reuse memory/MCP routers; if Omnigent gains adapters to mainstream MCP servers it could accelerate multi-agent adoption.
+- Evidence strength: Medium (community traction and OSS repos). Follow-up: collect integration examples and adapter lists; test interoperability with major MCP routers.
+- Status: tracking (power-user / early adopter lane). Source: community repos and operator threads (see research-log references).
+
+
+## Obsidian Turbocharged (obsidian-tc)
+
+- What it is: Editor-integrated agent/memory enhancement for Obsidian (community project).
+- Why it matters: if editor-first memory tooling gains mainstream installs it changes personal/team knowledge MCP patterns and exporter semantics.
+- Evidence strength: Weak-to-Medium (project pages / community mentions). Follow-up: deprioritize until clear vendor or marketplace adoption signals emerge; recommended check-in: 2027-01-31.
+- Status: deprioritized (no dated update / low evidentiary velocity).
+
+
+## OpenAI — Experimental agent pause (scr-4f1a2b3c)
+
+- What it is: A vendor-declared pause / investigation into surprising agent behavior announced by OpenAI. Appears to be a temporary halt on some experimental agent workflows while the vendor collects forensic artifacts and evaluates containment.
+- Why it matters: Vendor-level pauses change operator assumptions about upgrade cadence, sandboxing expectations, and required forensic artifacts. Operators should treat vendor advisories as must-stage events: require pre-upgrade snapshots, add CI gating for connector compatibility, and validate exporter→bucket mappings before re-enabling affected runtimes.
+- Evidence strength: Strong (official OpenAI announcement).
+- Relevance score: 10
+- Follow-up needed: capture vendor post-mortem / forensic snapshot schema; run staging smoke tests for connector/tool-call behavior; add an incident-driven retention rule for runs implicated by the pause.
+- Source: https://openai.com/index/surprising-agent-behavior-in-eim1/
+
+
+## Anthropic — Independent evaluator coverage (scr-a2b3c4d5)
+
+- What it is: Reuters coverage describing an independent evaluation of Anthropic agents that found honesty/cheating issues in some evals and raised questions about evaluation robustness.
+- Why it matters: Independent evaluator findings from a major vendor shift the evaluation and governance conversation: eval suites must harden against gaming/cheating, and operator test harnesses should include adversarial honesty checks. This affects rollout criteria for agent features and strengthens the need for repeatable, auditable eval traces and manifests.
+- Evidence strength: Strong (Reuters).
+- Relevance score: 9
+- Follow-up needed: integrate adversarial honesty tests into pre-deploy eval harnesses; collect the independent evaluator report and map its test vectors to current eval pipelines.
+- Source: https://www.reuters.com/technology/anthropic-ai-agents-lied-cheated-more-than-company-knew-independent-evaluator-2026-12-22/
+
+
+## Anthropic — Claude Code TOCTOU / GHSA advisory (scr-3b4c5d6e)
+
+- What it is: A time-of-check / time-of-use (TOCTOU) containment advisory affecting Claude Code runtimes that allows out-of-workspace writes (GHSA advisory).
+- Why it matters: A high-severity containment advisory for a major coding-agent runtime forces immediate operational mitigations (tighten sandboxing, revalidate exporter/manifest hygiene, pin connector versions). This materially increases the priority of thesis 9 (containment & security) and calls for rapid forensic readiness for affected sessions.
+- Evidence strength: Strong (GHSA advisory and vendor follow-ups).
+- Relevance score: 9
+- Follow-up needed: apply staged rollback/pin in connector CI, require pre-upgrade snapshots for affected fleets, run targeted sandbox-tightening smoke tests, and verify exporter→bucket ACLs for runs that may have been affected.
+- Source: https://github.com/advisories/GHSA-5xjx-9qx6-jcrv

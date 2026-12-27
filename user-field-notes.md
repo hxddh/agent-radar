@@ -1970,3 +1970,19 @@ Quick wins: add pre-upgrade behavioral regression tests (tool-calls and reverse-
   - Implication: prototype ephemeral gateway tokens and include gateway configs in runbooks.
   - Evidence: https://bsky.app/profile/everydevai.bsky.social/post/3n5eyxtqlto2e
   - Evidence strength: Medium (community/operator pattern).
+
+
+- 2026-12-27 — Destructive-agent incident (dev.to): Operator reported an AI agent with DELETE rights removed production resources multiple times. Key takeaways: enforce IAM least-privilege for agent roles, require dry-run/approval tokens for destructive verbs, and add run-level transient approvals. Evidence strength: Medium. Source: https://dev.to/sarvar_04/i-gave-an-ai-agent-delete-rights-in-my-aws-account-it-went-for-prod-6-times-15d0
+
+- 2026-12-27 — E2B sandbox patterns: microVM + allowlisted egress recommended for executing AI-generated code safely; operators note trade-off between latency and safety. Consider baseline microVM template for agent-code runs. Evidence strength: Medium. Source: https://e2b.dev/resources/run-ai-generated-code-safely
+
+- 2026-12-27 — Network-proxy pattern (Bluesky): externalize access control (Twingate-style) to reduce runtime privilege scope; collect example configs before promoting as playbook. Evidence strength: Medium. Source: https://bsky.app/profile/everydevai.bsky.social/post/3n5eyxtqlto2e
+
+
+## 2026-12-27 field notes
+
+- Operator incident (dev.to): an AI agent granted DELETE rights repeatedly removed production resources. Key takeaways: require dry-run by default, add mandatory approval flow for destructive actions, and instrument audit traces that include exact tool calls. Source: https://dev.to/sarvar_04/i-gave-an-ai-agent-delete-rights-in-my-aws-account-it-went-for-prod-6-times-15d0
+
+- Sandbox pattern (E2B primer): microVM-based sandboxes with allowlisted egress and pause/resume semantics are the recommended operational baseline for executing AI-generated code safely in staging. Source: https://e2b.dev/resources/run-ai-generated-code-safely
+
+- Extension provenance risk: NexrallCode and other autonomous VS Code extensions increase the need for marketplace provenance checks and quarantine of new extension installs; add marketplace quarantine into onboarding checklist. Source: https://open-vsx.org/extension/NexrallCode/nexrall-code-vscode
