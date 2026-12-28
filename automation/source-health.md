@@ -1,6 +1,6 @@
 # Source Health
 
-Last checked: 2026-12-27
+Last checked: 2026-12-28
 
 | Source | Status | Detail |
 | --- | --- | --- |
@@ -28,7 +28,7 @@ Last checked: 2026-12-27
 | page:anthropic-engineering | ok |  |
 | page:google-developers-blog | ok |  |
 | page:qwen-blog | ok |  |
-| page:deepseek-news | error | HTTP Error 404: Not Found |
+| page:deepseek-news | error | The read operation timed out |
 | page:xai-news | ok |  |
 | page:e2b-blog | ok |  |
 | page:mistral-news | ok |  |

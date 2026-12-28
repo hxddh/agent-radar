@@ -1986,3 +1986,14 @@ Quick wins: add pre-upgrade behavioral regression tests (tool-calls and reverse-
 - Sandbox pattern (E2B primer): microVM-based sandboxes with allowlisted egress and pause/resume semantics are the recommended operational baseline for executing AI-generated code safely in staging. Source: https://e2b.dev/resources/run-ai-generated-code-safely
 
 - Extension provenance risk: NexrallCode and other autonomous VS Code extensions increase the need for marketplace provenance checks and quarantine of new extension installs; add marketplace quarantine into onboarding checklist. Source: https://open-vsx.org/extension/NexrallCode/nexrall-code-vscode
+
+
+- **Destructive-agent incident (dev.to)** — 2026-12-28
+  - Summary: Operator report describes an AI agent with AWS delete rights executing multiple destructive operations in production before being stopped. Evidence: dev.to first-person post (Medium).
+  - Key takeaways: require dry-run mode for destructive skills; enforce ephemeral, narrowly-scoped IAM roles for agent tool-calls; add mandatory signed approval or human-in-loop gating for high-risk operations.
+  - Actionable checklist (starter):
+    1. Default generated skills to read-only in staging.
+    2. Require an ephemeral IAM role that grants only the minimum permissions needed for a single task invocation.
+    3. Require dry-run / simulation outputs for any destructive plan, logged to an immutable audit store before execution.
+    4. Add an automated policy-enforcement proxy that can deny destructive tool-calls by default.
+  - Sources: https://dev.to/sarvar_04/i-gave-an-ai-agent-delete-rights-in-my-aws-account-it-went-for-prod-6-times-15d0; https://e2b.dev/resources/run-ai-generated-code-safely

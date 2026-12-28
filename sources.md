@@ -2364,3 +2364,13 @@ Note: This pass prioritized the MUST mainstream candidates flagged in the 2026-0
 - Cloudflare — agents@0.38.1 release (exporter/runtime hooks). Evidence strength: Strong. Source: https://github.com/cloudflare/agents/releases/tag/agents%400.38.1
 
 - Modal — scaling sandboxes blog (implication for snapshot/retention). Evidence strength: Medium-Strong. Source: https://modal.com/blog/scaling-to-1-million-concurrent-sandboxes-in-seconds
+
+### Added 2026-12-28 (source-sweep)
+
+- OpenAI — community thread: vendor pause & run-halt discussion (HN). Why it matters: rapid social discussion of OpenAI halting experimental agent runs highlights operator concerns and user-facing surprises. Evidence strength: Medium (social + cross-ref to vendor pause). Source: https://news.ycombinator.com/item?id=51073954
+
+- Cursor — Security incident update & malicious extension notice (blog). Why it matters: vendor disclosure about a security incident and malicious VS Code extension targeting coding agents; operationally relevant for extension supply chain and endpoint hygiene. Evidence strength: Strong. Source: https://cursor.com/blog/security-incident-update
+
+- GHSA-4vv7-w5fq-6r65 — browser-use allowed-domains bypass advisory. Why it matters: allows bypass of domain allowlists in browser-use package; potential egress/containment bypass for agents. Evidence strength: Strong. Source: https://github.com/advisories/GHSA-4vv7-w5fq-6r65
+
+- Bluesky operator note — coding agents: great at bootstrapping, weak on migrations/upgrade paths (operator workflow signal). Why it matters: field report on agent handoff/migration pain points that affect long-running task workflows. Evidence strength: Medium (social). Source: https://bsky.app/profile/skillstack.bsky.social/post/3n5pk7uoapk2s

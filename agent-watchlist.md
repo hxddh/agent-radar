@@ -5,9 +5,10 @@ Track mainstream AI Agents and emerging candidates. Keep entries concise, source
 ## Mainstream Agents
 
 ## Codex / ChatGPT Coding Agent
-- Recent changes: Codex released rust-v0.181.0-alpha.15 (2026-12-24 prerelease). Continued SDK/runtime churn can change streaming and tool-call semantics used by coding-agent connectors. Operators must pin client versions in connector CI, run golden-trace/compatibility smoke tests, and validate containment semantics (tool-calls, filesystem write scopes) prior to fleet upgrades.
-- Evidence strength: Strong (GitHub release)
-- Source: https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.15
+- Recent changes: Codex prerelease tags advanced to rust-v0.181.0-alpha.33 (2026-12-28 observed). Continued SDK/runtime churn can change streaming and tool-call semantics used by coding-agent connectors. Operators must pin client versions in connector CI, run golden-trace/compatibility smoke tests, and validate containment semantics (tool-calls, filesystem write scopes) prior to fleet upgrades.
+- Immediate action: add alpha-channel smoke tests, require backward-compat gates in CI, and map any changed exporter hooks into the staging artifact-mapping test suite.
+- Source class: GitHub release tag (Strong)
+- Source: https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.33
 ## Claude Code
 - Recent changes: Anthropic published Claude Code v2.1.358 (2026-12-24). Note: GHSA-5xjx-9qx6-jcrv documents a TOCTOU race that allows writes outside the workspace for affected versions — treat as immediate containment risk. Immediate operator action: stage v2.1.358 in isolated environments, add CI smoke-tests for workspace write-boundaries, pin connectors until patches are validated, and enforce temporary FS-level ACLs or container policies to constrain write locations.
 - Evidence strength: Strong (GitHub release + GHSA advisory)

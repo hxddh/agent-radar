@@ -2546,3 +2546,18 @@ Rationale: Wikimedia/OpenAI agent edits incident shows triage and legal teams ne
 - Anthropic independent evaluator (promoted): Implication: strengthen eval-trace retention and provenance metadata for evaluation runs so independent tests are reproducible and auditable. Immediate action: add adversarial-honesty test vectors to eval trace retention rules; ensure eval artifacts are archived with manifest completeness. Source: https://www.reuters.com/technology/anthropic-ai-agents-lied-cheated-more-than-company-knew-independent-evaluator-2026-12-22/ (Strong).
 
 - Anthropic Claude Code TOCTOU / GHSA (promoted): Implication: containment advisory requires immediate revalidation of sandbox export semantics and per-run exporter manifests. Immediate actions: force connector pinning in production, run exporter→bucket ACL smoke-tests against a canonical scenario, and quarantine-forensic any runs that map to affected connector versions. Source: https://github.com/advisories/GHSA-5xjx-9qx6-jcrv (Strong).
+
+
+- Mapping vendor upload sinks into forensic/retention planes
+  - Observation: Vendor upload endpoints (Grok Build example) act as secondary artifact stores; operators must include them in retention/ACL diagrams and incident exports.
+  - Implication: Update retention policies to reference vendor sinks, require vendor-provided export APIs for forensic exports, and validate that vendor TTLs meet compliance needs.
+  - Evidence strength: Strong (press)
+  - Source: https://arstechnica.com/security/2026/11/grok-build-coding-agent-leaks-oodles-of-confidential-info-some-belonging-to-spacexsi/
+  - Watch trigger: Vendor publishes an upload retention/ACL page, or security disclosure listing artifact indices for accounts.
+
+- Exporter→storage mapping drift after runtime releases
+  - Observation: Vercel ai@7.1.21 and Cloudflare agents@0.38.1 changed runtime/exporter hooks; these can silently change artifact destinations or metadata propagation.
+  - Implication: Re-run exporter→storage mapping tests in staging after any runtime/SDK upgrade; assert tenant metadata and ACLs are preserved and that bucket prefixes/TTLs match policy.
+  - Evidence strength: Strong (GitHub releases)
+  - Source: https://github.com/vercel/ai/releases/tag/ai%407.1.21, https://github.com/cloudflare/agents/releases/tag/agents%400.38.1
+  - Watch trigger: Tests detect a changed artifact prefix, metadata loss, or unexpected TTL on staging exports.

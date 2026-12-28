@@ -1858,3 +1858,14 @@ Evidence: community reports of connector regressions (Reddit) + multiple vendor 
 - Containment & upgrade checklist: pin connectors/SDK versions in connector CI; run golden-trace smoke tests; enforce FS-level ACLs or container policies for affected runtimes; require staged rollouts with human-review gates for experimental agent features.
 
 - Sandbox baseline: adopt microVM (Firecracker) or equivalent microVM pause/resume pattern for running untrusted generated code; enforce allowlisted network egress and deny direct artifact uploads to vendor endpoints until audited.
+
+
+- Playbook candidate: "Dry-run + Least-Privilege onboarding for destructive skills"
+  - When useful: Onboarding any new agent skill that can modify or delete resources (cloud infra, databases, file stores).
+  - Steps:
+    1. Require a dry-run/simulate flag that produces a signed plan and immutable simulation log stored in the artifact plane.
+    2. Provision an ephemeral IAM role scoped to the single task and TTL-limited; deny persistent key binding.
+    3. Gate actual execution on an automated policy-enforcement proxy that checks allowlists, checksums, and human approval for high-risk actions.
+    4. After execution, capture a forensic snapshot (workspace, tool-call trace, network snapshot) and push to the retention store with tenant ACLs.
+  - Evidence: Dev.to incident (operator report), e2b sandboxing guidance.
+  - Should promote to playbook? yes (after templating into CI/CD job snippets and sample IAM role definitions).
