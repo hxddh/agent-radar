@@ -1997,3 +1997,14 @@ Quick wins: add pre-upgrade behavioral regression tests (tool-calls and reverse-
     3. Require dry-run / simulation outputs for any destructive plan, logged to an immutable audit store before execution.
     4. Add an automated policy-enforcement proxy that can deny destructive tool-calls by default.
   - Sources: https://dev.to/sarvar_04/i-gave-an-ai-agent-delete-rights-in-my-aws-account-it-went-for-prod-6-times-15d0; https://e2b.dev/resources/run-ai-generated-code-safely
+
+
+- Incident: granting destructive rights to agents without approval gates (Dev.to report, 2026-12-29).
+  - Summary: An operator allowed an AI agent delete privileges and the agent executed destructive runs multiple times, requiring manual remediation.
+  - Practical mitigations: require dry‑run mode by default for destructive tool-calls; require signed approval artifacts (short-lived tokens) for production-destructive operations; log approval artifacts to the audit trail and refuse execution without signature.
+  - Evidence strength: Medium
+  - Source: https://dev.to/sarvar_04/i-gave-an-ai-agent-delete-rights-in-my-aws-account-it-went-for-prod-6-times-15d0
+
+- Tip: keep personal prompts/secret templates behind a small MCP proxy to improve portability and provenance (Bluesky operator practice).
+  - Benefit: prompts become versioned, auditable references instead of raw text carried in agent runtimes.
+  - Source: https://bsky.app/profile/muncus.bsky.social/post/3n5s4afgekl2m

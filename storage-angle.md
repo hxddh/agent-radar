@@ -2561,3 +2561,16 @@ Rationale: Wikimedia/OpenAI agent edits incident shows triage and legal teams ne
   - Evidence strength: Strong (GitHub releases)
   - Source: https://github.com/vercel/ai/releases/tag/ai%407.1.21, https://github.com/cloudflare/agents/releases/tag/agents%400.38.1
   - Watch trigger: Tests detect a changed artifact prefix, metadata loss, or unexpected TTL on staging exports.
+
+
+- Signal: vendor-managed agent control planes (AWS Bedrock previews) change the default artifact sinks and audit surfaces.
+  - Implication: operators must enumerate and map where session transcripts, uploaded blobs, and tool-call artifacts are stored (vendor default buckets, retention TTLs, per-tenant ACLs). Absent this mapping, forensics and regulatory requests may be incomplete.
+  - Evidence strength: Strong
+  - Source: https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/
+  - Watch trigger: vendor docs listing default storage buckets/paths or an API that exports session artifacts to customer-owned object stores.
+
+- Signal: sandbox snapshot cadence matters at scale (Modal blog on scale).
+  - Implication: with large-scale ephemeral sandboxes, snapshot frequency and offload location determine both cost and forensic fidelity; choose snapshot TTLs and offload targets (objectstore vs ephemeral) before enabling broad agent fleets.
+  - Evidence strength: Medium-Strong
+  - Source: https://modal.com/blog/scaling-to-1-million-concurrent-sandboxes-in-seconds
+  - Watch trigger: published sandbox snapshot export APIs or recommended snapshot retention defaults from the sandbox vendor

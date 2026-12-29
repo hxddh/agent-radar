@@ -16,10 +16,10 @@ Track mainstream AI Agents and emerging candidates. Keep entries concise, source
 ## Cursor
 - Category: AI IDE / coding agent
 - Maturity: Widely adopted; vendor active on operational controls
-- Recent changes: Cursor published an Agent SDK and released an extension security advisory after malicious extension variants were found in extension channels. Cursor canvases and persisted artifacts are operational considerations; operators must pin extension versions, verify provenance, and map any canvas upload endpoints to retention/ACL policies. Immediate action: enforce extension provenance checks in onboarding and add marketplace‑artifact quarantine for new installs.
-- Evidence strength: Strong (vendor advisory + blog)
+- Recent changes: Cursor published a security-incident update (2026-12-28/29) describing malicious VS Code extension variants that targeted coding-agent workflows and marketplace provenance. Persisted canvases and extension artifacts increase endpoint supply-chain risk; operators must treat IDE extensions as part of the containment threat model.
+- Immediate action: enforce extension provenance checks (publisher ID, signed manifests), add marketplace‑artifact quarantine for new installs, and ingest Cursor IOC/extension-ID lists into endpoint detection rules and onboarding gates. Re-run extension allowlist verification as part of developer onboarding and CI.
+- Evidence strength: Strong
 - Source: https://cursor.com/blog/security-incident-update
-- last_checked_at: 2026-12-20
 ## Devin / Cognition
 - Category: Agent runtime / research prototype
 - Recent changes: No dated vendor changelog or public release since 2026-09-13. Deprioritized for active promotion until a new dated release or operator field report appears. Maintain low‑priority polling for release notes.

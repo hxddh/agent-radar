@@ -1869,3 +1869,11 @@ Evidence: community reports of connector regressions (Reddit) + multiple vendor 
     4. After execution, capture a forensic snapshot (workspace, tool-call trace, network snapshot) and push to the retention store with tenant ACLs.
   - Evidence: Dev.to incident (operator report), e2b sandboxing guidance.
   - Should promote to playbook? yes (after templating into CI/CD job snippets and sample IAM role definitions).
+
+
+- Playbook candidate: "Destructive Action Approval Gate"
+  - When useful: any agent/tool-call that can delete, modify production resources, or change persistent infrastructure state.
+  - Evidence: Dev.to operator incident (2026-12-29); multiple Bluesky/HN field posts recommending dry-runs and explicit approvals.
+  - Steps: 1) Default destructive tool-calls to dry-run mode; 2) Require a signed approval artifact (short-lived token or CI-signed file) for production execution; 3) Record approval artifact in audit log; 4) Enforce via MCP gateway or AgentCore guardrail policy.
+  - Should promote to playbook? yes
+  - Sources: https://dev.to/sarvar_04/i-gave-an-ai-agent-delete-rights-in-my-aws-account-it-went-for-prod-6-times-15d0, https://bsky.app/profile/muncus.bsky.social/post/3n5s4afgekl2m

@@ -1,16 +1,16 @@
 # Source Lanes
 
-Last checked: 2026-12-28
+Last checked: 2026-12-29
 
 | Lane | OK collectors | Error collectors | Items collected |
 | --- | ---: | ---: | ---: |
 | advisory | 1 | 0 | 6 |
 | arxiv | 3 | 0 | 0 |
-| bluesky | 14 | 0 | 56 |
+| bluesky | 14 | 0 | 55 |
 | crates | 9 | 0 | 45 |
-| devto | 3 | 3 | 12 |
+| devto | 2 | 4 | 8 |
 | docker | 3 | 0 | 15 |
-| feed | 19 | 0 | 100 |
+| feed | 19 | 0 | 101 |
 | github | 17 | 0 | 85 |
 | hn | 28 | 0 | 129 |
 | lobsters | 1 | 0 | 6 |
