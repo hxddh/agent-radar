@@ -43,6 +43,7 @@ def _load_local_module(module_name: str):
 
 radar_bilingual = _load_local_module("radar_bilingual")
 radar_collector_state = _load_local_module("radar_collector_state")
+radar_evidence = _load_local_module("radar_evidence")
 
 
 OPENAI_RESPONSES_URL = "https://api.openai.com/v1/responses"
@@ -1117,6 +1118,12 @@ def truncate_text(value: str, limit: int) -> str:
     return truncate_keep_ends(value, limit)
 
 
+def shorten_line(value: str, limit: int) -> str:
+    """Cut one published line. `truncate_text` splices a prompt marker into it."""
+    value = " ".join(value.split())
+    return value if len(value) <= limit else value[: limit - 1].rstrip() + "…"
+
+
 def include_maintenance_context() -> bool:
     return os.environ.get("INCLUDE_MAINTENANCE_CONTEXT", "false").lower() in {"1", "true", "yes"}
 
@@ -1467,7 +1474,7 @@ def demote_low_reputation_repo(candidate: dict[str, Any]) -> bool:
         candidate["confidence"] = "low"
     why = str(candidate.get("why_it_matters", "")).strip()
     if why and "low-reputation" not in why.lower():
-        candidate["why_it_matters"] = truncate_text(why + REPO_RISK_WHY_SUFFIX, 120)
+        candidate["why_it_matters"] = shorten_line(why + REPO_RISK_WHY_SUFFIX, 120)
     return True
 
 
@@ -1507,7 +1514,7 @@ def label_social_discussion_candidate(candidate: dict[str, Any]) -> bool:
             changed = True
         why = str(candidate.get("why_it_matters", "")).strip()
         if why and "social/discussion" not in why.lower():
-            candidate["why_it_matters"] = truncate_text(
+            candidate["why_it_matters"] = shorten_line(
                 why + "; social/discussion source (keep; label evidence)",
                 120,
             )
@@ -1651,7 +1658,7 @@ def reclassify_repo_as_user_workflow(candidate: dict[str, Any]) -> bool:
         candidate["confidence"] = "medium"
     why = str(candidate.get("why_it_matters", "")).strip()
     if why and "reclassified" not in why.lower():
-        candidate["why_it_matters"] = truncate_text(why + "; reclassified repo→infra", 120)
+        candidate["why_it_matters"] = shorten_line(why + "; reclassified repo→infra", 120)
     return True
 
 
@@ -1691,7 +1698,7 @@ def demote_star_only_mainstream(candidate: dict[str, Any]) -> bool:
         changed = True
     why = str(candidate.get("why_it_matters", "")).strip()
     if why and "repo-star" not in why.lower() and "not a 24-48h" not in why.lower():
-        candidate["why_it_matters"] = truncate_text(why + "; repo-star ≠ product delta", 120)
+        candidate["why_it_matters"] = shorten_line(why + "; repo-star ≠ product delta", 120)
         changed = True
     return changed
 
@@ -1894,7 +1901,9 @@ def enrich_screening_with_ids(data: dict[str, Any]) -> dict[str, Any]:
         if label_social_discussion_candidate(cand):
             social_labeled += 1
         class_counts[signal_class] = class_counts.get(signal_class, 0) + 1
-        if cand.get("id"):
+        # Shards are screened separately and models invent sequential ids, so two
+        # shards often return the same id for different candidates.
+        if cand.get("id") and str(cand["id"]) not in ids:
             ids.append(str(cand["id"]))
             continue
         title = str(cand.get("title", ""))[:80]
@@ -2022,7 +2031,7 @@ def compact_screening_for_prompt(screen_text: str, root: Path | None = None, day
             url = ""
             if isinstance(evidence, list) and evidence:
                 url = str(evidence[0])
-            why = truncate_text(str(cand.get("why_it_matters", "")), why_limit)
+            why = shorten_line(str(cand.get("why_it_matters", "")), why_limit)
             id_prefix = f"{cand_id} " if cand_id else ""
             lines.append(
                 f"- {id_prefix}[{status} class={signal_class} conf={confidence} score={score} infra={infra}] {title} | {url}"
@@ -2534,7 +2543,9 @@ def daily_signal_limit_warnings(rel_path: str, content: str) -> list[str]:
         warnings.append(
             f"{rel_path}: {signals} signal sections exceeds soft max {MAX_DAILY_SIGNAL_SECTIONS}"
         )
-    for section in re.split(r"^#### \d+\.", content, flags=re.MULTILINE)[1:]:
+    for section in re.split(r"^#### ", content, flags=re.MULTILINE)[1:]:
+        if section.startswith("Seen, not read"):
+            continue
         if count_urls_in_text(section) > MAX_URLS_PER_DAILY_SIGNAL:
             warnings.append(
                 f"{rel_path}: a signal section has more than {MAX_URLS_PER_DAILY_SIGNAL} public URLs"
@@ -2763,17 +2774,14 @@ def transform_report_update_bullets(result: dict[str, Any], transform, *, daily_
 
 
 def content_has_mainstream_signal(text: str) -> bool:
-    lower = text.lower()
-    if "missing mainstream_product" in lower:
-        return False
+    # A declared gap line names vendors too; judge only the rest of the block.
+    lower = "\n".join(line for line in text.lower().splitlines() if "missing mainstream_product" not in line)
     return any(marker in lower for marker in MAINSTREAM_VENDOR_MARKERS)
 
 
 def content_has_user_workflow_signal(text: str) -> bool:
     """Require actionable operator detail, not bare 'user'/'workflow' substrings."""
-    lower = text.lower()
-    if "missing user_workflow" in lower:
-        return False
+    lower = "\n".join(line for line in text.lower().splitlines() if "missing user_workflow" not in line)
     return any(marker in lower for marker in ACTIONABLE_USER_WORKFLOW_MARKERS)
 
 
@@ -2863,19 +2871,20 @@ def count_infra_primitive_bullets(text: str) -> int:
 def split_daily_signal_bullets(text: str) -> list[str]:
     bullets: list[str] = []
     current: list[str] = []
+    started = False
     for line in text.splitlines():
-        if re.match(r"^- \*\*", line) or re.match(r"^- Signal:", line) or re.match(r"^- Candidate:", line):
+        if re.match(r"^- (?:\*\*|Signal:|Candidate:)", line) or (started and line.startswith("- ")):
             if current:
                 bullets.append("\n".join(current))
             current = [line]
+            started = True
+        elif line.startswith("#"):
+            # A heading ends the bullet; keeping it put labels under the next section.
+            if current:
+                bullets.append("\n".join(current).rstrip())
+            current = []
         elif current:
-            if line.startswith("  ") or not line.strip():
-                current.append(line)
-            elif line.startswith("- "):
-                bullets.append("\n".join(current))
-                current = [line]
-            else:
-                current.append(line)
+            current.append(line)
     if current:
         bullets.append("\n".join(current))
     return bullets
@@ -5292,6 +5301,9 @@ def collect_hn_items(query: str, limit: int, items: list[dict[str, str]], seen: 
         story_url = hit.get("url") or f"https://news.ycombinator.com/item?id={story_id}"
         title = hit.get("title") or hit.get("story_title") or "HN item"
         note = f"points={hit.get('points', '?')}; comments={hit.get('num_comments', '?')}"
+        if hit.get("url"):
+            # Without it the screening model attached unrelated thread ids.
+            note += f"; thread=https://news.ycombinator.com/item?id={story_id}"
         add_source_item(items, seen, "hacker-news", title, story_url, note)
 
 
@@ -6634,7 +6646,7 @@ def total_gateway_tokens() -> tuple[int, int]:
     )
 
 
-def call_ai_gateway_model(prompt: str, model: str, role: str | None = None) -> dict[str, Any]:
+def call_ai_gateway_model(prompt: str, model: str, role: str | None = None, effort: str = "") -> dict[str, Any]:
     payload = {
         "model": model,
         "messages": [
@@ -6653,6 +6665,8 @@ def call_ai_gateway_model(prompt: str, model: str, role: str | None = None) -> d
             "AI_GATEWAY_MAX_OUTPUT_TOKENS", DEFAULT_AI_GATEWAY_MAX_OUTPUT_TOKENS
         ),
     }
+    if effort:
+        payload["reasoning"] = {"effort": effort}
     global _AI_GATEWAY_LAST_CALL
     last_error = ""
     # 400/404/409 are client errors: replaying the same payload against a
@@ -6713,6 +6727,10 @@ def call_ai_gateway_model(prompt: str, model: str, role: str | None = None) -> d
                 retry_after_hint = int(str(exc.headers.get("Retry-After", "0")).strip() or 0)
             except (TypeError, ValueError):
                 retry_after_hint = 0
+            if exc.code in {400, 422} and payload.pop("reasoning", None):
+                # The model may not take an effort setting: ask again without it.
+                attempts.insert(attempt + 1, (round_index, candidate_model))
+                continue
             if exc.code not in retryable_status:
                 if exc.code != 401 and (exc.code in MODEL_ACCESS_STATUS or candidate_model != model):
                     dead_models.add(candidate_model)
@@ -7786,6 +7804,8 @@ def append_telemetry(root: Path, task: str, day: dt.date, changed: int, summary:
         "input_tokens": total_gateway_tokens()[0],
         "output_tokens": total_gateway_tokens()[1],
         "duration_seconds": round(time.time() - float(RUN_AUDIT.get("started_at", time.time())), 2),
+        "daily_pipeline": RUN_AUDIT.get("daily_pipeline", ""),
+        **{f"evidence_{key}": RUN_AUDIT.get(f"evidence_{key}", 0) for key in ("read", "facts", "items", "briefs", "dropped")},
         "summary": summary,
         "model_source_count": len(sources),
         "prompt_chars": RUN_AUDIT.get("prompt_chars", 0),
@@ -7911,6 +7931,39 @@ def update_source_lanes(root: Path, day: dt.date) -> None:
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+def evidence_daily_enabled() -> bool:
+    return env_bool("EVIDENCE_DAILY", True) and model_provider() == "vercel-ai-gateway"
+
+
+def run_evidence_daily(root: Path, day: dt.date) -> dict[str, Any] | None:
+    """Write the daily from pages actually read; None falls back to title synthesis."""
+    model_name = os.environ.get("FINAL_SYNTHESIS_MODEL", DEFAULT_FINAL_SYNTHESIS_MODEL)
+
+    def model(prompt: str, effort: str = "") -> dict[str, Any]:
+        data = call_ai_gateway_model(prompt, model_name, role="synthesis", effort=effort)
+        return radar_evidence.parse_json(response_output_text(data))
+
+    try:
+        report = radar_evidence.write_daily_block(root, day, model)
+    except (Exception, SystemExit) as exc:  # noqa: BLE001 - the old path still publishes
+        warning = f"Evidence daily unavailable, used title synthesis: {str(exc)[:200]}"
+        RUN_AUDIT["apply_warnings"].append(warning)
+        print(warning, file=sys.stderr)
+        return None
+    RUN_AUDIT["daily_pipeline"] = "evidence"
+    for key in ("read", "facts", "items", "briefs"):
+        RUN_AUDIT[f"evidence_{key}"] = report[key]
+    RUN_AUDIT["evidence_dropped"] = len(report["dropped"])
+    for reason in report["dropped"]:
+        print(f"Evidence check dropped: {reason}")
+    return {
+        "summary": f"Evidence daily: {report['items']} item(s), {report['briefs']} brief(s) "
+        f"from {report['read']} source(s) read; {len(report['dropped'])} claim(s) dropped by checks.",
+        "updates": [{"path": f"daily/{month_label(day)}.md", "mode": "append", "content": report["block"]}],
+        "sources": report["sources"],
+    }
+
+
 def run_task(
     root: Path,
     task: str,
@@ -8014,6 +8067,9 @@ def run_task(
     RUN_AUDIT["weekly_counter_signal_present"] = False
     RUN_AUDIT["monthly_week_coverage_present"] = False
     RUN_AUDIT["apply_warnings"] = []
+    RUN_AUDIT["daily_pipeline"] = "titles" if task == "daily" else ""
+    for key in ("read", "facts", "items", "briefs", "dropped"):
+        RUN_AUDIT[f"evidence_{key}"] = 0
     config = TASK_CONFIG[task]
     if config["ensure"]:
         run_cli(root, config["ensure"], day)
@@ -8077,25 +8133,29 @@ def run_task(
             )
             print(f"Task {task}: skipped ({reason}).")
             return
-    data = invoke_model(
-        task,
-        day,
-        allowed,
-        context,
-        public_sources,
-        root=root,
-        shared_screened=screen_text,
-    )
-    output_text = response_output_text(data)
-    validate_response_size(output_text, task)
-    RUN_AUDIT["output_chars"] = len(output_text)
-    try:
-        result = json.loads(output_text)
-    except json.JSONDecodeError as exc:
-        raise SystemExit(f"Model did not return valid JSON: {output_text[:1000]}") from exc
+    # The evidence daily checks every sentence itself; the title-synthesis gates
+    # (candidate recall, fixed sections, auto-added bullets) would undo it.
+    result = run_evidence_daily(root, day) if task == "daily" and screen_text and evidence_daily_enabled() else None
+    if result is None:
+        data = invoke_model(
+            task,
+            day,
+            allowed,
+            context,
+            public_sources,
+            root=root,
+            shared_screened=screen_text,
+        )
+        output_text = response_output_text(data)
+        validate_response_size(output_text, task)
+        RUN_AUDIT["output_chars"] = len(output_text)
+        try:
+            result = json.loads(output_text)
+        except json.JSONDecodeError as exc:
+            raise SystemExit(f"Model did not return valid JSON: {output_text[:1000]}") from exc
 
-    validate_synthesis_result(task, result, screen_text, root=root, day=day)
-    run_claim_audit(root, task, result)
+        validate_synthesis_result(task, result, screen_text, root=root, day=day)
+        run_claim_audit(root, task, result)
     changed = apply_updates(root, allowed, result, task=task)
     warn_missing_report_sections(root, task, day)
     sources = result.get("sources", [])

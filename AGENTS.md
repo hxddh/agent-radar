@@ -43,7 +43,7 @@ python scripts/agent_radar.py corpus-audit --fix --date 2026-07-03
 python scripts/agent_radar.py validate
 python scripts/agent_radar.py validate --tier daily --strict-bilingual --require-chinese
 python scripts/agent_radar.py validate --tier full --strict-bilingual --require-chinese
-python -m py_compile scripts/agent_radar.py scripts/cloud_agent_runner.py scripts/radar_bilingual.py scripts/radar_collector_state.py scripts/radar_corpus_audit.py
+python -m py_compile scripts/agent_radar.py scripts/cloud_agent_runner.py scripts/radar_bilingual.py scripts/radar_collector_state.py scripts/radar_corpus_audit.py scripts/radar_evidence.py
 ```
 
 ## Completion Checklist

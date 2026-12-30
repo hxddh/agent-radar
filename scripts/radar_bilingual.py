@@ -288,12 +288,28 @@ def count_daily_signal_sections(content: str) -> int:
     return len(re.findall(r"^#### \d+\.", content, re.MULTILINE))
 
 
+MIN_CJK_PROSE_CHARS = 20
+
+
+def chinese_prose_lines(section: str) -> int:
+    """Paragraphs of a v0.27 daily, which writes items as prose, not bullets."""
+    return sum(
+        1
+        for line in section.splitlines()
+        if not line.startswith(("#", ">", "-", "*", "来源")) and len(re.findall(r"[\u4e00-\u9fff]", line)) >= MIN_CJK_PROSE_CHARS
+    )
+
+
 def missing_chinese_substance_daily_block(content: str) -> bool:
     english, chinese = split_daily_block_bodies(content)
+    # A link list is deliberately English-only; it needs no Chinese lines.
+    english, seen, _links = english.partition("#### Seen, not read")
     english_signals = count_daily_signal_sections(english) or substantive_english_lines(english)
     if english_signals < 3:
         return False
     chinese_cjk = substantive_block_bullets(chinese, require_cjk=True)
+    if seen or "#### In brief" in english or not re.search(r"(?m)^#### 1\. (?:Lead Analysis|New Signals)", english):
+        chinese_cjk += chinese_prose_lines(chinese)
     return chinese_cjk < daily_required_chinese_bullets(english)
 
 

@@ -81,9 +81,9 @@ This mode uses Vercel AI Gateway only for model inference. It does not call paid
 
 Model routing stays bounded but discovery-oriented:
 
-- `daily`: GPT-5 Mini screens public signals, then GPT-5 Mini writes the final file updates.
 - `source-sweep`: GPT-5 Mini screens public signals, then GPT-5 Mini writes only `research-log.md` and `sources.md`.
 - `promote-candidates`: GPT-5 Mini automatically promotes at most 3 high-quality candidates from `research-log.md`.
+- `daily` (v0.27.0): after screening, one `FINAL_SYNTHESIS_MODEL` call per source read (at most 12 full pages and 5 short posts) extracts quoted facts, then one call writes the report. `EVIDENCE_DAILY=false` restores title synthesis, which is also the automatic fallback.
 - `weekly` and `monthly`: GPT-5 Mini screens public signals, then GPT-5 Mini performs final synthesis (default `MAX_AI_GATEWAY_CALLS_PER_TASK=2`).
 
 ### Why the route is paid, and why only Mini
