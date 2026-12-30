@@ -1,9 +1,11 @@
 import datetime as dt
+import io
 import json
 import os
 import sys
 import tempfile
 import unittest
+import urllib.error
 from pathlib import Path
 from unittest import mock
 
@@ -20,7 +22,7 @@ DRAFT = {
     "lead": [{"en": "All 30 runs were dry runs.", "zh": ZH, "facts": ["F1"]}],
     "items": [{"title_en": "Nothing was deleted", "title_zh": "没有资源被删除", "body": [
         {"en": "All 30 runs were dry runs.", "zh": ZH, "facts": ["F1"]},
-        {"en": "The rollout has resumed.", "zh": ZH, "facts": ["F2"]},
+        {"en": "The roll\u2011out has resumed. (F1, F2)", "zh": ZH, "facts": ["F2"]},
         {"en": "It cost $900.", "zh": "费用为 900 美元。", "facts": ["F1"]}],
         "takeaway": {"en": "Check the dry-run flag.", "zh": ZH, "facts": ["F1"]}}],
     "briefs": [],
@@ -52,10 +54,10 @@ class EvidenceDailyRunTest(unittest.TestCase):
             mirror.assert_not_called()
         self.assertIn("old entry kept as it was", text)
         self.assertIn("#### 1. Nothing was deleted", text)
-        self.assertIn("The rollout has resumed.", text)
+        self.assertIn("The roll-out has resumed.", text)
+        self.assertNotIn("(F", text)
         self.assertNotIn("$900", text)
         self.assertEqual(runner.RUN_AUDIT["evidence_dropped"], 1)
-        self.assertEqual(runner.RUN_AUDIT["ai_gateway_calls"], 2)
 
     def test_nothing_supported_falls_back_to_title_synthesis(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -68,6 +70,20 @@ class EvidenceDailyRunTest(unittest.TestCase):
 
 
 class PipelineFixesTest(unittest.TestCase):
+    def test_rejected_effort_is_retried_without_it(self):
+        sent = []
+
+        def urlopen(request, timeout=0):
+            sent.append(json.loads(request.data))
+            if "reasoning" in sent[-1]:
+                raise urllib.error.HTTPError(request.full_url, 400, "bad", {}, io.BytesIO(b"{}"))
+            return io.BytesIO(json.dumps({"choices": [{"message": {"content": "{}"}}]}).encode())
+
+        with mock.patch.object(runner.urllib.request, "urlopen", urlopen), mock.patch.object(runner.time, "sleep"), \
+                mock.patch.dict(os.environ, {"AI_GATEWAY_API_KEY": "k"}):
+            runner.call_ai_gateway_model("p", "m", role="synthesis", effort="low")
+        self.assertEqual([m["model"] for m in sent], ["m", "m"])
+
     def test_colliding_model_ids_become_distinct(self):
         data = {"candidates": [{"id": "scr-1", "title": t, "evidence": [f"https://{t}.example"]} for t in "ab"]}
         ids = [c["id"] for c in runner.enrich_screening_with_ids(data)["candidates"]]

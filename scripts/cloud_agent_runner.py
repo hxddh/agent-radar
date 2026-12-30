@@ -2543,7 +2543,9 @@ def daily_signal_limit_warnings(rel_path: str, content: str) -> list[str]:
         warnings.append(
             f"{rel_path}: {signals} signal sections exceeds soft max {MAX_DAILY_SIGNAL_SECTIONS}"
         )
-    for section in re.split(r"^#### \d+\.", content, flags=re.MULTILINE)[1:]:
+    for section in re.split(r"^#### ", content, flags=re.MULTILINE)[1:]:
+        if section.startswith("Seen, not read"):
+            continue
         if count_urls_in_text(section) > MAX_URLS_PER_DAILY_SIGNAL:
             warnings.append(
                 f"{rel_path}: a signal section has more than {MAX_URLS_PER_DAILY_SIGNAL} public URLs"
@@ -6644,7 +6646,7 @@ def total_gateway_tokens() -> tuple[int, int]:
     )
 
 
-def call_ai_gateway_model(prompt: str, model: str, role: str | None = None) -> dict[str, Any]:
+def call_ai_gateway_model(prompt: str, model: str, role: str | None = None, effort: str = "") -> dict[str, Any]:
     payload = {
         "model": model,
         "messages": [
@@ -6663,6 +6665,8 @@ def call_ai_gateway_model(prompt: str, model: str, role: str | None = None) -> d
             "AI_GATEWAY_MAX_OUTPUT_TOKENS", DEFAULT_AI_GATEWAY_MAX_OUTPUT_TOKENS
         ),
     }
+    if effort:
+        payload["reasoning"] = {"effort": effort}
     global _AI_GATEWAY_LAST_CALL
     last_error = ""
     # 400/404/409 are client errors: replaying the same payload against a
@@ -6723,6 +6727,10 @@ def call_ai_gateway_model(prompt: str, model: str, role: str | None = None) -> d
                 retry_after_hint = int(str(exc.headers.get("Retry-After", "0")).strip() or 0)
             except (TypeError, ValueError):
                 retry_after_hint = 0
+            if exc.code in {400, 422} and payload.pop("reasoning", None):
+                # The model may not take an effort setting: ask again without it.
+                attempts.insert(attempt + 1, (round_index, candidate_model))
+                continue
             if exc.code not in retryable_status:
                 if exc.code != 401 and (exc.code in MODEL_ACCESS_STATUS or candidate_model != model):
                     dead_models.add(candidate_model)
@@ -7931,9 +7939,8 @@ def run_evidence_daily(root: Path, day: dt.date) -> dict[str, Any] | None:
     """Write the daily from pages actually read; None falls back to title synthesis."""
     model_name = os.environ.get("FINAL_SYNTHESIS_MODEL", DEFAULT_FINAL_SYNTHESIS_MODEL)
 
-    def model(prompt: str) -> dict[str, Any]:
-        RUN_AUDIT["ai_gateway_calls"] = int(RUN_AUDIT.get("ai_gateway_calls", 0)) + 1
-        data = call_ai_gateway_model(prompt, model_name, role="synthesis")
+    def model(prompt: str, effort: str = "") -> dict[str, Any]:
+        data = call_ai_gateway_model(prompt, model_name, role="synthesis", effort=effort)
         return radar_evidence.parse_json(response_output_text(data))
 
     try:

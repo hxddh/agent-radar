@@ -343,7 +343,7 @@ def numbers(text: str) -> set[str]:
         if scale and value.count(".") <= 1:
             value = f"{Decimal(value) * SCALES[scale.lower()]:f}"
             value = value.rstrip("0").rstrip(".") if "." in value else value
-        found.add(value)
+        found.add(value if "." in value else value.lstrip("0") or "0")  # "01" is January
     return found
 
 
@@ -374,6 +374,12 @@ def check_facts(payload: dict[str, Any], source_text: str) -> tuple[list[dict[st
     return kept, dropped
 
 
+def clean(text: Any) -> str:
+    """Models echo fact ids into prose and write U+2011 hyphens, which break search."""
+    text = str(text or "").replace("\u2011", "-").replace("\u2010", "-")
+    return re.sub(r"\s*[(（\[]\s*F\d+(?:[\s,，、;]+F\d+)*\s*[)）\]]", "", text).strip()
+
+
 def check_sentences(rows: Any, facts: dict[str, dict[str, str]]) -> tuple[list[dict[str, Any]], list[str]]:
     """Keep sentences that cite known facts and add no number of their own."""
     kept: list[dict[str, Any]] = []
@@ -381,6 +387,7 @@ def check_sentences(rows: Any, facts: dict[str, dict[str, str]]) -> tuple[list[d
     for row in rows if isinstance(rows, list) else []:
         if not isinstance(row, dict):
             continue
+        row = {**row, "en": clean(row.get("en")), "zh": clean(row.get("zh"))}
         ids = row.get("facts")
         cited = [facts[i] for i in ids if i in facts] if isinstance(ids, list) else []
         allowed = set().union(*(supported_numbers(f["claim"] + " " + f["quote"]) for f in cited)) if cited else set()
@@ -436,11 +443,11 @@ Return JSON:
 Rules:
 - `items`: at most {MAX_ITEMS}, and one or none is a valid answer. Pick stories that would change what a reader does or believes; merge sources about one story.
 - An item needs a FULL source, or two sources that agree. A single BRIEF source goes in `briefs`; a program enforces this.
-- `briefs`: at most {MAX_BRIEFS} one-sentence notes with a concrete technique, number or failure someone reported. Say who reported it. Skip self-promotion, product pitches and questions.
+- `briefs`: at most {MAX_BRIEFS} one-sentence notes with a concrete technique, number or failure someone reported. Say who reported it. Skip self-promotion, product pitches, questions and generic advice.
 - Leave out product pages and feature lists with no finding. Order items by how many readers must act or change their mind: flaws and incidents in widely used tools, then measured findings, then changes to major platforms. A version bump or release of a niche tool is a brief at most, never the lead.
 - `lead`: 2-3 sentences on the most important finding. Connect stories only if the facts connect them.
 - `body`: 3-6 sentences per item. Say what happened, the cause, the scale, and the limits. Use the concrete numbers.
-- Each sentence lists the fact ids that support it. A sentence without support is deleted by a program.
+- Each sentence lists the fact ids that support it. A sentence without support is deleted by a program. Ids go only in `facts`, never in the text.
 - State qualifiers (test, dry run, preview, unverified, who was not affected) next to the claim they limit, and again in the lead and title when those repeat the claim. "Deleted production 6 times" is false if nothing was removed. Attribute opinions.
 - If FACTS for a story include a "status" fact or a confirmation or denial, the item must say it. Never write "paused" without "resumed", or "unverified" without "confirmed", when both are in FACTS.
 - `takeaway`: one decision or check that follows from THIS story and would not fit any other. If it is generic (pin versions, test in staging, review ACLs), use null.
@@ -459,27 +466,27 @@ def parse_json(content: str) -> dict[str, Any]:
     return data
 
 
-def gateway_model(prompt: str) -> dict[str, Any]:
+def gateway_model(prompt: str, effort: str = "") -> dict[str, Any]:
     """CLI default: the production route, with its pacing, retries and fallbacks."""
     import cloud_agent_runner as runner
 
     data = runner.call_ai_gateway_model(
-        prompt, os.environ.get("FINAL_SYNTHESIS_MODEL", runner.DEFAULT_FINAL_SYNTHESIS_MODEL), role="synthesis")
+        prompt, os.environ.get("FINAL_SYNTHESIS_MODEL", runner.DEFAULT_FINAL_SYNTHESIS_MODEL), role="synthesis", effort=effort)
     return parse_json(runner.response_output_text(data))
 
 
-def extract_all(rows: list[dict[str, Any]], model: Callable[[str], dict[str, Any]]) -> dict[str, Any]:
+def extract_all(rows: list[dict[str, Any]], model: Callable[..., dict[str, Any]]) -> dict[str, Any]:
     """One call per source, in sequence: the gateway quota is per minute."""
     payloads: dict[str, Any] = {}
     for row in rows:
         try:
-            payloads[row["id"]] = model(extract_prompt(row))
+            payloads[row["id"]] = model(extract_prompt(row), effort="low")  # copying quotes, not reasoning
         except (SystemExit, ValueError) as exc:  # One source must not cost the day.
             print(f"extract failed for {row['url']}: {str(exc)[:200]}", file=sys.stderr)
     return payloads
 
 
-def write_daily_block(root: Path, day: dt.date, model: Callable[[str], dict[str, Any]]) -> dict[str, Any]:
+def write_daily_block(root: Path, day: dt.date, model: Callable[..., dict[str, Any]]) -> dict[str, Any]:
     """Read, extract, write and check one day. Raises ValueError when nothing survives."""
     reads = read_day(root, day)
     evidence = number_facts(reads["read"], extract_all(reads["read"], model))
@@ -542,7 +549,7 @@ def render(day: str, draft: dict[str, Any], evidence: dict[str, Any], reads: dic
         dropped += bad
         used = {i for r in body + take for i in r["facts"]}
         known = set().union(*(supported_numbers(facts[i]["claim"] + " " + facts[i]["quote"]) for i in used))
-        title = {"en": item.get("title_en", ""), "zh": item.get("title_zh", "")}
+        title = {"en": clean(item.get("title_en")), "zh": clean(item.get("title_zh"))}
         if numbers(title["en"] + " " + title["zh"]) - known:
             dropped.append(f"title number unsupported: {title['en']}")
             continue

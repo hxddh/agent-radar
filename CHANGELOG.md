@@ -2,6 +2,27 @@
 
 ## Unreleased
 
+## v0.27.0 - 2026-12-30
+
+The daily is now written from pages the runner has read, not from their titles.
+
+### Changed
+- **Read, extract, check, write (`scripts/radar_evidence.py`).** For each shortlisted link the runner fetches the page (plus the article an HN or Bluesky post links to, and OSV for GitHub advisories), asks the model for facts with verbatim quotes, and drops any fact whose quote is not in the page or whose number is not in the quote. The report is written from the surviving facts; a sentence that cites none, or adds a number, is removed.
+- **New daily layout.** Up to five items in prose, short posts under "In brief", and links that could not be read under "Seen, not read". There is no minimum count, so a quiet day is short. Links covered in the last 14 days are not reported again. Older day blocks are unchanged.
+- The candidate-recall, fixed-section and auto-added-bullet gates no longer apply to this path. If it fails or nothing survives the checks, the run falls back to the v0.26 title synthesis and says so in the run log. `EVIDENCE_DAILY: 'false'` in `cloud-agent.yml` switches back by hand.
+- The daily no longer appends to `research-log.md`, field notes, watchlist or playbook; source-sweep, weekly, promote-candidates and monthly still do.
+
+### Fixed
+- Screening shards returned the same model-invented `scr-` id for different candidates; a repeated id is now replaced.
+- A `Missing mainstream_product` or `Missing user_workflow` gap line made the whole day count as lacking that direction.
+- `[... middle truncated for prompt budget ...]` was spliced into short published lines.
+- A signal bullet swallowed the next section heading, which put `Freshness:` labels under the wrong section.
+- HN link stories lost their thread URL, so screening attached unrelated threads.
+
+### Known limits
+- The checks catch invented claims, not omissions.
+- Login-walled and script-rendered pages cannot be read and are only listed.
+
 ## v0.26.3 - 2026-10-07
 
 Two findings from the Codex review of #104 and #109, both verified against the code before acting.
