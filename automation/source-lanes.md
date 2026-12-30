@@ -6,9 +6,9 @@ Last checked: 2026-12-30
 | --- | ---: | ---: | ---: |
 | advisory | 1 | 0 | 6 |
 | arxiv | 3 | 0 | 18 |
-| bluesky | 14 | 0 | 56 |
+| bluesky | 14 | 0 | 54 |
 | crates | 9 | 0 | 45 |
-| devto | 2 | 2 | 8 |
+| devto | 2 | 1 | 8 |
 | docker | 3 | 0 | 15 |
 | feed | 19 | 0 | 98 |
 | github | 17 | 0 | 85 |
@@ -18,7 +18,7 @@ Last checked: 2026-12-30
 | open-vsx | 9 | 0 | 45 |
 | page | 21 | 1 | 116 |
 | pypi-package | 8 | 0 | 8 |
-| pypi-updates | 9 | 0 | 43 |
+| pypi-updates | 9 | 0 | 45 |
 | reddit-rss | 0 | 1 | 0 |
 | release | 32 | 0 | 96 |
 
