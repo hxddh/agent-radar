@@ -68,6 +68,9 @@ jobs:
       WATCHLIST_CONTEXT_CHARS: ${{ vars.WATCHLIST_CONTEXT_CHARS || '' }}
       SOURCES_CONTEXT_CHARS: ${{ vars.SOURCES_CONTEXT_CHARS || '' }}
       MAX_SCREEN_SOURCE_ITEMS: ${{ vars.MAX_SCREEN_SOURCE_ITEMS || '' }}
+      # Write the daily from pages actually read (v0.27.0). 'false' restores
+      # title synthesis, which is also the automatic fallback.
+      EVIDENCE_DAILY: 'true'
       CONTEXT_SLICING: ${{ vars.CONTEXT_SLICING || 'true' }}
       SHARED_SCREENING: ${{ vars.SHARED_SCREENING || 'true' }}
       INCLUDE_MAINTENANCE_CONTEXT: ${{ vars.INCLUDE_MAINTENANCE_CONTEXT || 'false' }}
@@ -196,7 +199,7 @@ jobs:
               python scripts/agent_radar.py validate --date "$TODAY" --tier daily --strict-bilingual --require-chinese
             fi
             python -m unittest discover -s tests
-            python -m py_compile scripts/agent_radar.py scripts/cloud_agent_runner.py scripts/radar_bilingual.py scripts/radar_collector_state.py scripts/radar_corpus_audit.py
+            python -m py_compile scripts/agent_radar.py scripts/cloud_agent_runner.py scripts/radar_bilingual.py scripts/radar_collector_state.py scripts/radar_corpus_audit.py scripts/radar_evidence.py
           } 2>&1 | tee -a run-output.log
 
       - name: Prune empty daily shell
