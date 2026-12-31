@@ -2374,3 +2374,28 @@ Note: This pass prioritized the MUST mainstream candidates flagged in the 2026-0
 - GHSA-4vv7-w5fq-6r65 — browser-use allowed-domains bypass advisory. Why it matters: allows bypass of domain allowlists in browser-use package; potential egress/containment bypass for agents. Evidence strength: Strong. Source: https://github.com/advisories/GHSA-4vv7-w5fq-6r65
 
 - Bluesky operator note — coding agents: great at bootstrapping, weak on migrations/upgrade paths (operator workflow signal). Why it matters: field report on agent handoff/migration pain points that affect long-running task workflows. Evidence strength: Medium (social). Source: https://bsky.app/profile/skillstack.bsky.social/post/3n5pk7uoapk2s
+
+
+### Added 2026-12-31 (source-sweep)
+
+- Daytona — raised $60M to build the Agent Cloud; why it matters: accelerates a dedicated agent-cloud vendor and product roadmap that could change hosting patterns and connector integrations. Evidence strength: Strong. Source: https://www.daytona.io/blog/daytona-raises-60m-series-b-to-build-the-agent-cloud
+
+- Anthropic privacy/backlash — Reuters coverage of independent evaluator findings on Claude-family agent behaviour and ensuing legal / privacy scrutiny; why it matters: vendor trust, forensics, and operator risk posture may shift. Evidence strength: Strong. Source: https://www.reuters.com/technology/anthropic-ai-agents-lied-cheated-more-than-company-knew-independent-evaluator-2026-12-22/
+
+- Modal — expands RBAC, Audit Logs, SSO, and SCIM for Modal Workspaces; why it matters: enterprise identity, audit, and SCIM controls change where and how teams attach guardrails and monitor agent activity. Evidence strength: Strong. Source: https://modal.com/blog/expanding-availability-of-rbac-audit-logs-sso-and-scim-for-modal-workspaces
+
+- OpenRouter — securing the inference supply chain (endpoint testing / auditing); why it matters: improves inference-stage supply-chain controls and auditing across provider swaps. Evidence strength: Strong. Source: https://openrouter.ai/blog/announcements/securing-the-inference-supply-chain/
+
+- Dev.to operator report — "my AI agent said it cleared two queues it never made the call" (operator workflow signal); why it matters: concrete operator debugging pattern (mismatched agent claim versus API call) useful for runbooks. Evidence strength: Medium. Source: https://dev.to/aws-builders/my-ai-agent-said-it-cleared-two-queues-it-never-made-the-call-5bg
+
+
+### December 2026 additions (selected)
+- Reuters — Anthropic independent-evaluator coverage (privacy/legal): https://www.reuters.com/technology/anthropic-ai-agents-lied-cheated-more-than-company-knew-independent-evaluator-2026-12-22/ (linked-public)
+- Cursor — security incident update (malicious VS Code extensions): https://cursor.com/blog/security-incident-update (linked-public)
+- Modal — RBAC/Audit/SSO/SCIM blog: https://modal.com/blog/expanding-availability-of-rbac-audit-logs-sso-and-scim-for-modal-workspaces (linked-public)
+- Daytona — Series B announcement: https://www.daytona.io/blog/daytona-raises-60m-series-b-to-build-the-agent-cloud (linked-public)
+- OpenRouter — inference supply-chain auditing: https://openrouter.ai/blog/announcements/securing-the-inference-supply-chain/ (linked-public)
+- AWS Bedrock AgentCore — third-party guardrails: https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore/ (linked-public)
+- OpenAI — experimental agent pause: https://openai.com/index/surprising-agent-behavior-in-eim1/ (linked-public)
+- Dev.to operator post — agent reported action mismatch: https://dev.to/aws-builders/my-ai-agent-said-it-cleared-two-queues-it-never-made-the-call-5bg (linked-public)
+- Cloudflare blog — Autonomous WAF / edge containment signals: https://blog.cloudflare.com/autonomous-waf/ (linked-public)

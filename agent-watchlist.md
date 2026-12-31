@@ -1060,3 +1060,14 @@ replace_section anchor: `## Cloudflare Agents (agents@0.22.0)`
 - Relevance score: 9
 - Follow-up needed: apply staged rollback/pin in connector CI, require pre-upgrade snapshots for affected fleets, run targeted sandbox-tightening smoke tests, and verify exporter→bucket ACLs for runs that may have been affected.
 - Source: https://github.com/advisories/GHSA-5xjx-9qx6-jcrv
+
+
+## Modal — RBAC / Audit Logs / SSO / SCIM expansion
+- What it is: Modal added broader RBAC, Audit Logs, SSO, and SCIM availability for Workspaces, giving operators vendor-managed identity and audit hooks that can attach guardrails and ingestion points for retention/forensics.
+- Why it matters: enterprise identity and audit attachments change where teams implement policy enforcement (platform vs. local). Modal's additions provide a practical attach point for audit sinks and SCIM-managed admin flows that should be mapped into operator playbooks.
+- Evidence strength: Strong (vendor blog). Source: https://modal.com/blog/expanding-availability-of-rbac-audit-logs-sso-and-scim-for-modal-workspaces
+
+## Daytona — Agent Cloud (Series B funding)
+- What it is: Daytona raised $60M to build a dedicated Agent Cloud offering (agent hosting, orchestration, multi-tenant primitives).
+- Why it matters: funding momentum increases the odds of a purpose-built hosting platform that standardizes exporter defaults, connector SDKs, and guardrail attachment points. Early integrations could shift hosting patterns and procurement choices.
+- Evidence strength: Strong (vendor announcement). Follow-up: track Daytona SDKs, exporter defaults, and enterprise onboarding docs. Source: https://www.daytona.io/blog/daytona-raises-60m-series-b-to-build-the-agent-cloud

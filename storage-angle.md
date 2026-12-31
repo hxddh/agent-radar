@@ -2574,3 +2574,15 @@ Rationale: Wikimedia/OpenAI agent edits incident shows triage and legal teams ne
   - Evidence strength: Medium-Strong
   - Source: https://modal.com/blog/scaling-to-1-million-concurrent-sandboxes-in-seconds
   - Watch trigger: published sandbox snapshot export APIs or recommended snapshot retention defaults from the sandbox vendor
+
+
+## December storage-angle updates
+
+- Thesis: storage is now an explicit artifact plane — vendor uploads (canvases, repo blobs), hosted-browser exports, and session snapshots must be treated as first-class operational artifacts with retention, ACLs, and forensic export paths.
+
+- Immediate actions:
+  - For each hosted-agent runtime, produce an exporter→bucket mapping document listing: runtime name, exporter type (canvas/session/blob), default sink, required metadata fields (origin, agent-id, session-id, tenant-id), TTL defaults, and access ACLs.
+  - Require pre-ingest metadata enforcement: any exporter that writes to object storage must include origin + agent identifier metadata; block ingestion when metadata is missing.
+  - Add export provenance tags to forensic snapshots (timestamp, runtime-version, tool-call log snippet, signed manifest).
+
+- Why now: December signals (xAI/Grok upload sinks, Vercel/Cloudflare exporter defaults, Bedrock AgentCore patterns) made exporter defaults and uploads a material operator risk for retention, discovery, and legal holds.

@@ -14,17 +14,16 @@ Last updated: 2026-07-09
 9. Agent containment and security (blast-radius isolation, sandbox/worktree boundaries, tool scoping, supply-chain hardening) are becoming first-class agent infrastructure, driven by first-party engineering practice, network/edge detection primitives, and real agent CVEs/bugs. Confidence Δ: ↑ (August incidents & vendor primitives strengthened this thesis).
 10. Agent cost economics (model pricing pressure, token budgets, quota windows) increasingly shape agent adoption and tool choice; operators route work across tools by remaining quota rather than committing to one.
 ## Changed Thesis
-### 2026-12-15
+### 2026-12-31
 
-- Added signal: Cloudflare — Screen watermarking (edge hosted browsers). Why it matters: mitigates screenshot/exfiltration risk for browser-enabled agents and provides a UI-level deterrent; Evidence strength: Strong (Cloudflare changelog). Confidence: Medium-Strong. Impact: reinforces containment primitives and increases practical remediation options for hosted-browser exporters.
+- Elevated signals (summary): Platform-vendor primitives and security incidents concentrated in December. Cloudflare shipped edge/browser containment features (screen watermarking and container fixes); AWS published Network Firewall rules and Bedrock AgentCore HIL patterns; Cursor disclosed a malicious extension incident; OpenAI paused experimental agent runs; Reuters published independent-evaluator findings on Anthropic agent behavior. Together these moves materially increased operator-facing containment and enterprise-integration levers.
 
-- Added signal: AWS — Network Firewall detection rules for "agentic offensive frameworks". Why it matters: introduces network-level detection as an operator control to detect or block agentic offensive behavior; Evidence strength: Strong (AWS whats-new). Confidence: Strong. Impact: raises thesis 9 (containment/security) by adding an operational network choke-point.
+- Impacted theses (net movements this month):
+  - Thesis 8 (Platform‑vendor MCP entry): ↑↑ — enterprise primitives (RBAC, SSO, audit logs, managed guardrail attachments) and new managed-agent offerings accelerated the platform-vendor onboarding story.
+  - Thesis 9 (Containment / security): ↑↑ — high-signal security advisories, editor-extension incidents, and vendor pauses raised containment and forensics urgency.
+  - Thesis 5 (Object storage as artifact plane): ↑ — exporter defaults, canvases, and vendor upload sinks made storage mapping and retention policy work immediate operator tasks.
 
-- Added signal: Google Gemini Agent (HN surfaced). Why it matters: major vendor preview indicates broader tool and CLI experiments that affect connector compatibility and tool-call semantics; Evidence strength: Medium (HN). Confidence: Medium. Impact: requires compatibility gating and isolated staging tests.
-
-- Added signal: Perplexity Browser tool in Agent API (HN/social-first). Why it matters: browser action surface expansion changes web-exfiltration and exporter-sink planning; Evidence strength: Medium-Strong. Confidence: Medium. Impact: strengthens thesis 5 (storage as artifact plane) because rendered/downloaded artifacts become first-class exports.
-
-Notes: these additions push thesis 8 (platform-vendor MCP entry) and thesis 9 (containment/security) upward for December. Where social-first signals are present (Gemini/Perplexity), we flag follow-up tasks to capture official vendor docs and changelogs.
+- Operational implication: prioritize playbook templates for human-in-the-loop handoffs, exporter→storage mapping, extension supply-chain controls, and forensic snapshot automation. Evidence: Cloudflare/AWS/Cursor/Anthropic/OpenAI releases and coverage.
 ## Open Questions
 - Will agent usage remain IDE-centric, or shift toward cloud task runners? — New evidence: Copilot CLI / JetBrains IDE updates / Vercel AI Gateway / Daytona sandboxes point to a hybrid trajectory (IDEs for short-cycle coding, cloud task runners for long-running/background automation). Evidence: JetBrains Mellum/Kite release, Vercel runtime logs/SDK updates, Copilot decision-model reports. Status: New evidence.
 - Will MCP become the default tool integration layer? — New evidence: multiple MCP server implementations and routers surfaced (mcp-ai-router, browser-agent-mcp, many MCP server packages). Status: New evidence.
@@ -41,17 +40,17 @@ Notes: these additions push thesis 8 (platform-vendor MCP entry) and thesis 9 (c
 | # | Thesis (short) | Confidence Δ (month) | Strongest new evidence | Strongest counter-evidence |
 |---|----------------|----------------------|------------------------|----------------------------|
 | 1 | Task‑based execution | ↑ | Microsoft Foundry Routines GA; OpenAI Amp/Dots positioning across weeks | Pricing fragmentation for long-running tasks; connector fragility reported in social threads |
-| 2 | Coding agents adoption | → | Continued IDE/runtime updates (Anthropic Claude Code releases; OpenAI Codex churn) | No major counter-evidence; coding still dominant |
+| 2 | Coding agents adoption | → | Continued IDE/runtime updates and vendor coding-agent churn | No major counter-evidence; coding still dominant |
 | 3 | Evaluation as core | → | Bedrock AgentCore evaluation guidance; new eval tooling signals (Langfuse/SCOPE) | Eval tooling still fragmented across vendors |
 | 4 | Uneven UX across vendors | → | Repeated connector regressions and marketplace extension risks (Cursor notice) | Vendors shipping operator gates (mitigations emerging) |
-| 5 | Object storage as artifact plane | ↑ | Bedrock AgentCore preview + Dots preview patterns; Vercel runtime exports | Token-compression & local caching offset some storage needs |
+| 5 | Object storage as artifact plane | ↑ | Bedrock AgentCore preview + exporter defaults (Vercel, Cloudflare edge) and xAI Grok Build/Canvases | Token-compression & local caching offset some storage needs |
 | 6 | Meta-harnesses emergence | ↑ | Continued Omnigent / OSS multi-agent activity and new MCP routers | No single meta-harness standard yet |
 | 7 | Memory + MCP convergence | ↑ | mem0 / xerj / MCP server releases and router tooling surfaced this month | No dominant memory primitive chosen yet |
-| 8 | Platform‑vendor MCP entry | ↑↑ | OpenAI Amp/Dots, AWS Bedrock AgentCore previews, Cloudflare Services for Private Origins GA, Vercel runtime updates | Risk of vendor-specific siloing and exporter default divergence |
-| 9 | Containment / security | ↑↑ | Cursor security notice (malicious extension); Flowise & Pydantic GHSA advisories; DeepSeek procurement ban; JetBrains sandbox guidance | No universal containment standard; incidents continue |
+| 8 | Platform‑vendor MCP entry | ↑↑ | OpenAI experimental pause (policy + gating), AWS Bedrock AgentCore HIL, Modal RBAC/SSO/SCIM, Daytona funding | Risk of vendor-specific siloing and exporter default divergence |
+| 9 | Containment / security | ↑↑ | Cursor security incident (malicious extension), GHSA advisories, Cloudflare watermarking, OpenAI pause, Anthropic independent-evaluator coverage (Reuters) | No universal containment standard; incidents continue |
 |10 | Cost economics | → | Browser-side cost-reduction signals and token-efficiency eval work | Long-running pricing models still fragmented |
 
-- Updated at: 2026-10-31
+- Updated at: 2026-12-31
 ## Anthropic — Claude Code (scr-claude-code)
 What it is: Claude Code runtime and orchestration components for coding agents.
 

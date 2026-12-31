@@ -1877,3 +1877,22 @@ Evidence: community reports of connector regressions (Reddit) + multiple vendor 
   - Steps: 1) Default destructive tool-calls to dry-run mode; 2) Require a signed approval artifact (short-lived token or CI-signed file) for production execution; 3) Record approval artifact in audit log; 4) Enforce via MCP gateway or AgentCore guardrail policy.
   - Should promote to playbook? yes
   - Sources: https://dev.to/sarvar_04/i-gave-an-ai-agent-delete-rights-in-my-aws-account-it-went-for-prod-6-times-15d0, https://bsky.app/profile/muncus.bsky.social/post/3n5s4afgekl2m
+
+
+## December promoted playbook items (operational templates)
+
+- AWS Bedrock AgentCore — Human-in-the-loop (HIL) template
+  - Action: capture HIL handoff templates, explicit escalation SOPs, and audit sink points. Add a checklist: (1) identify human decision boundary, (2) define required audit fields (agent-id, session-id, decision-reason), (3) instrument auditable UI/CLI hooks, (4) run HIL failure drills in staging.
+  - Source: AWS Bedrock AgentCore blog (follow-up doc capture recommended).
+
+- Cloudflare hosted-browser exporter checklist (watermarking + export control)
+  - Action: require screenshot/stream watermarking or visual tagging for any hosted-browser exporter used to render sensitive assets; require exporter pre-ingest metadata (origin, agent-id, session-id) and an exporter→bucket map entry before production use.
+  - Source: Cloudflare changelog & container fixes.
+
+- Extension & IDE supply-chain hygiene (Cursor incident)
+  - Action: maintain a pinned-extension allowlist, require extension provenance verification before allowing agent tool-calls, add IDE extension IOCs to endpoint quarantine lists, and require automatic extension catalog audits in CI gates.
+  - Source: Cursor security incident update.
+
+- Trace-first verification for claimed tool actions (operator field reports)
+  - Action: when an agent reports an external action (API call, queue clear), auto-verify via server-side audit logs (CloudTrail, provider audit) and correlate with runtime traces; if mismatch occurs, trigger snapshot + forensic export.
+  - Evidence: operator report (dev.to) and multiple field notes.
